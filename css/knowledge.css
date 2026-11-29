@@ -1,0 +1,191 @@
+/* =========================================================
+   knowledge.css — 貓咪冷知識頁專屬樣式
+   區塊：頁首、分類頁籤、分類介紹（左右交錯）、翻牌卡片
+   ========================================================= */
+
+/* ---------- 頁首 ---------- */
+.kn-hero { padding-block: clamp(32px, 6vw, 64px) 24px; text-align: center; }
+.kn-hero p { margin-top: 8px; }
+
+/* ---------- 分類頁籤 ---------- */
+.kn-tabs-bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 50;
+  padding-block: 12px;
+  background: var(--bg-main);
+  border-bottom: 1.5px dashed var(--accent-primary);
+}
+.kn-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 6px 8px;
+  scrollbar-width: none;
+}
+.kn-tabs::-webkit-scrollbar { display: none; }
+
+.kn-tab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 20px;
+  font-size: var(--fs-body);
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-press);
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), background-color .2s, color .2s;
+}
+.kn-tab:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow); }
+.kn-tab:active { transform: translate(1px, 1px); box-shadow: none; }
+.kn-tab[aria-selected="true"] {
+  color: var(--text-on-accent);
+  background: var(--text-primary);
+  box-shadow: var(--shadow-accent);
+  transform: translate(-2px, -2px) rotate(-1.5deg);
+}
+.kn-tab__en { opacity: .8; }
+
+/* ---------- 分類介紹 ---------- */
+.kn-panel { padding-block: 40px 80px; outline: none; }
+
+.kn-intro {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 40px;
+  overflow: hidden;
+}
+/* wireframe：文字 | 圖，下一個分類變成 圖 | 文字 */
+.kn-intro.is-flipped .kn-intro__art { order: -1; border-width: 0 2px 0 0; }
+
+.kn-intro__text { padding: clamp(20px, 4vw, 40px); }
+.kn-intro__text h2 { margin-bottom: 12px; }
+.kn-intro__art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 240px;
+  padding: 24px;
+  background: var(--surface-inset);
+  border-left: var(--line);
+}
+.kn-intro__art .cat-svg { width: 30%; max-width: 130px; }
+.kn-intro__art .cat-svg:nth-child(2) { width: 38%; max-width: 160px; }
+
+/* 切換分類時的進場動畫 */
+.kn-intro.is-entering,
+.kn-cards.is-entering { animation: panel-enter .45s var(--ease); }
+@keyframes panel-enter { from { opacity: 0; transform: translateY(18px); } }
+
+/* ---------- 工具列 ---------- */
+.kn-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.kn-progress strong { color: var(--accent-primary); }
+
+/* ---------- 翻牌卡片 ---------- */
+.kn-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.kn-state { grid-column: 1 / -1; padding: 32px; text-align: center; }
+
+.flip-card {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  text-align: left;
+  background: none;
+  border: 0;
+  perspective: 1200px;
+}
+.flip-card__inner {
+  display: grid;          /* 正反面疊在同一格，卡片高度自動取最高的一面 */
+  height: 100%;
+  min-height: 260px;
+  transform-style: preserve-3d;
+  transition: transform .6s var(--ease);
+}
+.flip-card[aria-pressed="true"] .flip-card__inner { transform: rotateY(180deg); }
+
+.flip-card__face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: box-shadow .18s var(--ease);
+}
+.flip-card__front { background: var(--surface-paper); }
+.flip-card__back {
+  background: var(--surface-inset);
+  transform: rotateY(180deg);
+}
+.flip-card:hover .flip-card__face { box-shadow: var(--shadow-hover); }
+.flip-card:active .flip-card__face { box-shadow: var(--shadow-press); }
+
+.flip-card__badge {
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  color: var(--text-on-accent);
+  background: var(--accent-primary);
+  border: var(--line);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+}
+.flip-card__back .flip-card__badge { background: var(--text-primary); }
+.flip-card__question { flex: 1; font-size: var(--fs-sub); line-height: 1.5; }
+.flip-card__answer { font-weight: 700; }
+.flip-card__hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-primary);
+}
+.flip-card__back .flip-card__hint { color: var(--text-primary); }
+.flip-card__hint svg { width: 22px; height: 22px; transition: transform .4s var(--ease); }
+.flip-card:hover .flip-card__hint svg { transform: rotate(180deg); }
+
+/* 從搜尋結果跳過來的卡片：閃一下提示位置 */
+.flip-card.is-target .flip-card__face { animation: target-glow 1.2s ease 2; }
+@keyframes target-glow {
+  50% { box-shadow: 0 0 0 6px var(--accent-primary), var(--shadow-hover); }
+}
+
+/* ---------- 響應式 ---------- */
+@media (max-width: 1023px) {
+  .kn-cards { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+
+@media (max-width: 767px) {
+  .kn-tabs { justify-content: flex-start; }
+  .kn-tab { padding-inline: 14px; }
+  .kn-tab__en { display: none; }
+
+  .kn-intro { grid-template-columns: 1fr; }
+  .kn-intro__art,
+  .kn-intro.is-flipped .kn-intro__art { order: -1; min-height: 180px; border-width: 0 0 2px 0; border-style: solid; }
+
+  .kn-cards { grid-template-columns: 1fr; }
+  .flip-card__inner { min-height: 220px; }
+}

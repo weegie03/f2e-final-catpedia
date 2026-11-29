@@ -1,0 +1,724 @@
+/* =========================================================
+   common.css — 全站共用樣式
+   內容：色票變數、筆記紙背景、手繪 Sketch 元件、毛玻璃導覽列、語言切換、
+         頁尾金句、載入動畫、toast、進場動畫、貓掌游標、爪痕、捲動引導線
+   ========================================================= */
+
+/* ---------- 1. 設計變數 ---------- */
+:root {
+  /* ---- 配色（全部是同一個暖棕色相，深淺不同） ----
+     參考 LandingKit Sketch：淺米色紙底、細線、柔和的偏移陰影 */
+  --bg-main: #FFF8F1;           /* 網頁主背景（淺米白紙） */
+  --bg-alt: #F4E6D8;            /* 分區底色、頁尾（淺奶茶） */
+  --surface-paper: #FFFDF9;     /* 浮起的卡片、輸入框底色 */
+  --surface-inset: #E6CCB2;     /* 螢光筆、選取、凹陷區塊（奶茶色） */
+  --text-primary: #4A392D;      /* 內文、標題、手繪外框線（深咖啡） */
+  --text-secondary: #6E5848;    /* 次要文字、說明 */
+  --accent-primary: #A57C55;    /* 重點標記、選中狀態、強調陰影（焦糖色） */
+  --accent-secondary: #C49B84;  /* 次要裝飾、分區塊（暖褐色） */
+  --rule: #D2BFAC;              /* 細分隔線與一般陰影（柔和棕灰） */
+  --text-on-accent: #FFF8F0;    /* 深色按鈕上的淺色文字 */
+  --shadow-sketch: var(--rule);
+
+  /* 筆記紙的橫線與左側邊線 */
+  --paper-line: rgba(74, 57, 45, .075);
+  --paper-margin: rgba(196, 155, 132, .6);
+  --paper-gap: 36px;
+
+  /* 字型：英數用 Patrick Hand，中文用 Zen Maru Gothic */
+  --font-main: 'Patrick Hand', 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+
+  /* 字級：全站只用三種大小（標題 / 副標 / 內文），參考 Sketch 風格放大 */
+  --fs-title: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --fs-sub: 1.5rem;
+  --fs-body: 1.25rem;
+
+  /* 手繪不規則圓角（Sketch 風：接近方形、四個角各歪一點） */
+  --radius-card: 5px 14px 7px 3px / 12px 4px 16px 6px;
+  --radius-btn: 9px 4px 17px 5px / 4px 12px 5px 9px;
+  --radius-blob: 9px 4px 17px 5px / 4px 12px 5px 9px;
+  --radius-round: 50% 46% 52% 48% / 48% 52% 46% 50%;
+
+  /* 線條與陰影：細線 + 3px 柔和偏移陰影 */
+  --line: 1.5px solid var(--text-primary);
+  --shadow: 3px 3px 0 var(--shadow-sketch);
+  --shadow-hover: 5px 5px 0 var(--shadow-sketch);
+  --shadow-press: 1px 1px 0 var(--shadow-sketch);
+  --shadow-accent: 3px 3px 0 var(--accent-primary);
+
+  /* 版面 */
+  --container: 1140px;
+  --gutter: 16px;
+  --nav-h: 64px;                               /* 導覽列本身的高度 */
+  --nav-top: 14px;                             /* 導覽列離頂部的距離（浮起來） */
+  --header-h: calc(var(--nav-h) + var(--nav-top) + 12px); /* 內容要預留的高度 */
+  --ease: cubic-bezier(.22, .9, .3, 1);        /* 俐落的 ease-out（Sketch 風動作短而乾脆） */
+  --ease-bounce: cubic-bezier(.34, 1.56, .64, 1); /* 少數可愛動畫用的彈跳 */
+}
+
+/* ---------- 2. 基本重設 ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+html.is-loading { overflow: hidden; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-main);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--text-primary);
+  background-color: var(--bg-main);
+  /* 筆記紙：紙張纖維雜訊 + 左側雙邊線 + 橫線 */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .22 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(90deg,
+      transparent 44px, var(--paper-margin) 44px, var(--paper-margin) 46px,
+      transparent 46px, transparent 50px, var(--paper-margin) 50px, var(--paper-margin) 51px, transparent 51px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--paper-gap) - 1px), var(--paper-line) calc(var(--paper-gap) - 1px), var(--paper-line) var(--paper-gap));
+  overflow-x: hidden;
+}
+
+main { flex: 1; padding-top: var(--header-h); }
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+h1 { font-size: var(--fs-title); line-height: 1.3; }
+h2 { font-size: var(--fs-title); line-height: 1.3; }
+h3, h4 { font-size: var(--fs-sub); line-height: 1.4; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+/* 有 hidden 屬性的元素一律隱藏（避免被 display 設定蓋掉） */
+[hidden] { display: none !important; }
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section { padding-block: clamp(48px, 8vw, 96px); }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+:focus-visible {
+  outline: 3px dashed var(--accent-primary);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -60px; left: 16px;
+  z-index: 600;
+  padding: 8px 16px;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  transition: top .2s;
+}
+.skip-link:focus { top: 12px; }
+
+/* ---------- 3. 手繪 Sketch 共用元件 ---------- */
+.sketch-card {
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.is-pressable { transition: transform .12s var(--ease), box-shadow .12s var(--ease); }
+.is-pressable:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hover); }
+.is-pressable:active { transform: translate(2px, 2px); box-shadow: var(--shadow-press); }
+
+/* 主要按鈕：深咖啡底 + 焦糖色偏移陰影（Sketch 風的主要行動按鈕） */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 22px;
+  font-size: var(--fs-body);
+  text-decoration: none;
+  color: var(--text-on-accent);
+  background: var(--text-primary);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-accent);
+  transition: transform .12s var(--ease), box-shadow .12s var(--ease), background-color .12s;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--accent-primary); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--accent-primary); }
+/* 次要按鈕：米白底 + 深色細框 + 柔和陰影 */
+.btn--paper { color: var(--text-primary); background: var(--surface-paper); box-shadow: var(--shadow); }
+.btn--paper:hover { box-shadow: var(--shadow-hover); }
+.btn--paper:active { box-shadow: var(--shadow-press); }
+.btn[disabled],
+.btn.is-loading { opacity: .7; pointer-events: none; }
+.btn.is-loading::after {
+  content: "";
+  width: 18px; height: 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 14px;
+  font-size: var(--fs-body);
+  text-decoration: none;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-press);
+  transition: transform .12s var(--ease), box-shadow .12s var(--ease), background-color .12s, color .12s;
+}
+.tag:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow); background: var(--surface-inset); }
+.tag:active { transform: translate(1px, 1px); box-shadow: none; }
+
+/* 手繪螢光筆底色 */
+.highlight {
+  background: linear-gradient(100deg, transparent 2%, var(--surface-inset) 4%, var(--surface-inset) 96%, transparent 98%) 0 72% / 100% 46% no-repeat;
+  padding-inline: 4px;
+}
+
+.section-head { margin-bottom: 32px; text-align: center; }
+.section-head p { margin-top: 8px; }
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: var(--fs-sub);
+  color: var(--accent-primary);
+}
+
+/* 麵包屑（目前位置） */
+.breadcrumb { margin-bottom: 16px; color: var(--accent-primary); }
+.breadcrumb a { color: var(--text-primary); }
+.breadcrumb a:hover { color: var(--accent-primary); }
+
+.divider { border: 0; border-top: 1.5px dashed var(--accent-primary); margin: 0; }
+
+/* ---------- 4. 毛玻璃浮動導覽列 ---------- */
+.site-header {
+  position: fixed;
+  top: var(--nav-top);
+  left: 50%;
+  z-index: 100;
+  width: min(calc(100% - 24px), calc(var(--container) + 40px));
+  height: var(--nav-h);
+  transform: translateX(-50%);
+  background: rgba(255, 248, 241, .55);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  transition: background-color .3s, box-shadow .3s, top .3s;
+}
+.site-header.is-scrolled {
+  background: rgba(255, 248, 241, .75);
+  box-shadow: var(--shadow-hover);
+}
+/* 不支援毛玻璃的瀏覽器：改用較不透明的底色，確保文字看得清楚 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header { background: rgba(255, 248, 241, .96); }
+}
+
+.nav-wrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 16px 10px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  font-size: var(--fs-sub);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo svg { width: 32px; height: 32px; color: var(--accent-primary); transition: transform .3s var(--ease-bounce); }
+.logo:hover svg { transform: rotate(-15deg) scale(1.12); }
+
+.site-nav ul { display: flex; gap: 2px; }
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-btn);
+  transition: background-color .12s, border-color .12s, box-shadow .12s;
+}
+.nav-link svg { width: 24px; height: 24px; flex: none; transition: transform .25s var(--ease-bounce); }
+.nav-link:hover { border-color: var(--text-primary); background: var(--surface-paper); box-shadow: var(--shadow-press); }
+.nav-link:hover svg { transform: translateY(-2px) rotate(-8deg); }
+
+/* 目前所在頁面：焦糖色文字 + 手繪底線 */
+.nav-link[aria-current="page"] { color: var(--accent-primary); }
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 10px; right: 10px; bottom: 0;
+  height: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4 Q25 1 50 3.5 T99 2.5' fill='none' stroke='%23A57C55' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+/* 電腦／平板：只顯示圖示，滑鼠移上去（或鍵盤 focus）才在下方跳出名稱 */
+@media (min-width: 768px) {
+  .nav-link { padding: 8px 10px; }
+  .nav-link svg { width: 26px; height: 26px; }
+  .nav-link .nav-label {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    z-index: 5;
+    max-width: 10em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 10px;
+    color: var(--text-on-accent);
+    background: var(--text-primary);
+    border-radius: var(--radius-btn);
+    box-shadow: 2px 2px 0 var(--accent-primary);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -6px);
+    transition: opacity .12s, transform .15s var(--ease);
+  }
+  /* 名稱上方的小三角形 */
+  .nav-link .nav-label::before {
+    content: "";
+    position: absolute;
+    top: -5px; left: 50%;
+    width: 10px; height: 10px;
+    background: var(--text-primary);
+    transform: translateX(-50%) rotate(45deg);
+    z-index: -1;
+  }
+  .nav-link:hover .nav-label,
+  .nav-link:focus-visible .nav-label { opacity: 1; transform: translate(-50%, 0); }
+  .nav-link[aria-current="page"]::after { left: 6px; right: 6px; }
+}
+
+.nav-tools { display: flex; align-items: center; gap: 8px; }
+
+/* 中 / EN 切換 */
+.lang-toggle {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-press);
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+.lang-toggle:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow); }
+.lang-toggle:active { transform: translate(1px, 1px); box-shadow: none; }
+.lang-toggle span {
+  min-width: 38px;
+  padding: 0 8px;
+  line-height: 32px;
+  text-align: center;
+  border-radius: 999px;
+  transition: background-color .25s, color .25s;
+}
+html[data-lang="zh"] [data-lang-option="zh"],
+html[data-lang="en"] [data-lang-option="en"] {
+  color: var(--text-on-accent);
+  background: var(--accent-primary);
+}
+
+/* 漢堡按鈕（手機才顯示） */
+.nav-toggle {
+  display: none;
+  width: 48px; height: 44px;
+  padding: 0;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-press);
+}
+.nav-toggle .bar {
+  display: block;
+  width: 22px; height: 2.5px;
+  margin: 5px auto;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform .25s var(--ease), opacity .2s;
+}
+.nav-toggle .bar:nth-child(1) { transform: rotate(-2deg); }
+.nav-toggle .bar:nth-child(3) { width: 16px; transform: rotate(3deg) translateX(-3px); }
+.nav-toggle[aria-expanded="true"] .bar:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .bar:nth-child(3) { width: 22px; transform: translateY(-7.5px) rotate(-45deg); }
+
+/* ---------- 5. 頁尾 ---------- */
+.site-footer {
+  margin-top: auto;
+  padding-top: 40px;
+  background: var(--bg-alt);
+  border-top: 1.5px dashed var(--text-primary);
+}
+
+/* 吸貓金句（每 10 秒淡出換句） */
+.quote-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 680px;
+  min-height: 84px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-left: 6px solid var(--accent-primary);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+.quote-box__paw {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  color: var(--text-on-accent);
+  background: var(--accent-primary);
+  border: var(--line);
+  border-radius: var(--radius-round);
+}
+.quote-box__paw svg { width: 26px; height: 26px; }
+.quote-box__text { flex: 1; transition: opacity .5s ease; }
+.quote-box__text.is-fading { opacity: 0; }
+
+.footer-main {
+  display: grid;
+  gap: 32px;
+  padding-block: 40px;
+  grid-template-columns: 1.4fr 1fr 1fr;
+}
+.footer-title { font-size: var(--fs-sub); margin-bottom: 8px; }
+.footer-counter strong {
+  display: inline-block;
+  min-width: 1.4em;
+  font-size: var(--fs-title);
+  text-align: center;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+}
+.footer-counter strong.is-done { animation: count-pop .4s var(--ease-bounce); }
+@keyframes count-pop { 50% { transform: scale(1.25) rotate(-4deg); } }
+.footer-links li + li { margin-top: 4px; }
+.footer-links a {
+  text-decoration: none;
+  background-image: linear-gradient(var(--text-primary), var(--text-primary));
+  background-size: 0 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size .25s;
+}
+.footer-links a:hover { background-size: 100% 2px; }
+.footer-bottom {
+  padding-block: 12px;
+  text-align: center;
+  color: var(--text-secondary);
+  border-top: 1.5px dashed var(--rule);
+}
+
+/* 回到頂端（肉球按鈕） */
+.back-to-top {
+  position: fixed;
+  right: 20px; bottom: 20px;
+  z-index: 90;
+  width: 60px; height: 60px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--text-on-accent);
+  background: var(--accent-primary);
+  border: var(--line);
+  border-radius: var(--radius-round);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity .25s, visibility .25s, transform .25s var(--ease), box-shadow .18s;
+}
+.back-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.back-to-top:hover { transform: scale(1.12) rotate(-8deg); box-shadow: var(--shadow-hover); }
+.back-to-top:active { transform: scale(.92) rotate(2deg); box-shadow: var(--shadow-press); }
+.back-to-top svg { width: 32px; height: 32px; }
+
+/* ---------- 6. 載入動畫：Loading… 上面有小黑貓來回跳 ---------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--bg-main);
+  transition: opacity .45s ease, visibility .45s;
+  /* 保險：如果 JS 沒有執行，6 秒後也會自己消失 */
+  animation: loader-fallback 0s 6s forwards;
+}
+.loader.is-hidden { opacity: 0; visibility: hidden; }
+
+.loader__stage { position: relative; width: 280px; height: 150px; }
+
+/* 左右移動 + 到邊緣時轉身 */
+.loader__cat-x {
+  position: absolute;
+  left: 0; bottom: 16px;
+  width: 100px;
+  animation: cat-x 2.4s ease-in-out infinite;
+}
+/* 上下跳躍（一來一回各跳一次） */
+.loader__cat-y { animation: cat-y 1.2s infinite; transform-origin: 50% 100%; }
+.leap-cat { width: 100%; overflow: visible; }
+
+.loader__shadow {
+  position: absolute;
+  left: 24px; bottom: 8px;
+  width: 56px; height: 10px;
+  background: rgba(74, 57, 45, .22);
+  border-radius: 50%;
+  animation: cat-x 2.4s ease-in-out infinite, shadow-pulse 1.2s infinite;
+}
+
+.loader__text { font-size: var(--fs-sub); letter-spacing: .08em; }
+.loader__dots i { font-style: normal; animation: dot-blink 1.2s infinite; }
+.loader__dots i:nth-child(2) { animation-delay: .2s; }
+.loader__dots i:nth-child(3) { animation-delay: .4s; }
+
+.loader__skip {
+  position: absolute;
+  right: 24px; bottom: 24px;
+  padding: 4px 16px;
+  font-size: var(--fs-body);
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-press);
+  transition: transform .18s var(--ease), box-shadow .18s;
+}
+.loader__skip:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow); }
+
+@keyframes cat-x {
+  0%   { transform: translateX(0) scaleX(1); }
+  46%  { transform: translateX(180px) scaleX(1); }
+  50%  { transform: translateX(180px) scaleX(-1); }
+  96%  { transform: translateX(0) scaleX(-1); }
+  100% { transform: translateX(0) scaleX(1); }
+}
+@keyframes cat-y {
+  0%   { transform: translateY(0) scale(1.06, .88); animation-timing-function: ease-out; }
+  8%   { transform: translateY(0) scale(1); animation-timing-function: ease-out; }
+  46%  { transform: translateY(-78px) rotate(-10deg); animation-timing-function: ease-in; }
+  88%  { transform: translateY(0) rotate(8deg); }
+  100% { transform: translateY(0) scale(1.06, .88); }
+}
+@keyframes shadow-pulse {
+  0%, 100% { scale: 1; opacity: 1; }
+  46% { scale: .45; opacity: .5; }
+}
+@keyframes dot-blink { 0%, 100% { opacity: .15; } 30% { opacity: 1; } }
+@keyframes loader-fallback { to { opacity: 0; visibility: hidden; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- 7. 提示訊息 (toast) ---------- */
+.toast-area {
+  position: fixed;
+  top: calc(var(--header-h) + 4px);
+  left: 50%;
+  z-index: 400;
+  display: grid;
+  gap: 8px;
+  width: min(92vw, 420px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.toast {
+  padding: 12px 20px;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  animation: toast-in .35s var(--ease);
+}
+.toast--success { background: var(--surface-inset); }
+.toast--error { border-style: dashed; }
+.toast.is-leaving { animation: toast-out .25s forwards; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-16px) scale(.95); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(-12px); } }
+
+/* ---------- 8. 捲動進場動畫 ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity .6s ease, transform .6s var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- 9. 玻璃筆引導線 ----------
+   區塊之間一條細細的直線：捲動時從上往下拉長，捲過去後從上面縮回去；
+   下筆處墨水微微暈開、尾端收尖，墨色由濃到淡，中間帶一點濕潤的亮光 */
+.ink-gap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 200px;
+  margin-top: 24px;
+  pointer-events: none;
+}
+.ink-gap__label {
+  color: var(--accent-primary);
+  animation: hint-bob 1.6s ease-in-out infinite;
+}
+.ink-gap svg {
+  flex: 1;
+  width: 40px;
+  overflow: visible;
+}
+.ink-gap__shine { fill: #FFF8F0; opacity: .55; }
+@keyframes hint-bob { 50% { transform: translateY(6px); } }
+
+/* ---------- 10. 貓掌游標與爪痕（只在有滑鼠的裝置） ---------- */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cg fill='%23A57C55' stroke='%234A392D' stroke-width='.9'%3E%3Cpath d='M12 10.5c-2.3 0-4.2 1.8-4.2 4 0 1.8 1.4 3.5 4.2 3.5s4.2-1.7 4.2-3.5c0-2.2-1.9-4-4.2-4z'/%3E%3Cellipse cx='6.5' cy='10' rx='1.6' ry='2.2' transform='rotate(-15 6.5 10)'/%3E%3Cellipse cx='10' cy='7' rx='1.6' ry='2.2' transform='rotate(-5 10 7)'/%3E%3Cellipse cx='14' cy='7' rx='1.6' ry='2.2' transform='rotate(5 14 7)'/%3E%3Cellipse cx='17.5' cy='10' rx='1.6' ry='2.2' transform='rotate(15 17.5 10)'/%3E%3C/g%3E%3C/svg%3E") 16 16, auto;
+  }
+  a, button, [role="tab"], label, summary {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cg fill='%234A392D'%3E%3Cpath d='M12 10.5c-2.3 0-4.2 1.8-4.2 4 0 1.8 1.4 3.5 4.2 3.5s4.2-1.7 4.2-3.5c0-2.2-1.9-4-4.2-4z'/%3E%3Cellipse cx='6.5' cy='10' rx='1.6' ry='2.2' transform='rotate(-15 6.5 10)'/%3E%3Cellipse cx='10' cy='7' rx='1.6' ry='2.2' transform='rotate(-5 10 7)'/%3E%3Cellipse cx='14' cy='7' rx='1.6' ry='2.2' transform='rotate(5 14 7)'/%3E%3Cellipse cx='17.5' cy='10' rx='1.6' ry='2.2' transform='rotate(15 17.5 10)'/%3E%3C/g%3E%3C/svg%3E") 16 16, pointer;
+  }
+  input[type="text"], input[type="search"], input[type="email"], input[type="password"] { cursor: text; }
+}
+
+.scratch {
+  position: fixed;
+  z-index: 250;
+  width: var(--size, 60px);
+  height: calc(var(--size, 60px) * 1.25);
+  pointer-events: none;
+  transform: translate(-50%, -25%) rotate(var(--rot, -20deg));
+  animation: scratch-fade 1.6s ease-out forwards;
+}
+.scratch svg { width: 100%; height: 100%; overflow: visible; }
+.scratch.is-mirrored svg { transform: scaleX(-1); }
+
+/* 深色的爪痕外框：從上往下「劃」出來 */
+.scratch__claws path,
+.scratch__gouges path {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: claw-in .16s ease-out both;
+  animation-delay: calc(var(--i) * 35ms);
+}
+.scratch__claws path { fill: var(--text-primary); }
+/* 爪痕中間露出的淺色紙底，看起來像真的被抓破 */
+.scratch__gouges path { fill: var(--surface-paper); opacity: .9; }
+/* 紙屑：爪痕劃完之後才噴出來 */
+.scratch__chips path {
+  fill: var(--accent-primary);
+  stroke: var(--text-primary);
+  stroke-width: .5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chip-pop .5s ease-out forwards;
+  animation-delay: calc(.12s + var(--i) * 35ms);
+}
+@keyframes claw-in { from { transform: scaleY(0); } }
+@keyframes chip-pop {
+  0% { opacity: 0; transform: translateY(-6px) scale(.4) rotate(0); }
+  40% { opacity: 1; }
+  100% { opacity: .9; transform: translateY(4px) scale(1) rotate(50deg); }
+}
+@keyframes scratch-fade { 0%, 65% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- 11. 響應式 ---------- */
+@media (max-width: 1023px) {
+  .footer-main { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  /* 平板以下把筆記紙左邊線移到更靠邊 */
+  body { background-position: 0 0, -28px 0, 0 0; }
+}
+
+@media (max-width: 767px) {
+  :root { --nav-h: 58px; --nav-top: 10px; }
+
+  .nav-toggle { display: block; }
+  .lang-toggle span { min-width: 32px; padding: 0 6px; line-height: 28px; }
+
+  /* 手機選單：從導覽列下方展開的毛玻璃小卡片，不會蓋住整個頁面 */
+  .site-nav {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(240px, calc(100vw - 24px));
+    padding: 10px;
+    background: rgba(255, 248, 241, .92);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(.96);
+    transform-origin: top right;
+    transition: opacity .2s, transform .25s var(--ease), visibility .2s;
+  }
+  .site-nav.is-open { opacity: 1; visibility: visible; transform: none; }
+  .site-nav ul { flex-direction: column; gap: 4px; }
+  .nav-link { gap: 12px; padding: 8px 12px; }
+  .nav-link .nav-label { max-width: none; }
+
+  .quote-box { padding: 12px 16px; gap: 12px; }
+  .footer-main { grid-template-columns: 1fr; gap: 24px; }
+  .back-to-top { width: 52px; height: 52px; right: 14px; bottom: 14px; }
+  .loader__stage { transform: scale(.85); }
+}
+
+/* 使用者偏好減少動態效果時，把動畫都關掉 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

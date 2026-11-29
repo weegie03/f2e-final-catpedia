@@ -1,0 +1,147 @@
+/* =========================================================
+   signin.css — 會員登入 / 註冊頁專屬樣式
+   ========================================================= */
+
+/* 背景：首頁百科主視覺圖，上面蓋一層半透明奶茶色 */
+.signin-main {
+  display: grid;
+  place-items: center;
+  padding-inline: var(--gutter);
+  padding-bottom: 64px;
+  background:
+    linear-gradient(rgba(230, 204, 178, .55), rgba(230, 204, 178, .55)),
+    url("../assets/images/hero.svg") center / cover no-repeat;
+}
+@media (max-width: 767px) {
+  /* 手機版圖片不要放太大，改成貼齊頂部、寬度填滿 */
+  .signin-main { background-size: auto, 180% auto; background-position: center, center top; }
+}
+
+.signin-card {
+  width: min(100%, 440px);
+  margin-top: 48px;
+  padding: clamp(24px, 5vw, 40px);
+  text-align: center;
+}
+
+.signin-view { animation: view-in .35s var(--ease); }
+.signin-view[hidden] { display: none; }
+@keyframes view-in { from { opacity: 0; transform: translateX(16px); } }
+
+.signin-view h1 { margin-bottom: 8px; }
+
+/* 步驟 1 */
+.choose-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+.choose-actions .btn { width: 100%; }
+.choose-or { position: relative; color: var(--accent-primary); }
+.choose-or::before,
+.choose-or::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 38%;
+  border-top: 1.5px dashed var(--accent-secondary);
+}
+.choose-or::before { left: 0; }
+.choose-or::after { right: 0; }
+
+.demo-link,
+.text-btn,
+.back-link {
+  padding: 4px 2px;
+  font-size: var(--fs-body);
+  color: var(--accent-primary);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-underline-offset: 5px;
+}
+.demo-link { margin-top: 20px; }
+.demo-link:hover,
+.text-btn:hover,
+.back-link:hover { color: var(--text-primary); }
+.back-link { display: block; margin-bottom: 8px; text-decoration: none; }
+
+/* 表單 */
+.auth-form { display: grid; gap: 12px; margin-top: 16px; text-align: left; }
+.field { display: grid; gap: 4px; }
+.field[hidden] { display: none; }
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 16px;
+  font-size: var(--fs-body);
+  background: var(--bg-main);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  outline: none;
+  transition: background-color .2s, box-shadow .2s, transform .2s var(--ease);
+}
+.input:focus {
+  background: var(--text-on-accent);
+  box-shadow: var(--shadow-press);
+  transform: translate(-1px, -1px);
+}
+.input[aria-invalid="true"] { border-style: dashed; background: var(--surface-paper); animation: shake .35s; }
+@keyframes shake {
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.password-wrap { position: relative; }
+.password-wrap .input { padding-right: 56px; }
+.pw-toggle {
+  position: absolute;
+  top: 50%; right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 40px;
+  padding: 0;
+  background: none;
+  border: 0;
+  transform: translateY(-50%);
+}
+.pw-toggle svg { width: 24px; height: 24px; }
+.pw-toggle[aria-pressed="true"] .pw-toggle__slash { display: none; }
+
+.field__hint { color: var(--accent-primary); }
+.field__error,
+.form-error { min-height: 0; color: var(--text-primary); }
+.field__error:not(:empty)::before,
+.form-error:not(:empty)::before { content: "⚠ "; }
+.form-error:not(:empty) {
+  padding: 8px 12px;
+  background: var(--surface-inset);
+  border: 1.5px dashed var(--text-primary);
+  border-radius: var(--radius-btn);
+}
+
+.auth-submit { width: 100%; margin-top: 8px; }
+
+.form-footer { display: grid; gap: 4px; margin-top: 16px; }
+.form-footer .demo-link { margin-top: 0; }
+
+/* 已登入 */
+.profile-avatar {
+  width: 110px;
+  margin: 0 auto 12px;
+  padding: 8px;
+  background: var(--bg-main);
+  border: var(--line);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  animation: avatar-pop .5s var(--ease);
+}
+@keyframes avatar-pop { from { transform: scale(.6) rotate(-12deg); opacity: 0; } }
+
+.mode-note {
+  margin-top: 24px;
+  padding-top: 12px;
+  color: var(--accent-primary);
+  border-top: 1.5px dashed var(--accent-secondary);
+}

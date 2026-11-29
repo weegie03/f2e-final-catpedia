@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="kn.pageTitle">貓咪冷知識｜にゃにこれ Catpedia</title>
+  <meta name="description" content="貓咪的毛色、毛皮花紋、眼睛、臉型與體型冷知識，點卡片翻牌看解答。">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/knowledge.css">
+
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/common.js" defer></script>
+  <script src="./js/knowledge.js" defer></script>
+</head>
+<body data-page="knowledge">
+  <div class="loader" id="loader"></div>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="kn-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="目前位置" data-i18n-attr="aria-label:breadcrumb">
+          <a href="./index.html" data-i18n="nav.home">首頁</a> <span aria-hidden="true">›</span> <span aria-current="page" data-i18n="kn.crumb">冷知識</span>
+        </nav>
+        <span class="eyebrow">Features</span>
+        <h1 data-i18n-html="kn.title">貓咪<span class="highlight">冷知識</span></h1>
+        <p data-i18n="kn.desc">選一個主題，點卡片翻牌看解答。</p>
+      </div>
+    </section>
+
+    <!-- 分類頁籤（滑動時黏在導覽列下方） -->
+    <div class="kn-tabs-bar">
+      <div class="container">
+        <div class="kn-tabs" id="knTabs" role="tablist" aria-label="冷知識分類" data-i18n-attr="aria-label:kn.tabs">
+          <!-- 由 knowledge.js 產生 -->
+        </div>
+      </div>
+    </div>
+
+    <section class="kn-panel container" id="knPanel" role="tabpanel" tabindex="-1">
+      <!-- 分類介紹（文字 + 插圖，依 wireframe 左右交錯排列） -->
+      <div class="kn-intro" id="knIntro"></div>
+
+      <div class="kn-toolbar">
+        <p class="kn-progress" id="knProgress" aria-live="polite"></p>
+        <button class="btn btn--paper" id="knFlipAll" type="button" data-i18n="kn.flipAll">全部翻開</button>
+      </div>
+
+      <ul class="kn-cards" id="knCards">
+        <li class="kn-state" data-i18n="kn.loading">知識卡片準備中…</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

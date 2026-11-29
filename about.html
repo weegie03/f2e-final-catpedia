@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="about.pageTitle">關於本站｜にゃにこれ Catpedia</title>
+  <meta name="description" content="認識にゃにこれ Catpedia：網站使用教學、參考資料與設計參考。">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/about.css">
+
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/common.js" defer></script>
+</head>
+<body data-page="about">
+  <div class="loader" id="loader"></div>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="about-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="目前位置" data-i18n-attr="aria-label:breadcrumb">
+          <a href="./index.html" data-i18n="nav.home">首頁</a> <span aria-hidden="true">›</span> <span aria-current="page" data-i18n="about.crumb">關於</span>
+        </nav>
+        <span class="eyebrow">About</span>
+        <h1 data-i18n-html="about.title">歡迎來到 <span class="highlight">Catpedia</span></h1>
+        <p class="about-hero__lead" data-i18n-html="about.lead">
+          「にゃにこれ？」是日文「這是什麼喵？」的意思。<br>
+          我們把貓咪品種與外觀的小知識整理成一本好翻、好玩的線上百科，讓每個對貓咪好奇的人，都能輕鬆找到答案。
+        </p>
+      </div>
+    </section>
+
+    <!-- 使用教學 -->
+    <section class="section about-section" aria-labelledby="guideTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">How to use</span>
+          <h2 id="guideTitle" data-i18n="about.guideTitle">四步驟玩轉 Catpedia</h2>
+        </header>
+        <ol class="guide-grid">
+          <li class="guide-step sketch-card reveal" style="--delay:0s">
+            <span class="guide-step__num" aria-hidden="true">1</span>
+            <h3 data-i18n="about.s1t">搜尋</h3>
+            <p data-i18n-html="about.s1">在首頁搜尋框輸入關鍵字，或點 <span class="tag">#eye</span> 這類建議標籤，結果會即時出現。</p>
+          </li>
+          <li class="guide-step sketch-card reveal" style="--delay:.08s">
+            <span class="guide-step__num" aria-hidden="true">2</span>
+            <h3 data-i18n="about.s2t">逛貓房間</h3>
+            <p data-i18n="about.s2">首頁的貓房間住著 13 種品種貓，點一下就能看牠的介紹。手機可以左右滑動。</p>
+          </li>
+          <li class="guide-step sketch-card reveal" style="--delay:.16s">
+            <span class="guide-step__num" aria-hidden="true">3</span>
+            <h3 data-i18n="about.s3t">翻冷知識</h3>
+            <p data-i18n="about.s3">到冷知識頁選一個主題，點卡片翻牌看解答，看看自己答對幾題！</p>
+          </li>
+          <li class="guide-step sketch-card reveal" style="--delay:.24s">
+            <span class="guide-step__num" aria-hidden="true">4</span>
+            <h3 data-i18n="about.s4t">加入會員</h3>
+            <p data-i18n="about.s4">登入後可以替喜歡的品種按讚、玩養成遊戲。想先試試？使用示範帳號就可以。</p>
+          </li>
+        </ol>
+        <div class="about-cta reveal">
+          <a class="btn" href="./index.html#searchTitle" data-i18n="about.ctaSearch">開始搜尋</a>
+          <a class="btn btn--paper" href="./knowledge.html" data-i18n="about.ctaKn">看冷知識</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider container">
+
+    <!-- 參考資料 & 設計參考 -->
+    <section class="section about-section" aria-labelledby="refTitle">
+      <div class="container ref-grid">
+        <article class="ref-card sketch-card reveal">
+          <h2 id="refTitle" data-i18n="about.refTitle">參考內容</h2>
+          <ul class="ref-list">
+            <li>
+              <strong data-i18n="about.ref1t">《圖解貓咪大百科》</strong>
+              <span data-i18n="about.ref1">品種特徵、毛色與花紋的基礎知識。</span>
+            </li>
+            <li>
+              <a href="https://www.purina.com/cats/cat-breeds" target="_blank" rel="noopener noreferrer">
+                Purina — Cat Breeds<span class="sr-only" data-i18n="about.newTab">（在新分頁開啟）</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              </a>
+              <span data-i18n="about.ref2">各品種的體型、個性、照顧需求資料。</span>
+            </li>
+          </ul>
+          <p class="ref-note" data-i18n="about.note">※ 本站內容為課程作業整理，若需照護或醫療建議，請諮詢專業獸醫。</p>
+        </article>
+
+        <article class="ref-card sketch-card reveal" style="--delay:.1s">
+          <h2 data-i18n="about.designTitle">設計參考</h2>
+          <ul class="ref-list">
+            <li>
+              <strong data-i18n="about.d1t">LandingKit · Sketch 手繪風格</strong>
+              <span data-i18n="about.d1">手繪外框、不規則圓角與硬邊陰影的著陸頁風格。</span>
+            </li>
+            <li>
+              <strong data-i18n="about.d2t">奶茶色系配色</strong>
+              <span class="swatches" role="img" aria-label="網站使用的五個顏色" data-i18n-attr="aria-label:about.d2aria">
+                <span style="background:var(--bg-main)" title="#FFF8F1"></span>
+                <span style="background:var(--bg-alt)" title="#F4E6D8"></span>
+                <span style="background:var(--surface-inset)" title="#E6CCB2"></span>
+                <span style="background:var(--accent-primary)" title="#A57C55"></span>
+                <span style="background:var(--text-primary)" title="#4A392D"></span>
+              </span>
+            </li>
+            <li>
+              <strong data-i18n="about.d3t">字體</strong>
+              <span data-i18n="about.d3">Zen Maru Gothic（中文）、Patrick Hand（英數），來自 Google Fonts。</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

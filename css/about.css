@@ -1,0 +1,98 @@
+/* =========================================================
+   about.css — 關於本站頁專屬樣式
+   ========================================================= */
+
+.about-hero { padding-block: clamp(32px, 6vw, 64px) 0; text-align: center; }
+.about-hero__lead { max-width: 640px; margin: 16px auto 0; }
+
+/* 使用教學 */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  counter-reset: none;
+}
+.guide-step { position: relative; padding: 36px 20px 24px; }
+.guide-step__num {
+  position: absolute;
+  top: -20px; left: 16px;
+  display: grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  font-size: var(--fs-sub);
+  color: var(--text-on-accent);
+  background: var(--accent-primary);
+  border: var(--line);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  box-shadow: var(--shadow-press);
+  transition: transform .3s var(--ease);
+}
+.guide-step:hover .guide-step__num { transform: rotate(-12deg) scale(1.1); }
+.guide-step h3 { margin-bottom: 8px; }
+.guide-step .tag { padding: 0 8px; box-shadow: none; }
+
+.about-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+hr.divider.container {
+  width: min(var(--container), 100% - 2 * var(--gutter));
+  padding: 0;
+  margin-inline: auto;
+}
+
+/* 參考資料 */
+.ref-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.ref-card { padding: clamp(20px, 4vw, 36px); }
+.ref-card h2 { margin-bottom: 16px; }
+.ref-list { display: grid; gap: 16px; }
+.ref-list li {
+  display: grid;
+  gap: 4px;
+  padding-left: 28px;
+  position: relative;
+}
+.ref-list li::before {
+  content: "";
+  position: absolute;
+  left: 4px; top: .55em;
+  width: 12px; height: 12px;
+  background: var(--accent-primary);
+  border: var(--line);
+  border-radius: 50% 40% 55% 45%;
+}
+.ref-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.ref-list a svg { width: 20px; height: 20px; transition: transform .2s var(--ease); }
+.ref-list a:hover { color: var(--accent-primary); }
+.ref-list a:hover svg { transform: translate(2px, -2px); }
+.ref-note { margin-top: 20px; padding-top: 12px; border-top: 1.5px dashed var(--accent-secondary); }
+
+.swatches { display: flex; gap: 8px; }
+.swatches span {
+  width: 36px; height: 36px;
+  border: var(--line);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+}
+
+@media (max-width: 1023px) {
+  .guide-grid { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+}
+@media (max-width: 767px) {
+  .guide-grid { grid-template-columns: 1fr; }
+  .ref-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#C68B59">
+  <!-- 肉球 favicon（沿用期中作品）：掌心大肉球 + 四個小腳趾肉球 -->
+  <path d="M12 10.5c-2.3 0-4.2 1.8-4.2 4 0 1.8 1.4 3.5 4.2 3.5s4.2-1.7 4.2-3.5c0-2.2-1.9-4-4.2-4z"/>
+  <ellipse cx="6.5" cy="10" rx="1.6" ry="2.2" transform="rotate(-15 6.5 10)"/>
+  <ellipse cx="10" cy="7" rx="1.6" ry="2.2" transform="rotate(-5 10 7)"/>
+  <ellipse cx="14" cy="7" rx="1.6" ry="2.2" transform="rotate(5 14 7)"/>
+  <ellipse cx="17.5" cy="10" rx="1.6" ry="2.2" transform="rotate(15 17.5 10)"/>
+</svg>

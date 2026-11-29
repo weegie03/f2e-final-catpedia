@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="signin.pageTitle">會員登入｜にゃにこれ Catpedia</title>
+  <meta name="description" content="登入或註冊にゃにこれ Catpedia 會員。">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/signin.css">
+
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/common.js" defer></script>
+  <script src="./js/signin.js" type="module"></script>
+</head>
+<body data-page="signin">
+  <div class="loader" id="loader"></div>
+  <div id="site-header"></div>
+
+  <!-- 背景就是首頁百科主視覺那張圖 -->
+  <main id="main" class="signin-main">
+    <div class="signin-card sketch-card">
+
+      <!-- 步驟 1：選擇登入或註冊 -->
+      <section class="signin-view" id="viewChoose" aria-labelledby="chooseTitle">
+        <h1 id="chooseTitle" data-i18n="signin.welcome">歡迎回來喵！</h1>
+        <p data-i18n="signin.intro">登入後可以替喜歡的品種按讚、保存養成遊戲進度。</p>
+        <div class="choose-actions">
+          <button class="btn" type="button" data-go="login" data-i18n="signin.login">Log in 登入</button>
+          <span class="choose-or">or</span>
+          <button class="btn btn--paper" type="button" data-go="signup" data-i18n="signin.signup">Sign up 註冊</button>
+        </div>
+        <button class="demo-link" type="button" data-go="demo" data-i18n="signin.demoLink">沒有帳號？使用示範帳號試玩 →</button>
+      </section>
+
+      <!-- 步驟 2：登入 / 註冊表單 -->
+      <section class="signin-view" id="viewForm" aria-labelledby="formTitle" hidden>
+        <button class="back-link" type="button" data-go="choose" data-i18n="signin.back">← 返回</button>
+        <h1 id="formTitle" data-i18n="signin.loginTitle">登入</h1>
+
+        <form class="auth-form" id="authForm" novalidate>
+          <div class="field" id="fieldName" hidden>
+            <label for="inputName" data-i18n="signin.name">暱稱</label>
+            <input class="input" id="inputName" name="name" type="text" autocomplete="nickname" maxlength="20" aria-describedby="errName">
+            <p class="field__error" id="errName" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="inputEmail" data-i18n="signin.email">Email</label>
+            <input class="input" id="inputEmail" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="errEmail" required>
+            <p class="field__error" id="errEmail" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="inputPassword" data-i18n="signin.password">密碼</label>
+            <div class="password-wrap">
+              <input class="input" id="inputPassword" name="password" type="password" autocomplete="current-password" aria-describedby="errPassword pwHint" required minlength="6">
+              <button class="pw-toggle" id="pwToggle" type="button" aria-pressed="false" aria-label="顯示密碼" data-i18n-attr="aria-label:signin.showPw">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="pw-toggle__slash" d="M4 4l16 16"/></svg>
+              </button>
+            </div>
+            <p class="field__hint" id="pwHint" data-i18n="signin.pwHint">至少 6 個字元</p>
+            <p class="field__error" id="errPassword" aria-live="polite"></p>
+          </div>
+
+          <p class="form-error" id="formError" role="alert"></p>
+
+          <button class="btn auth-submit" id="authSubmit" type="submit" data-i18n="signin.submitLogin">登入</button>
+        </form>
+
+        <div class="form-footer">
+          <button class="demo-link" type="button" data-go="demo" data-i18n="signin.fillDemo">一鍵填入示範帳號</button>
+          <p id="switchText" data-i18n-html="signin.toSignup">還沒有帳號？<button class="text-btn" type="button" data-go="signup">立即註冊</button></p>
+        </div>
+      </section>
+
+      <!-- 已登入 -->
+      <section class="signin-view" id="viewProfile" aria-labelledby="profileTitle" hidden>
+        <div class="profile-avatar" aria-hidden="true"></div>
+        <h1 id="profileTitle"></h1>
+        <p id="profileEmail"></p>
+        <div class="choose-actions">
+          <a class="btn" href="./index.html" data-i18n="signin.home">回首頁逛逛</a>
+          <button class="btn btn--paper" id="logoutBtn" type="button" data-i18n="signin.logout">登出</button>
+        </div>
+      </section>
+
+      <p class="mode-note" id="modeNote" hidden></p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
