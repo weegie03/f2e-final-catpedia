@@ -39,13 +39,17 @@
   let breeds = [];
   let knowledge = null;
 
+  // 布偶貓有獨立介紹頁，其他品種沿用品種頁的錨點連結。
+  const getBreedUrl = (breed) =>
+    breed.id === 'ragdoll' ? './ragdoll.html' : `./breeds.html#${encodeURIComponent(breed.id)}`;
+
   /* ---------- 貓房間 ---------- */
   const renderRoom = () => {
     const grid = document.getElementById('roomGrid');
     document.getElementById('roomTitle').innerHTML = t('room.title', { n: breeds.length });
     grid.innerHTML = breeds.map((b) => `
       <li class="room-cat">
-        <a href="./breeds.html#${encodeURIComponent(b.id)}"
+        <a href="${getBreedUrl(b)}"
            aria-label="${escapeHTML(t('room.aria', { name: L(b, 'name'), size: L(b, 'size'), coat: L(b, 'coat') }))}">
           <span class="room-cat__tip" aria-hidden="true">${escapeHTML(C.lang === 'en' ? L(b, 'size') : b.name_en)} · ${escapeHTML(C.lang === 'en' ? L(b, 'coat') : b.size)}</span>
           ${catSVG(b.look || {})}
@@ -95,7 +99,7 @@
         raw: b,
         title: L(b, 'name'),
         meta: C.lang === 'en' ? b.name_zh : b.name_en,
-        url: `./breeds.html#${encodeURIComponent(b.id)}`,
+        url: getBreedUrl(b),
         haystack: [b.name_zh, b.name_en, b.origin, b.origin_en, b.size, b.size_en, b.coat, b.coat_en, b.summary, b.summary_en]
           .join(' ').toLowerCase(),
       })),
@@ -357,7 +361,7 @@
       <button class="filter-summary__clear" type="button" data-clear>${t('filter.clear')}</button>
       <span class="filter-summary__status" aria-live="polite">${list.length ? t('filter.result', { n: list.length }) : t('filter.none')}</span>
       ${list.length ? `<span class="filter-results">${list.map((b) => `
-        <a class="mini-cat" href="./breeds.html#${encodeURIComponent(b.id)}">${catSVG(b.look || {})}<span>${escapeHTML(L(b, 'name'))}</span></a>`).join('')}</span>` : ''}`;
+        <a class="mini-cat" href="${getBreedUrl(b)}">${catSVG(b.look || {})}<span>${escapeHTML(L(b, 'name'))}</span></a>`).join('')}</span>` : ''}`;
   };
 
   // 打開 / 關閉選單（點擊或鍵盤用；滑鼠移上去由 CSS :hover 負責）

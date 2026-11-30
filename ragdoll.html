@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="ragdoll.pageTitle">布偶貓品種百科｜にゃにこれ Catpedia</title>
+  <meta name="description" content="布偶貓的毛色、性格、健康保養與飼養重點介紹。">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/ragdoll.css">
+
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/common.js" defer></script>
+  <script src="./js/ragdoll.js" defer></script>
+</head>
+<body data-page="breeds">
+  <div class="loader" id="loader"></div>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="ragdoll-hero" aria-labelledby="ragdollTitle">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="目前位置" data-i18n-attr="aria-label:breadcrumb">
+          <a href="./index.html" data-i18n="nav.home">首頁</a>
+          <span aria-hidden="true">›</span>
+          <a href="./breeds.html" data-i18n="nav.breeds">品種</a>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page" data-i18n="ragdoll.crumb">布偶貓</span>
+        </nav>
+
+        <div class="ragdoll-heading">
+          <a class="ragdoll-nav-btn btn btn--paper" id="ragdollPrev" href="./breeds.html" aria-label="上一個品種" data-i18n-attr="aria-label:ragdoll.prevLabel">←</a>
+          <h1 id="ragdollTitle" data-i18n-html="ragdoll.title">布偶貓 (Ragdoll)</h1>
+          <a class="ragdoll-nav-btn btn btn--paper" id="ragdollNext" href="./breeds.html" aria-label="下一個品種" data-i18n-attr="aria-label:ragdoll.nextLabel">→</a>
+        </div>
+
+        <div class="ragdoll-basic">
+          <article class="ragdoll-photo sketch-card reveal">
+            <div class="ragdoll-photo__visual" id="coatVisual" role="img" aria-label="海豹雙色布偶貓插圖" data-i18n-attr="aria-label:ragdoll.sealVisual"></div>
+            <h2 class="ragdoll-photo__title" id="coatTitle" data-i18n="ragdoll.sealName">海豹雙色</h2>
+          </article>
+
+          <article class="ragdoll-profile sketch-card reveal" aria-labelledby="profileTitle">
+            <header class="ragdoll-profile__header">
+              <h2 id="profileTitle" data-i18n="ragdoll.profileTitle">貓咪檔案卡</h2>
+            </header>
+            <dl class="ragdoll-profile__body">
+              <div class="ragdoll-profile__row">
+                <dt data-i18n="ragdoll.weight">體重</dt>
+                <dd data-i18n="ragdoll.weightValue">4.5–9 公斤</dd>
+              </div>
+              <div class="ragdoll-profile__row ragdoll-profile__colors">
+                <dt data-i18n="ragdoll.coatColor">毛色</dt>
+                <dd>
+                  <button class="tag ragdoll-coat is-active" type="button" data-coat="seal" aria-pressed="true" data-i18n="ragdoll.sealName">海豹雙色</button>
+                  <button class="tag ragdoll-coat" type="button" data-coat="blue" aria-pressed="false" data-i18n="ragdoll.blueName">藍雙色</button>
+                  <button class="tag ragdoll-coat" type="button" data-coat="point" aria-pressed="false" data-i18n="ragdoll.pointName">重點色</button>
+                </dd>
+              </div>
+              <div class="ragdoll-profile__row">
+                <dt data-i18n="ragdoll.shedding">掉毛程度</dt>
+                <dd data-i18n="ragdoll.sheddingValue">中等；換季較明顯</dd>
+              </div>
+              <div class="ragdoll-profile__row">
+                <dt data-i18n="ragdoll.lifespan">平均壽命</dt>
+                <dd data-i18n="ragdoll.lifespanValue">13–15 年</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="ragdoll-tabs-wrap">
+          <div class="ragdoll-tabs" role="tablist" aria-label="布偶貓內容分類" data-i18n-attr="aria-label:ragdoll.tabsLabel">
+            <button class="ragdoll-tab" type="button" role="tab" id="ragdoll-tab-overview" data-tab="overview" aria-selected="true" aria-controls="ragdollTabPanel" tabindex="0" data-i18n="ragdoll.tabOverview">概覽</button>
+            <button class="ragdoll-tab" type="button" role="tab" id="ragdoll-tab-personality" data-tab="personality" aria-selected="false" aria-controls="ragdollTabPanel" tabindex="-1" data-i18n="ragdoll.tabPersonality">性格特徵</button>
+            <button class="ragdoll-tab" type="button" role="tab" id="ragdoll-tab-health" data-tab="health" aria-selected="false" aria-controls="ragdollTabPanel" tabindex="-1" data-i18n="ragdoll.tabHealth">健康保養</button>
+            <button class="ragdoll-tab" type="button" role="tab" id="ragdoll-tab-diet" data-tab="diet" aria-selected="false" aria-controls="ragdollTabPanel" tabindex="-1" data-i18n="ragdoll.tabDiet">主糧推薦</button>
+          </div>
+        </div>
+
+        <section class="ragdoll-tab-panel sketch-card" id="ragdollTabPanel" role="tabpanel" tabindex="0" aria-labelledby="ragdoll-tab-overview">
+          <div id="ragdollTabContent" aria-live="polite"></div>
+        </section>
+
+        <section class="ragdoll-interactive" aria-labelledby="interactiveTitle">
+          <div class="ragdoll-divider">
+            <hr class="divider">
+            <h2 id="interactiveTitle" data-i18n="ragdoll.interactive">互動模式</h2>
+            <hr class="divider">
+          </div>
+          <div class="ragdoll-interactive__buttons">
+            <button class="btn" id="ragdollMyths" type="button" data-i18n="ragdoll.mythButton">你不知道的關於貓咪的迷思</button>
+            <a class="btn" href="./cat_game.html" data-i18n="ragdoll.gameButton">貓咪養成小遊戲</a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="ragdoll-modal sketch-card" id="ragdollModal" aria-labelledby="ragdollModalTitle">
+    <div class="ragdoll-modal__header">
+      <h2 id="ragdollModalTitle" data-i18n="ragdoll.modalTitle">關於布偶貓的迷思與真相</h2>
+      <button class="ragdoll-modal__close" id="ragdollModalClose" type="button" aria-label="關閉視窗" data-i18n-attr="aria-label:ragdoll.modalClose">×</button>
+    </div>
+    <div class="ragdoll-modal__body" id="ragdollMythList"></div>
+  </dialog>
+
+  <div id="site-footer"></div>
+</body>
+</html>
