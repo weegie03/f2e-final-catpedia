@@ -9,6 +9,7 @@
   const tabPanel = document.getElementById('ragdollTabPanel');
   const tabContent = document.getElementById('ragdollTabContent');
   const modal = document.getElementById('ragdollModal');
+  const partsModal = document.getElementById('ragdollPartsModal');
   const mythList = document.getElementById('ragdollMythList');
   let activeTab = 'overview';
 
@@ -120,6 +121,21 @@
   document.getElementById('ragdollModalClose').addEventListener('click', () => modal.close());
   modal.addEventListener('click', (event) => {
     if (event.target === modal) modal.close();
+  });
+
+  document.getElementById('ragdollPartsOpen').addEventListener('click', () => {
+    if (typeof partsModal.showModal === 'function') partsModal.showModal();
+  });
+  document.getElementById('ragdollPartsClose').addEventListener('click', () => partsModal.close());
+  partsModal.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    partsModal.close();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && partsModal.open) partsModal.close();
+  });
+  partsModal.addEventListener('click', (event) => {
+    if (event.target === partsModal) partsModal.close();
   });
 
   C.loadJSON('./data/breeds.json').then((data) => {
