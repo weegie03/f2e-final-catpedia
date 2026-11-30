@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="game.pageTitle">貓咪養成小遊戲｜にゃにこれ Catpedia</title>
+  <meta name="description" content="照顧布偶貓，透過每一次選擇一起成長，看看牠會走向哪個結局。" data-i18n-attr="content:game.metaDescription">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/cat_game.css">
+
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/common.js" defer></script>
+  <script src="./js/cat_game.js" defer></script>
+</head>
+<body data-page="breeds">
+  <div class="loader" id="loader"></div>
+  <div id="site-header"></div>
+
+  <main id="main" class="container">
+    <section class="game-window sketch-card" aria-labelledby="gameTitle">
+      <header class="game-toolbar">
+        <button class="game-toolbar__restart" id="gameRestart" type="button" data-i18n="game.restart">重新開始！</button>
+        <h1 id="gameTitle" data-i18n="game.title">貓咪養成小遊戲</h1>
+        <button class="game-toolbar__close" id="gameClose" type="button" aria-label="返回布偶貓介紹頁" data-i18n-attr="aria-label:game.closeLabel">×</button>
+      </header>
+
+      <div class="game-content">
+        <div class="game-stage" id="gameStage">
+          <aside class="game-meters game-meters--left" id="gameMetersLeft" aria-label="貓咪狀態" data-i18n-attr="aria-label:game.metersLabel"></aside>
+
+          <section class="game-pet-panel" aria-label="貓咪目前狀態" data-i18n-attr="aria-label:game.petPanelLabel">
+            <div class="game-pet-frame">
+              <div class="game-pet-art" id="gamePetArt" role="img"></div>
+            </div>
+            <div class="game-story">
+              <p class="game-stage-count" id="gameStageCount" aria-live="polite"></p>
+              <h2 id="gameScenarioTitle"></h2>
+              <p id="gameScenarioText" aria-live="polite"></p>
+              <div class="game-branch" id="gameBranch" aria-live="polite"></div>
+              <p class="game-feedback" id="gameFeedback" aria-live="polite"></p>
+              <div class="game-end-inline" id="gameEndInline" hidden>
+                <button class="btn btn--paper" id="gameShowEnding" type="button" data-i18n="game.viewEnding">查看結局</button>
+                <button class="btn" id="gameEndRestart" type="button" data-i18n="game.restartFromStart">重新開始養成</button>
+                <a class="btn btn--paper" id="gameEndReturn" href="./ragdoll.html" data-i18n="game.returnBreed">返回貓咪介紹頁</a>
+              </div>
+            </div>
+          </section>
+
+          <aside class="game-meters game-meters--right" id="gameMetersRight" aria-label="貓咪狀態" data-i18n-attr="aria-label:game.metersLabel"></aside>
+        </div>
+
+        <section class="game-actions" id="gameActions" aria-label="選擇照顧方式" data-i18n-attr="aria-label:game.actionsLabel">
+          <button class="game-choice btn btn--paper" id="gameChoiceA" type="button"></button>
+          <button class="game-choice btn btn--paper" id="gameChoiceB" type="button"></button>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="game-ending sketch-card" id="gameEnding" aria-labelledby="gameEndingTitle">
+    <div class="game-ending__content" id="gameEndingContent"></div>
+  </dialog>
+
+  <div id="site-footer"></div>
+</body>
+</html>
