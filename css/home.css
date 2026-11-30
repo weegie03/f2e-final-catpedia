@@ -6,9 +6,14 @@
 /* ---------- ① 搜尋區 ---------- */
 .search-hero {
   padding-top: clamp(40px, 8vw, 88px);
-  padding-bottom: 16px;
   text-align: center;
 }
+
+/* 首頁各區塊之間由引導線 (.ink-gap) 負責間距，
+   所以拿掉區塊本身的上下留白，讓線的兩端和區塊只隔一格筆記紙 */
+.hero-visual.section,
+.cat-room.section { padding-block: 0; }
+.features.section { padding-top: 0; }
 .search-hero__title { margin-bottom: 16px; }
 
 /* See more 了解更多：滑鼠移上去時文字往左移、箭頭從左邊滑出來 */

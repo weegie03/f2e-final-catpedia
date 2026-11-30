@@ -6,7 +6,7 @@
    4. 載入動畫（Loading… 上面有小黑貓跳來跳去）
    5. 頁尾吸貓金句輪播、數字動畫、回到頂端
    6. 貓掌點擊留下爪痕（每次形狀都不一樣）
-   7. 玻璃筆引導線（往下滑拉長、滑過去縮回）
+   7. 捲動引導線（往下滑拉長、滑過去縮回）
    8. 共用小工具：toast 提示、讀取 JSON、畫貓咪 SVG
    ※ 頁面需要：<div id="site-header"></div>、<div id="site-footer"></div>、
      <div class="loader" id="loader"></div>，<body data-page="index | breeds | knowledge | about | signin">
@@ -584,70 +584,34 @@ const Catpedia = (() => {
   };
 
   /* =====================================================
-     7. 玻璃筆引導線
-     頁面上每個 <div class="ink-gap" data-ink> 會畫一條細細的直線，像用玻璃沾水筆畫的：
+     7. 捲動引導線
+     頁面上每個 <div class="ink-gap" data-ink> 會畫一條深棕色的直線（實線）：
      - 這段區域捲進畫面 → 線從上往下「拉長」
      - 繼續往下捲、這段快離開畫面 → 線從上面「縮回去」
      - 往回捲時動作相反
-     筆觸：下筆處有一點墨水暈開、尾端收尖；墨色從上到下慢慢變淡（墨水用完的感覺），
-     再加一條很細的亮光，表現玻璃筆濕潤的墨水光澤
+     線的上下兩端各留一格筆記紙的距離，和前後區塊剛好接上
      ===================================================== */
   const NS = 'http://www.w3.org/2000/svg';
-  const INK_W = 1.25; // 線的半寬（px），越小越細
-
-  // 計算一段筆畫的外框：s = 0 是下筆處，s = 1 是收筆處
-  const inkPath = (y0, y1, maxW, seed, x0 = 20) => {
-    const len = y1 - y0;
-    if (len < 1) return '';
-    const steps = Math.max(10, Math.round(len / 5));
-    const left = [];
-    const right = [];
-    for (let i = 0; i <= steps; i++) {
-      const s = i / steps;
-      const y = y0 + len * s;
-      const taperIn = Math.min(1, s / 0.04) ** 0.5;           // 下筆：很快變粗
-      const taperOut = Math.min(1, (1 - s) / 0.3) ** 0.8;     // 收筆：慢慢收尖
-      const pool = 0.9 * Math.exp(-s * len / 6);              // 下筆處墨水暈開
-      const w = maxW * taperIn * taperOut + pool * taperIn;
-      const x = x0 + Math.sin(y * 0.03 + seed) * 0.35;        // 幾乎是直線，只有手的微微抖動
-      left.push(`${(x - w).toFixed(2)},${y.toFixed(1)}`);
-      right.unshift(`${(x + w).toFixed(2)},${y.toFixed(1)}`);
-    }
-    return `M${left.join(' L')} L${right.join(' L')} Z`;
-  };
-
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
   const initInkLines = () => {
     const gaps = [...document.querySelectorAll('[data-ink]')];
     if (!gaps.length) return;
 
-    const lines = gaps.map((gap, i) => {
+    const lines = gaps.map((gap) => {
       const svg = document.createElementNS(NS, 'svg');
       svg.setAttribute('aria-hidden', 'true');
-      // 墨色漸層：上面濃、下面淡
-      svg.innerHTML = `
-        <defs>
-          <linearGradient id="inkGrad${i}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="100">
-            <stop offset="0" stop-color="#4A392D" stop-opacity=".95"/>
-            <stop offset="1" stop-color="#6E5848" stop-opacity=".55"/>
-          </linearGradient>
-        </defs>
-        <path class="ink-gap__ink" fill="url(#inkGrad${i})"/>
-        <path class="ink-gap__shine"/>`;
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', '20');
+      line.setAttribute('x2', '20');
+      svg.appendChild(line);
       gap.appendChild(svg);
-      return {
-        svg,
-        grad: svg.querySelector('linearGradient'),
-        ink: svg.querySelector('.ink-gap__ink'),
-        shine: svg.querySelector('.ink-gap__shine'),
-        seed: i * 1.7,
-      };
+      return { svg, line };
     });
 
     const update = () => {
       const vh = window.innerHeight;
-      lines.forEach(({ svg, grad, ink, shine, seed }) => {
+      lines.forEach(({ svg, line }) => {
         const r = svg.getBoundingClientRect();
         const h = r.height;
         svg.setAttribute('viewBox', `0 0 40 ${h}`);
@@ -656,13 +620,9 @@ const Catpedia = (() => {
         let head = clamp01(p / 0.5);          // 前半段：往下拉長
         let tail = clamp01((p - 0.6) / 0.4);  // 後半段：從上面縮回去
         if (reduceMotion()) { head = 1; tail = 0; }
-        const y0 = tail * h;
-        const y1 = head * h;
-        grad.setAttribute('y1', y0);
-        grad.setAttribute('y2', Math.max(y1, y0 + 1));
-        ink.setAttribute('d', inkPath(y0, y1, INK_W, seed));
-        // 墨水的亮光：比線更細、稍微偏左，只出現在中段
-        shine.setAttribute('d', inkPath(y0 + (y1 - y0) * 0.12, y1 - (y1 - y0) * 0.3, 0.28, seed, 19.55));
+        line.setAttribute('y1', (tail * h).toFixed(1));
+        line.setAttribute('y2', (head * h).toFixed(1));
+        line.style.opacity = head - tail < 0.01 ? '0' : '1';
       });
     };
 

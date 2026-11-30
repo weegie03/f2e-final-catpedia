@@ -591,16 +591,16 @@ html[data-lang="en"] [data-lang-option="en"] {
 }
 .reveal.is-in { opacity: 1; transform: none; }
 
-/* ---------- 9. 玻璃筆引導線 ----------
-   區塊之間一條細細的直線：捲動時從上往下拉長，捲過去後從上面縮回去；
-   下筆處墨水微微暈開、尾端收尖，墨色由濃到淡，中間帶一點濕潤的亮光 */
+/* ---------- 9. 捲動引導線 ----------
+   區塊之間一條深棕色實線：捲動時從上往下拉長，捲過去後從上面縮回去。
+   上下各留「一格筆記紙」(var(--paper-gap)) 的空隙，和前後區塊接起來 */
 .ink-gap {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: 200px;
-  margin-top: 24px;
+  height: 300px;
+  padding-block: var(--paper-gap);
   pointer-events: none;
 }
 .ink-gap__label {
@@ -612,7 +612,12 @@ html[data-lang="en"] [data-lang-option="en"] {
   width: 40px;
   overflow: visible;
 }
-.ink-gap__shine { fill: #FFF8F0; opacity: .55; }
+.ink-gap line {
+  stroke: var(--text-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: opacity .15s;
+}
 @keyframes hint-bob { 50% { transform: translateY(6px); } }
 
 /* ---------- 10. 貓掌游標與爪痕（只在有滑鼠的裝置） ---------- */
