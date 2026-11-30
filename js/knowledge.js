@@ -5,17 +5,19 @@
    3. 翻牌卡片：點擊翻面、全部翻開 / 蓋回、已翻開進度
    4. 網址同步：knowledge.html?tab=eye_features&card=eye-02
    5. 切換中英文時重新產生內容（保留目前翻開的卡片）
+   6. 每個分類的小節（文字＋插圖預留位置，左右交錯）、表格與資料來源
    ========================================================= */
 
 (() => {
   'use strict';
 
   const C = window.Catpedia;
-  const { escapeHTML, loadJSON, catSVG, reduceMotion, t, L } = C;
+  const { escapeHTML, loadJSON, catSVG, reduceMotion, observeReveal, t, L } = C;
 
   const tabsEl = document.getElementById('knTabs');
   const panelEl = document.getElementById('knPanel');
   const introEl = document.getElementById('knIntro');
+  const articleEl = document.getElementById('knArticle');
   const cardsEl = document.getElementById('knCards');
   const progressEl = document.getElementById('knProgress');
   const flipAllBtn = document.getElementById('knFlipAll');
@@ -99,6 +101,7 @@
     panelEl.setAttribute('aria-labelledby', `tab-${currentTab}`);
 
     renderIntro(category, index, animate);
+    renderArticle(category);
     renderCards(category, animate);
 
     // 網址同步（重新整理或分享連結時會停在同一個分類）
@@ -124,6 +127,78 @@
       </div>
       <div class="kn-intro__art" aria-hidden="true">${art}</div>`;
     if (animate) replayEnter(introEl);
+  };
+
+  /* ---------- 小節、表格、資料來源 ----------
+     小節照 wireframe 左右交錯：文字｜插圖、插圖｜文字……
+     figure.image 還是空字串時，先顯示「插圖準備中」的預留框，之後填入圖片路徑就會自動換成圖 */
+  const PLACEHOLDER_LOOKS = [
+    { color: 'var(--surface-paper)' },
+    { color: 'var(--surface-inset)', pattern: 'tabby' },
+    { color: 'var(--accent-secondary)' },
+    { color: 'var(--surface-paper)', pattern: 'point' },
+  ];
+
+  const renderFigure = (figure = {}, i) => {
+    const caption = L(figure, 'caption');
+    const media = figure.image
+      ? `<img src="${escapeHTML(figure.image)}" alt="${escapeHTML(caption || '')}" loading="lazy">`
+      : `<div class="kn-figure__placeholder">${catSVG(PLACEHOLDER_LOOKS[i % PLACEHOLDER_LOOKS.length])}<span>${t('kn.figurePending')}</span></div>`;
+    return `
+      <figure class="kn-figure">
+        ${media}
+        ${caption ? `<figcaption>${escapeHTML(caption)}</figcaption>` : ''}
+      </figure>`;
+  };
+
+  // 表格的格子可以是文字，或 [名稱, 基因代號]
+  const renderCell = (cell) => (Array.isArray(cell)
+    ? `${escapeHTML(cell[0])}<span class="kn-gene">${escapeHTML(cell[1])}</span>`
+    : escapeHTML(cell));
+
+  const renderTable = (table) => {
+    const head = L(table, 'head') || [];
+    const rows = L(table, 'rows') || [];
+    const title = L(table, 'title');
+    const note = L(table, 'note');
+    return `
+      <figure class="kn-table reveal">
+        <h3 class="kn-table__title">${escapeHTML(title)}</h3>
+        <p class="kn-table__hint" aria-hidden="true">${t('kn.tableHint')}</p>
+        <div class="kn-table__scroll" tabindex="0" role="region" aria-label="${escapeHTML(title)}">
+          <table>
+            <thead><tr>${head.map((h) => `<th scope="col">${escapeHTML(h)}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${rows.map((row) => `<tr>${row.map((cell, c) => (c === 0
+                ? `<th scope="row">${renderCell(cell)}</th>`
+                : `<td>${renderCell(cell)}</td>`)).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        ${note ? `<figcaption class="kn-table__note">${escapeHTML(note)}</figcaption>` : ''}
+      </figure>`;
+  };
+
+  const renderArticle = (category) => {
+    const sections = category.sections || [];
+    const tables = category.tables || [];
+    const source = L(category, 'source');
+    if (!sections.length && !tables.length) {
+      articleEl.innerHTML = '';
+      return;
+    }
+    articleEl.innerHTML = `
+      ${sections.map((s, i) => `
+        <article class="kn-section reveal${i % 2 ? ' is-flipped' : ''}">
+          <div class="kn-section__text">
+            <h3>${escapeHTML(L(s, 'title'))}</h3>
+            ${(L(s, 'body') || []).map((p) => `<p>${escapeHTML(p)}</p>`).join('')}
+          </div>
+          ${renderFigure(s.figure, i)}
+        </article>`).join('')}
+      ${tables.map(renderTable).join('')}
+      ${source ? `<p class="kn-source">${escapeHTML(source)}</p>` : ''}`;
+    observeReveal(articleEl);
   };
 
   /* ---------- 翻牌卡片 ---------- */

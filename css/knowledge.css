@@ -172,6 +172,103 @@
   50% { box-shadow: 0 0 0 6px var(--accent-primary), var(--shadow-hover); }
 }
 
+/* ---------- 小節：文字＋插圖，左右交錯（依 wireframe） ---------- */
+.kn-article { margin-bottom: 24px; }
+
+.kn-section {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+  padding-block: 40px;
+  border-bottom: 1.5px dashed var(--rule);
+}
+.kn-section.is-flipped .kn-figure { order: -1; }
+.kn-section__text h3 { margin-bottom: 12px; }
+.kn-section__text p + p { margin-top: 12px; }
+
+/* 插圖：還沒有圖片時顯示預留框，之後在 knowledge.json 填入 figure.image 就會換成圖 */
+.kn-figure { margin: 0; }
+.kn-figure img,
+.kn-figure__placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-card);
+}
+.kn-figure img {
+  object-fit: cover;
+  border: var(--line);
+  box-shadow: var(--shadow);
+}
+.kn-figure__placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: var(--accent-primary);
+  background: var(--bg-alt);
+  border: 1.5px dashed var(--accent-primary);
+}
+.kn-figure__placeholder .cat-svg { width: 88px; opacity: .85; }
+.kn-figure figcaption {
+  margin-top: 12px;
+  padding-left: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  border-left: 3px solid var(--accent-secondary);
+}
+
+/* ---------- 表格 ---------- */
+.kn-table { margin: 48px 0 0; }
+.kn-table__title { margin-bottom: 12px; }
+.kn-table__hint { display: none; margin-bottom: 6px; color: var(--accent-primary); }
+.kn-table__scroll {
+  overflow-x: auto;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-primary) transparent;
+}
+.kn-table table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+.kn-table th,
+.kn-table td {
+  padding: 10px 16px;
+  line-height: 1.5;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1.5px dashed var(--rule);
+}
+.kn-table thead th {
+  color: var(--text-on-accent);
+  background: var(--text-primary);
+  border-bottom: 0;
+  white-space: nowrap;
+}
+.kn-table tbody tr:nth-child(even) { background: var(--bg-alt); }
+.kn-table tbody tr:last-child > * { border-bottom: 0; }
+.kn-table tbody tr { transition: background-color .12s; }
+.kn-table tbody tr:hover { background: var(--surface-inset); }
+.kn-table tbody th { font-weight: 700; }
+/* 基因代號：放在名稱下一行，用焦糖色區分 */
+.kn-gene { display: block; color: var(--accent-primary); letter-spacing: .04em; white-space: nowrap; }
+.kn-table__note { margin-top: 10px; color: var(--text-secondary); }
+
+.kn-source {
+  margin-top: 32px;
+  padding-top: 8px;
+  text-align: right;
+  color: var(--text-secondary);
+  border-top: 1.5px dashed var(--rule);
+}
+
+.kn-quiz-title { margin: 56px 0 16px; text-align: center; }
+
 /* ---------- 響應式 ---------- */
 @media (max-width: 1023px) {
   .kn-cards { grid-template-columns: repeat(2, 1fr); gap: 24px; }
@@ -185,6 +282,12 @@
   .kn-intro { grid-template-columns: 1fr; }
   .kn-intro__art,
   .kn-intro.is-flipped .kn-intro__art { order: -1; min-height: 180px; border-width: 0 0 2px 0; border-style: solid; }
+
+  /* 手機：小節改成上下排，文字在上、插圖在下 */
+  .kn-section { grid-template-columns: 1fr; padding-block: 28px; }
+  .kn-section.is-flipped .kn-figure { order: 0; }
+  .kn-figure__placeholder { aspect-ratio: 16 / 9; }
+  .kn-table__hint { display: block; }
 
   .kn-cards { grid-template-columns: 1fr; }
   .flip-card__inner { min-height: 220px; }

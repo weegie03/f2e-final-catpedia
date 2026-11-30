@@ -60,7 +60,7 @@ window.CATPEDIA_I18N = {
     'search.seeMore': '了解更多',
     'search.title': '你想知道<span class="highlight">喵</span>的什麼？',
     'search.label': '搜尋貓咪品種或冷知識',
-    'search.placeholder': '輸入品種、毛色、眼睛……',
+    'search.placeholder': '輸入品種、毛色、眼睛顏色等……',
     'search.clear': '清除搜尋文字',
     'search.submit': '搜尋',
     'search.results': '搜尋結果',
@@ -133,6 +133,9 @@ window.CATPEDIA_I18N = {
     'kn.hintFront': '點我翻牌看解答',
     'kn.hintBack': '再點一次翻回去',
     'kn.empty': '這個分類的冷知識還在整理中，敬請期待！',
+    'kn.quizTitle': '翻牌小測驗',
+    'kn.figurePending': '插圖準備中',
+    'kn.tableHint': '← 左右滑動看完整表格 →',
 
     /* ---------- 關於頁 ---------- */
     'about.pageTitle': '關於本站｜にゃにこれ Catpedia',
@@ -334,6 +337,9 @@ window.CATPEDIA_I18N = {
     'kn.hintFront': 'Tap to see the answer',
     'kn.hintBack': 'Tap again to flip back',
     'kn.empty': 'Fun facts for this topic are coming soon!',
+    'kn.quizTitle': 'Flip-card quiz',
+    'kn.figurePending': 'Illustration coming soon',
+    'kn.tableHint': '← Swipe to see the whole table →',
 
     /* ---------- About ---------- */
     'about.pageTitle': 'About | Nyanikore Catpedia',
