@@ -19,14 +19,14 @@
       visualKey: 'ragdoll.sealVisual',
       look: { color: 'var(--surface-paper)', pattern: 'bicolor', fluffy: true, eye: 'var(--accent-primary)' },
     },
-    blue: {
-      titleKey: 'ragdoll.blueName',
-      visualKey: 'ragdoll.blueVisual',
+    bluegray: {
+      titleKey: 'ragdoll.bluegrayName',
+      visualKey: 'ragdoll.bluegrayVisual',
       look: { color: 'var(--surface-inset)', pattern: 'bicolor', fluffy: true, eye: 'var(--accent-primary)' },
     },
-    point: {
-      titleKey: 'ragdoll.pointName',
-      visualKey: 'ragdoll.pointVisual',
+    chocolate: {
+      titleKey: 'ragdoll.chocolateName',
+      visualKey: 'ragdoll.chocolateVisual',
       look: { color: 'var(--surface-paper)', pattern: 'point', fluffy: true, eye: 'var(--accent-primary)' },
     },
   };
