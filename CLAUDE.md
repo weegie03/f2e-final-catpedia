@@ -22,7 +22,9 @@
 | `knowledge.html`、`css/knowledge.css`、`js/knowledge.js` | 組員 A | 冷知識 |
 | `about.html`、`css/about.css` | 組員 A | 關於 |
 | `signin.html`、`css/signin.css`、`js/signin.js` | 組員 A | 登入 |
-| `breeds.html`、`css/breeds.css`、`js/breeds.js`、`js/game.js` | 組員 B | 品種介紹、養成遊戲 |
+| `breeds.html`、`css/breeds.css`、`js/breeds.js` | 組員 A | 品種總覽（貓咪房間＋全部品種列表），是所有品種頁的入口 |
+| 各品種介紹頁（`ragdoll.html`、`css/ragdoll.css`、`js/ragdoll.js`…） | 組員 B | 每個品種一組檔案，檔名用品種 id |
+| `cat_game.html`、`css/cat_game.css`、`js/cat_game.js` | 組員 B | 養成遊戲 |
 | `css/common.css`、`js/common.js`、`js/i18n.js` | **共用** | 修改前先在群組說，避免衝突 |
 | `js/firebase-init.js` | **共用** | Firebase 設定與共用讀寫 |
 | `data/breeds.json`、`data/knowledge.json` | **共用** | 欄位規則見第 8 節 |
@@ -58,7 +60,7 @@
   <script src="./js/common.js" defer></script>
   <script src="./js/breeds.js" defer></script>
 </head>
-<body data-page="breeds">          <!-- index | breeds | knowledge | about | signin -->
+<body data-page="breeds">          <!-- index | breeds | knowledge | about | signin；各品種介紹頁也用 breeds -->
   <div class="loader" id="loader"></div>   <!-- 第一次進站的載入動畫 -->
   <div id="site-header"></div>             <!-- 導覽列（common.js 自動產生） -->
 
@@ -185,7 +187,12 @@
   - `energy`：`低`／`中`／`高`
   - `shedding`：`少`／`中`／`多`
 - 可以自由**新增**欄位（例如照片、性格分數）；**不要刪除或改名**既有欄位。
-- **重要約定**：首頁和搜尋會連到 `./breeds.html#品種id`（例如 `#maine-coon`）。品種頁上每隻貓的卡片或區塊，**`id` 必須等於 breeds.json 的 `id`**，連結才會跳對位置。
+- **網站結構**：首頁 → `breeds.html`（品種總覽：貓咪房間＋全部品種卡片）→ 各品種介紹頁（例如 `ragdoll.html`）。
+- **做好一個品種介紹頁時，只要改 breeds.json，不用改任何 JS：**
+  - 加上 `"page": "./xxx.html"`：首頁貓房間、搜尋、篩選、品種總覽的卡片都會自動連到這一頁。
+  - 想讓牠出現在貓咪房間圖裡，再加上 `"scene": { "x": 36, "y": 84, "w": 11, "image": "" }`：`x`、`y` 是貓腳底在圖上的位置（百分比），`w` 是貓的寬度（百分比），`image` 是手繪圖路徑，留空會先用向量貓。
+  - 範例見 breeds.json 裡的布偶貓。
+- 還沒有介紹頁的品種，連結會指到 `./breeds.html#品種id`，自動捲到品種總覽頁上那張卡片（卡片的 `id` 就是品種 id）。
 
 ### `data/knowledge.json`
 - `categories`（分類）和 `items`（題目），英文版一樣加 `_en`。

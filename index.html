@@ -89,13 +89,19 @@
     <!-- ② 百科主視覺 -->
     <section class="hero-visual section" id="heroVisual" aria-labelledby="heroTitle">
       <div class="container">
-        <a class="hero-visual__link sketch-card reveal" href="./breeds.html">
-          <img src="./assets/images/hero.svg" alt="打開的貓咪百科上坐著一隻貓" data-i18n-attr="alt:hero.alt" width="1200" height="600">
-          <div class="hero-visual__caption">
-            <h2 id="heroTitle" data-i18n="hero.title">走進貓咪百科</h2>
-            <span class="btn" data-i18n="hero.cta">開始探索品種 →</span>
+        <!-- 主視覺：貓咪房間圖，房間裡的貓可以直接點（和品種頁同一套，由 home.js 呼叫 Catpedia.renderSceneCats 產生） -->
+        <div class="hero-room sketch-card reveal">
+          <div class="cat-scene__stage" id="heroScene" role="group" aria-label="貓咪房間：點房間裡的貓咪可以打開牠的介紹頁" data-i18n-attr="aria-label:breeds.sceneLabel">
+            <img src="./assets/images/cat-room.jpg" alt="有貓跳台、吊床和圓地毯的貓咪房間" data-i18n-attr="alt:hero.alt" width="1376" height="768">
           </div>
-        </a>
+          <div class="hero-visual__caption">
+            <div class="hero-visual__titles">
+              <h2 id="heroTitle" data-i18n="hero.title">走進貓咪百科</h2>
+              <p class="hero-visual__hint" data-i18n="hero.hint">點房間裡的貓咪，或走進品種頁認識每一種貓</p>
+            </div>
+            <a class="btn" href="./breeds.html" data-i18n="hero.cta">開始探索品種 →</a>
+          </div>
+        </div>
       </div>
       <!-- 玻璃筆引導線 2：主視覺 → 貓房間 -->
       <div class="ink-gap" data-ink aria-hidden="true"></div>
@@ -111,7 +117,13 @@
         </header>
 
         <div class="room sketch-card reveal">
-          <p class="room__swipe-hint" aria-hidden="true" data-i18n="room.swipe">← 用手指左右滑動 →</p>
+          <p class="room__swipe-hint" aria-hidden="true" data-i18n="room.swipe">← 左右滑動，或按箭頭看更多 →</p>
+          <button class="room__arrow room__arrow--prev" id="roomPrev" type="button" aria-controls="roomGrid" aria-label="上一組貓咪" data-i18n-attr="aria-label:room.prev">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <button class="room__arrow room__arrow--next" id="roomNext" type="button" aria-controls="roomGrid" aria-label="下一組貓咪" data-i18n-attr="aria-label:room.next">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
           <ul class="room__grid" id="roomGrid" aria-label="貓咪品種列表" data-i18n-attr="aria-label:room.label">
             <!-- 由 home.js 依照 data/breeds.json 產生 -->
           </ul>

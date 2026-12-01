@@ -363,57 +363,77 @@
 .mini-cat .cat-svg { width: 60px; }
 .mini-cat:hover { background: var(--surface-paper); border-color: var(--text-primary); box-shadow: var(--shadow); transform: translate(-2px, -2px); }
 
-/* ---------- ② 百科主視覺 ---------- */
-.hero-visual__link {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  text-decoration: none;
-  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
-}
-.hero-visual__link img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
-  transition: transform .6s var(--ease);
-}
-.hero-visual__link:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--shadow-sketch); }
-.hero-visual__link:hover img { transform: scale(1.04); }
-.hero-visual__link:active { transform: translate(2px, 2px); box-shadow: var(--shadow-press); }
+/* ---------- ② 百科主視覺：貓咪房間（房間裡的貓可以直接點） ----------
+   場景與貓咪的樣式在 common.css（和品種總覽頁共用） */
+.hero-room { position: relative; overflow: hidden; }
 
+/* 標題列放在圖片下方 */
 .hero-visual__caption {
-  position: absolute;
-  left: 24px; bottom: 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 12px 20px;
-  padding: 12px 20px;
+  padding: 14px 24px;
   background: var(--surface-paper);
-  border: var(--line);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow);
+  border-top: var(--line);
 }
-.hero-visual__caption .btn { pointer-events: none; }
-.hero-visual__link:hover .hero-visual__caption .btn { transform: translate(-2px, -2px); box-shadow: var(--shadow-hover); }
+.hero-visual__hint { color: var(--text-secondary); }
 
 /* ---------- ③ 貓房間 ---------- */
+/* 像 banner 一樣的一排貓：手指直接滑、滑鼠可以拖曳，兩側有 ‹ › 箭頭 */
 .room {
   position: relative;
-  padding: 24px;
+  padding: 16px 0 20px;
   /* 上半部是牆、下方是地板，做出「房間」的感覺 */
   background:
-    linear-gradient(to bottom, transparent 78%, var(--surface-inset) 78%),
+    linear-gradient(to bottom, transparent 72%, var(--surface-inset) 72%),
     var(--surface-paper);
 }
-.room__swipe-hint { display: none; text-align: center; color: var(--accent-primary); margin-bottom: 8px; }
+.room__swipe-hint { text-align: center; color: var(--accent-primary); }
 
 .room__grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px 12px;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  position: relative;               /* 讓貓咪的 offsetLeft 以這一排為基準 */
+  overscroll-behavior-x: contain;
+  padding: 44px 64px 8px;           /* 上方留給名牌，左右留給箭頭 */
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 64px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;            /* 不顯示捲軸（改用箭頭和拖曳） */
+  -webkit-overflow-scrolling: touch;
 }
+.room__grid::-webkit-scrollbar { display: none; }
+.room-cat { flex: 0 0 150px; scroll-snap-align: start; }
+/* 用滑鼠拖曳時暫停對齊，放開後再吸附 */
+.room__grid.is-dragging { scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.room__grid.is-dragging a { pointer-events: none; }
+
+/* 左右箭頭 */
+.room__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  padding: 0;
+  color: var(--text-primary);
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-round);
+  box-shadow: var(--shadow);
+  transform: translateY(-50%);
+  transition: transform .12s var(--ease), box-shadow .12s var(--ease), opacity .2s;
+}
+.room__arrow svg { width: 22px; height: 22px; }
+.room__arrow--prev { left: 12px; }
+.room__arrow--next { right: 12px; }
+.room__arrow:hover { transform: translate(-2px, calc(-50% - 2px)); box-shadow: var(--shadow-hover); }
+.room__arrow:active { transform: translate(1px, calc(-50% + 1px)); box-shadow: var(--shadow-press); }
+.room__arrow:disabled { opacity: .3; pointer-events: none; }
 
 .room-cat a {
   position: relative;
@@ -460,13 +480,7 @@
 .cat-svg__tail { transform-origin: 70px 88px; }
 .room-cat a:hover .cat-svg__tail { animation: tail-wag .6s ease-in-out 2; }
 
-@keyframes cat-hop {
-  0% { transform: none; }
-  40% { transform: translateY(-14px) scaleY(1.05); }
-  70% { transform: translateY(0) scaleY(.94); }
-  100% { transform: none; }
-}
-@keyframes tail-wag { 50% { transform: rotate(-12deg); } }
+/* cat-hop、tail-wag 動畫定義在 common.css（和貓咪房間場景共用） */
 
 /* 載入中的骨架 & 錯誤訊息 */
 .room__state { grid-column: 1 / -1; padding: 32px; text-align: center; }
@@ -508,21 +522,7 @@
 
 /* ---------- 響應式 ---------- */
 @media (max-width: 1023px) {
-  /* 平板與手機：貓房間改成左右滑動 */
-  .room { padding: 16px 0; }
-  .room__swipe-hint { display: block; }
-  .room__grid {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 24px 16px 8px;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 16px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: var(--accent-primary) transparent;
-  }
-  .room-cat { flex: 0 0 132px; scroll-snap-align: start; }
+  .room-cat { flex-basis: 132px; }
 
   .feature-grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -531,14 +531,10 @@
   .search__box { padding-left: 16px; }
   .suggest__groups { gap: 20px; }
 
-  .hero-visual__link img { aspect-ratio: 4 / 3; }
-  .hero-visual__caption {
-    position: static;
-    border-width: 2px 0 0;
-    border-radius: 0;
-    box-shadow: none;
-    justify-content: space-between;
-  }
+  .hero-visual__caption { padding: 10px 16px; }
+  .room__grid { padding-inline: 54px; scroll-padding-inline: 54px; }
+  .room__arrow--prev { left: 6px; }
+  .room__arrow--next { right: 6px; }
 
   .feature-grid { grid-template-columns: 1fr; }
 }

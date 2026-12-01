@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="breeds.pageTitle">貓咪品種｜にゃにこれ Catpedia</title>
+  <meta name="description" content="走進貓咪房間，認識布偶貓、緬因貓、英國短毛貓等 13 種貓咪品種。">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/breeds.css">
+
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/common.js" defer></script>
+  <script src="./js/breeds.js" defer></script>
+</head>
+<body data-page="breeds">
+  <div class="loader" id="loader"></div>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- ① 貓咪房間：整張底圖，房間裡的貓可以點（位置寫在 data/breeds.json 的 scene 欄位） -->
+    <section class="breeds-hero" aria-labelledby="breedsTitle">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="目前位置" data-i18n-attr="aria-label:breadcrumb">
+          <a href="./index.html" data-i18n="nav.home">首頁</a> <span aria-hidden="true">›</span> <span aria-current="page" data-i18n="breeds.crumb">品種</span>
+        </nav>
+        <span class="eyebrow">Breeds</span>
+        <h1 id="breedsTitle" data-i18n-html="breeds.title">貓咪<span class="highlight">房間</span></h1>
+        <p data-i18n="breeds.desc">點房間裡的貓咪看牠的品種介紹，下方列出全部品種。</p>
+
+        <div class="cat-scene sketch-card">
+          <div class="cat-scene__stage" id="catScene" role="group" aria-label="貓咪房間：點房間裡的貓咪可以打開牠的介紹頁" data-i18n-attr="aria-label:breeds.sceneLabel">
+            <img src="./assets/images/cat-room.jpg" alt="有貓跳台、吊床和圓地毯的貓咪房間" data-i18n-attr="alt:hero.alt" width="1376" height="768">
+            <!-- 房間裡的貓由 breeds.js 產生 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 全部品種：每張卡片的 id = breeds.json 的 id，首頁和搜尋的 breeds.html#品種id 會跳到這裡 -->
+    <section class="section breeds-list" aria-labelledby="breedsListTitle">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow">All breeds</span>
+          <h2 id="breedsListTitle" data-i18n="breeds.listTitle">全部品種</h2>
+          <p id="breedsListDesc"></p>
+        </header>
+        <ul class="breed-grid" id="breedGrid">
+          <li class="breed-grid__state" data-i18n="room.loading">貓咪們正在走進房間…</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

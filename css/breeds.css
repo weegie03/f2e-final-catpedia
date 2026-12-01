@@ -1,0 +1,73 @@
+/* =========================================================
+   breeds.css — 品種總覽頁（貓咪房間）專屬樣式
+   區塊：① 貓咪房間場景 ② 全部品種卡片
+   ========================================================= */
+
+/* ---------- ① 貓咪房間 ---------- */
+.breeds-hero { padding-top: clamp(32px, 6vw, 64px); text-align: center; }
+.breeds-hero p { margin-top: 8px; }
+
+.cat-scene { margin-top: 32px; overflow: hidden; }
+
+/* ---------- ② 全部品種卡片 ---------- */
+.breed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.breed-grid__state { grid-column: 1 / -1; padding: 32px; text-align: center; }
+
+.breed-card {
+  display: flex;
+  gap: 16px;
+  height: 100%;
+  padding: 16px;
+  text-decoration: none;
+}
+.breed-card__art {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  background: var(--bg-alt);
+  border: 1.5px dashed var(--accent-primary);
+  border-radius: var(--radius-card);
+}
+.breed-card__art .cat-svg { width: 76px; transition: transform .3s var(--ease); }
+a.breed-card:hover .breed-card__art .cat-svg { transform: rotate(-8deg) scale(1.08); }
+
+.breed-card__body { display: flex; flex-direction: column; min-width: 0; }
+.breed-card__sub,
+.breed-card__meta { color: var(--text-secondary); line-height: 1.5; }
+.breed-card__meta { color: var(--accent-primary); }
+.breed-card__summary { flex: 1; margin-top: 6px; line-height: 1.6; }
+.breed-card__more {
+  margin-top: 10px;
+  color: var(--accent-primary);
+  transition: transform .2s var(--ease);
+}
+a.breed-card:hover .breed-card__more { transform: translateX(6px); }
+.breed-card__soon {
+  align-self: flex-start;
+  margin-top: 10px;
+  padding: 0 10px;
+  color: var(--text-secondary);
+  border: 1.5px dashed var(--rule);
+  border-radius: var(--radius-btn);
+}
+/* 還沒有介紹頁的卡片：陰影淡一點，表示目前不能點 */
+.breed-card.is-soon { box-shadow: var(--shadow-press); }
+
+/* 從其他頁面跳過來的那張卡片：閃兩下提示位置 */
+.breed-grid__item.is-target .breed-card { animation: target-glow 1.2s ease 2; }
+@keyframes target-glow {
+  50% { box-shadow: 0 0 0 6px var(--accent-primary), var(--shadow-hover); }
+}
+
+/* ---------- 響應式 ---------- */
+@media (max-width: 1023px) {
+  .breed-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767px) {
+  .breed-grid { grid-template-columns: 1fr; }
+}

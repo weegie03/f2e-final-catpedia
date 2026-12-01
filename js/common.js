@@ -284,7 +284,7 @@ const Catpedia = (() => {
         </div>
         <p class="footer-bottom" data-i18n="footer.copy">${t('footer.copy')}</p>
       </footer>
-      <button class="back-to-top" type="button" data-i18n-attr="aria-label:backToTop">${icon.paw}</button>`;
+      <button class="back-to-top" type="button" data-i18n-attr="aria-label:backToTop">${icon.paw}<span class="back-to-top__tip" aria-hidden="true" data-i18n="backToTop">${t('backToTop')}</span></button>`;
   };
 
   // 吸貓金句：每 10 秒淡出、隨機換一句（不和上一句重複）、再淡入（沿用期中作品的效果）
@@ -426,10 +426,10 @@ const Catpedia = (() => {
 
   /* =====================================================
      4. 載入動畫
-     只有「第一次開網站」（這個分頁第一次進站）播放 5 秒：Loading… 上方小黑貓來回跳
+     只有「第一次開網站」（這個分頁第一次進站）播放 3 秒：Loading… 上方小黑貓來回跳
      站內切換頁面不再顯示載入畫面；也可以按「跳過」或 Esc 提早結束
      ===================================================== */
-  const INTRO_MS = 5000;
+  const INTRO_MS = 3000;
   let loaderDone = false;
 
   const initLoader = () => {
@@ -655,6 +655,31 @@ const Catpedia = (() => {
   // 讀取資料失敗時的說明文字
   const loadErrorText = () => t(location.protocol === 'file:' ? 'error.file' : 'error.load');
 
+  /* =====================================================
+     品種連結與貓咪房間場景（首頁主視覺、品種總覽頁共用）
+     ===================================================== */
+  // 有獨立介紹頁（breeds.json 有 page）就連過去，沒有就連到品種總覽頁上牠的卡片
+  const breedUrl = (b) => b.page || `./breeds.html#${encodeURIComponent(b.id)}`;
+
+  // 在房間底圖上放可以點的貓：只放 breeds.json 裡有 scene 欄位的品種
+  // scene.x / scene.y：貓腳底中心點在圖上的位置（百分比）；scene.w：貓的寬度（百分比）
+  // scene.image：手繪圖路徑，留空就先用向量貓
+  const renderSceneCats = (stage, breeds, urlFor = breedUrl) => {
+    if (!stage) return;
+    stage.querySelectorAll('.scene-cat').forEach((el) => el.remove());
+    breeds.filter((b) => b.scene).forEach((b) => {
+      const { x, y, w, image } = b.scene;
+      const name = L(b, 'name');
+      const art = image ? `<img src="${escapeHTML(image)}" alt="">` : catSVG(b.look || {});
+      stage.insertAdjacentHTML('beforeend', `
+        <a class="scene-cat" href="${escapeHTML(urlFor(b))}" style="--x:${Number(x)}%;--y:${Number(y)}%;--w:${Number(w)}%"
+           aria-label="${escapeHTML(t('room.aria', { name, size: L(b, 'size'), coat: L(b, 'coat') }))}">
+          <span class="scene-cat__tip" aria-hidden="true">${escapeHTML(name)} · ${escapeHTML(L(b, 'size'))}</span>
+          ${art}
+        </a>`);
+    });
+  };
+
   // 圖片載入失敗時換成預設圖
   const initImageFallback = () => {
     document.addEventListener('error', (e) => {
@@ -694,7 +719,7 @@ const Catpedia = (() => {
 
   return {
     escapeHTML, loadJSON, store, toast, catSVG, icon, observeReveal, reduceMotion,
-    t, L, applyI18n, setLang, loadErrorText, updateNavUser,
+    t, L, applyI18n, setLang, loadErrorText, updateNavUser, breedUrl, renderSceneCats,
     get lang() { return lang; },
   };
 })();

@@ -458,7 +458,7 @@ html[data-lang="en"] [data-lang-option="en"] {
   position: fixed;
   right: 20px; bottom: 20px;
   z-index: 90;
-  width: 60px; height: 60px;
+  width: 48px; height: 48px;              /* 棕色圓圈縮小，肉球維持原本大小 */
   display: grid;
   place-items: center;
   padding: 0;
@@ -470,12 +470,41 @@ html[data-lang="en"] [data-lang-option="en"] {
   opacity: 0;
   visibility: hidden;
   transform: translateY(20px);
-  transition: opacity .25s, visibility .25s, transform .25s var(--ease), box-shadow .18s;
+  transition: opacity .25s, visibility .25s, transform .2s var(--ease), box-shadow .15s;
 }
 .back-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
-.back-to-top:hover { transform: scale(1.12) rotate(-8deg); box-shadow: var(--shadow-hover); }
-.back-to-top:active { transform: scale(.92) rotate(2deg); box-shadow: var(--shadow-press); }
-.back-to-top svg { width: 32px; height: 32px; }
+.back-to-top:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hover); }
+.back-to-top:active { transform: translate(1px, 1px); box-shadow: var(--shadow-press); }
+.back-to-top svg { width: 32px; height: 32px; transition: transform .25s var(--ease-bounce); }
+.back-to-top:hover svg { transform: rotate(-12deg) scale(1.08); }
+
+/* 滑鼠移上去，在按鈕左邊跳出「回到頂部」 */
+.back-to-top__tip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  padding: 0 10px;
+  white-space: nowrap;
+  color: var(--text-on-accent);
+  background: var(--text-primary);
+  border-radius: var(--radius-btn);
+  box-shadow: 2px 2px 0 var(--accent-primary);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(6px, -50%);
+  transition: opacity .15s, transform .2s var(--ease);
+}
+.back-to-top__tip::after {   /* 指向按鈕的小三角形 */
+  content: "";
+  position: absolute;
+  right: -4px; top: 50%;
+  width: 9px; height: 9px;
+  background: var(--text-primary);
+  transform: translateY(-50%) rotate(45deg);
+  z-index: -1;
+}
+.back-to-top:hover .back-to-top__tip,
+.back-to-top:focus-visible .back-to-top__tip { opacity: 1; transform: translate(0, -50%); }
 
 /* ---------- 6. 載入動畫：Loading… 上面有小黑貓來回跳 ---------- */
 .loader {
@@ -620,6 +649,86 @@ html[data-lang="en"] [data-lang-option="en"] {
 }
 @keyframes hint-bob { 50% { transform: translateY(6px); } }
 
+
+/* ---------- 貓咪房間場景（首頁主視覺、品種總覽頁共用） ----------
+   房間裡的貓由 Catpedia.renderSceneCats() 產生，位置寫在 data/breeds.json 的 scene 欄位 */
+/* 底圖固定比例，貓咪用百分比定位，縮放時位置不會跑掉 */
+.cat-scene__stage { position: relative; aspect-ratio: 1376 / 768; }
+.cat-scene__stage > img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 房間裡的貓（目前是暫時的向量貓，之後換成手繪圖） */
+.scene-cat {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 2;
+  width: max(var(--w), 56px);
+  transform: translate(-50%, -100%); /* 定位點是貓咪腳底的中心 */
+  text-decoration: none;
+}
+.scene-cat .cat-svg,
+.scene-cat img {
+  width: 100%;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(3px 3px 0 var(--rule));
+  transition: transform .3s var(--ease);
+}
+/* 滑鼠移上去：和首頁貓房間一樣，貓跳一下、搖尾巴、跳出名牌 */
+.scene-cat:hover .cat-svg,
+.scene-cat:focus-visible .cat-svg,
+.scene-cat:hover img,
+.scene-cat:focus-visible img { animation: cat-hop .5s var(--ease); }
+.scene-cat .cat-svg__tail { transform-origin: 70px 88px; }
+.scene-cat:hover .cat-svg__tail { animation: tail-wag .6s ease-in-out 2; }
+.scene-cat:active .cat-svg,
+.scene-cat:active img { transform: scale(.92); }
+.scene-cat:focus-visible { outline-offset: 6px; border-radius: var(--radius-card); }
+
+.scene-cat__tip {
+  position: absolute;
+  left: 50%; bottom: 100%;
+  z-index: 5;
+  width: max-content;
+  max-width: 220px;
+  padding: 2px 12px;
+  color: var(--text-on-accent);
+  background: var(--text-primary);
+  border-radius: var(--radius-btn);
+  box-shadow: 2px 2px 0 var(--accent-primary);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity .15s, transform .2s var(--ease);
+}
+.scene-cat:hover .scene-cat__tip,
+.scene-cat:focus-visible .scene-cat__tip { opacity: 1; transform: translate(-50%, 0); }
+
+/* 提示這隻貓可以點：腳邊一圈慢慢擴散的光暈 */
+.scene-cat::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -4px;
+  z-index: -1;
+  width: 80%;
+  height: 14%;
+  border: 2px solid var(--accent-primary);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: scene-ping 2.2s ease-out infinite;
+}
+.scene-cat:hover::after { animation: none; opacity: 0; }
+
+@keyframes scene-ping {
+  0% { opacity: .9; transform: translateX(-50%) scale(.7); }
+  100% { opacity: 0; transform: translateX(-50%) scale(1.5); }
+}
+@keyframes cat-hop {
+  0% { transform: none; }
+  40% { transform: translateY(-14px) scaleY(1.05); }
+  70% { transform: translateY(0) scaleY(.94); }
+  100% { transform: none; }
+}
+@keyframes tail-wag { 50% { transform: rotate(-12deg); } }
 /* ---------- 10. 貓掌游標與爪痕（只在有滑鼠的裝置） ---------- */
 @media (hover: hover) and (pointer: fine) {
   body {
@@ -675,8 +784,8 @@ html[data-lang="en"] [data-lang-option="en"] {
 
 /* ---------- 11. 響應式 ---------- */
 @media (max-width: 1023px) {
-  .footer-main { grid-template-columns: 1fr 1fr; }
-  .footer-brand { grid-column: 1 / -1; }
+  /* 平板維持三欄並排，只把間距縮小；手機才改成上下排 */
+  .footer-main { gap: 24px; }
   /* 平板以下把筆記紙左邊線移到更靠邊 */
   body { background-position: 0 0, -28px 0, 0 0; }
 }
@@ -713,7 +822,8 @@ html[data-lang="en"] [data-lang-option="en"] {
 
   .quote-box { padding: 12px 16px; gap: 12px; }
   .footer-main { grid-template-columns: 1fr; gap: 24px; }
-  .back-to-top { width: 52px; height: 52px; right: 14px; bottom: 14px; }
+  .back-to-top { width: 46px; height: 46px; right: 14px; bottom: 14px; }
+  .scene-cat { width: max(var(--w), 48px); }
   .loader__stage { transform: scale(.85); }
 }
 

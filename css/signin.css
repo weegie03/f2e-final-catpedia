@@ -2,19 +2,15 @@
    signin.css — 會員登入 / 註冊頁專屬樣式
    ========================================================= */
 
-/* 背景：首頁百科主視覺圖，上面蓋一層半透明奶茶色 */
+/* 背景：和首頁主視覺同一張貓咪房間圖，上面蓋一層半透明米白，讓登入卡片更清楚 */
 .signin-main {
   display: grid;
   place-items: center;
   padding-inline: var(--gutter);
   padding-bottom: 64px;
   background:
-    linear-gradient(rgba(230, 204, 178, .55), rgba(230, 204, 178, .55)),
-    url("../assets/images/hero.svg") center / cover no-repeat;
-}
-@media (max-width: 767px) {
-  /* 手機版圖片不要放太大，改成貼齊頂部、寬度填滿 */
-  .signin-main { background-size: auto, 180% auto; background-position: center, center top; }
+    linear-gradient(color-mix(in srgb, var(--bg-main) 45%, transparent), color-mix(in srgb, var(--bg-main) 45%, transparent)),
+    url("../assets/images/cat-room.jpg") center / cover no-repeat;
 }
 
 .signin-card {

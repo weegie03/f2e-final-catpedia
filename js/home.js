@@ -39,9 +39,9 @@
   let breeds = [];
   let knowledge = null;
 
-  // 布偶貓有獨立介紹頁，其他品種沿用品種頁的錨點連結。
-  const getBreedUrl = (breed) =>
-    breed.id === 'ragdoll' ? './ragdoll.html' : `./breeds.html#${encodeURIComponent(breed.id)}`;
+  // 有獨立介紹頁的品種（breeds.json 有 page 欄位）直接連過去；
+  // 其他品種連到品種總覽頁上牠的卡片（breeds.html#品種id）。
+  const getBreedUrl = C.breedUrl;
 
   /* ---------- 貓房間 ---------- */
   const renderRoom = () => {
@@ -57,6 +57,87 @@
         </a>
       </li>`).join('');
   };
+
+  /* ---------- 貓房間輪播（像 banner）----------
+     手機：手指直接左右滑；電腦：滑鼠按住拖曳，或按兩側的 ‹ › 箭頭；
+     滑到最前面／最後面時，對應的箭頭會變淡不能按 */
+  const initRoomCarousel = () => {
+    const grid = document.getElementById('roomGrid');
+    const prev = document.getElementById('roomPrev');
+    const next = document.getElementById('roomNext');
+    const smooth = () => (C.reduceMotion() ? 'auto' : 'smooth');
+
+    const updateArrows = () => {
+      const max = grid.scrollWidth - grid.clientWidth;
+      prev.disabled = grid.scrollLeft <= 4;
+      next.disabled = grid.scrollLeft >= max - 4;
+    };
+
+    // 捲到離目前位置最近的那隻貓（拖曳放開後自動對齊）
+    const snapToNearest = () => {
+      const pad = parseFloat(getComputedStyle(grid).scrollPaddingLeft) || 0;
+      const items = [...grid.children];
+      const target = items.reduce((best, item) => {
+        const dist = Math.abs(item.offsetLeft - pad - grid.scrollLeft);
+        return dist < best.dist ? { item, dist } : best;
+      }, { item: null, dist: Infinity }).item;
+      if (target) grid.scrollTo({ left: target.offsetLeft - pad, behavior: smooth() });
+    };
+
+    // 箭頭：一次捲動大約一個畫面寬
+    const page = (dir) => {
+      grid.scrollBy({ left: dir * grid.clientWidth * 0.8, behavior: smooth() });
+      setTimeout(updateArrows, 500); // 平滑捲動結束後再確認一次箭頭狀態
+    };
+    prev.addEventListener('click', () => page(-1));
+    next.addEventListener('click', () => page(1));
+
+    // 滑鼠拖曳（觸控裝置本來就能直接滑，不需要處理）
+    let startX = 0;
+    let startScroll = 0;
+    let pressing = false;
+    let dragged = false;
+    grid.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      pressing = true;
+      dragged = false;
+      startX = e.clientX;
+      startScroll = grid.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!pressing) return;
+      const dx = e.clientX - startX;
+      if (!dragged && Math.abs(dx) < 6) return; // 移動很少就當成點擊
+      if (!dragged) {
+        dragged = true;
+        grid.classList.add('is-dragging');
+      }
+      grid.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!pressing) return;
+      pressing = false;
+      if (!dragged) return;
+      grid.classList.remove('is-dragging');
+      snapToNearest();
+    });
+    // 拖曳結束時不要誤觸貓咪連結
+    grid.addEventListener('click', (e) => {
+      if (dragged) {
+        e.preventDefault();
+        e.stopPropagation();
+        dragged = false;
+      }
+    }, true);
+    // 避免瀏覽器把拖曳當成「拖動圖片／連結」
+    grid.addEventListener('dragstart', (e) => e.preventDefault());
+
+    grid.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows);
+    updateArrows();
+    return updateArrows;
+  };
+  let refreshRoomArrows = () => {};
 
   /* ---------- Feature 卡片 ---------- */
   const renderFeatures = () => {
@@ -444,7 +525,9 @@
 
   /* ---------- 全部畫一次（第一次載入或切換語言時） ---------- */
   const renderAll = () => {
+    C.renderSceneCats(document.getElementById('heroScene'), breeds); // 主視覺房間裡的貓
     renderRoom();
+    refreshRoomArrows();
     renderFeatures();
     renderBreedFilters();
     renderKnowledgeFilters();
@@ -471,6 +554,7 @@
         breeds = breedData.breeds || breedData;
         knowledge = knowledgeData;
         renderAll();
+        refreshRoomArrows = initRoomCarousel();
         initFilters();
         document.addEventListener('catpedia:langchange', renderAll);
       })
