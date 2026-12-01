@@ -734,8 +734,9 @@ html[data-lang="en"] [data-lang-option="en"] {
   body {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cg fill='%23A57C55' stroke='%234A392D' stroke-width='.9'%3E%3Cpath d='M12 10.5c-2.3 0-4.2 1.8-4.2 4 0 1.8 1.4 3.5 4.2 3.5s4.2-1.7 4.2-3.5c0-2.2-1.9-4-4.2-4z'/%3E%3Cellipse cx='6.5' cy='10' rx='1.6' ry='2.2' transform='rotate(-15 6.5 10)'/%3E%3Cellipse cx='10' cy='7' rx='1.6' ry='2.2' transform='rotate(-5 10 7)'/%3E%3Cellipse cx='14' cy='7' rx='1.6' ry='2.2' transform='rotate(5 14 7)'/%3E%3Cellipse cx='17.5' cy='10' rx='1.6' ry='2.2' transform='rotate(15 17.5 10)'/%3E%3C/g%3E%3C/svg%3E") 16 16, auto;
   }
+  /* 可點的地方：反白肉球（深棕填色＋米白邊線），在深色按鈕上也看得清楚 */
   a, button, [role="tab"], label, summary {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cg fill='%234A392D'%3E%3Cpath d='M12 10.5c-2.3 0-4.2 1.8-4.2 4 0 1.8 1.4 3.5 4.2 3.5s4.2-1.7 4.2-3.5c0-2.2-1.9-4-4.2-4z'/%3E%3Cellipse cx='6.5' cy='10' rx='1.6' ry='2.2' transform='rotate(-15 6.5 10)'/%3E%3Cellipse cx='10' cy='7' rx='1.6' ry='2.2' transform='rotate(-5 10 7)'/%3E%3Cellipse cx='14' cy='7' rx='1.6' ry='2.2' transform='rotate(5 14 7)'/%3E%3Cellipse cx='17.5' cy='10' rx='1.6' ry='2.2' transform='rotate(15 17.5 10)'/%3E%3C/g%3E%3C/svg%3E") 16 16, pointer;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cg fill='%234A392D' stroke='%23FFF8F1' stroke-width='1.1'%3E%3Cpath d='M12 10.5c-2.3 0-4.2 1.8-4.2 4 0 1.8 1.4 3.5 4.2 3.5s4.2-1.7 4.2-3.5c0-2.2-1.9-4-4.2-4z'/%3E%3Cellipse cx='6.5' cy='10' rx='1.6' ry='2.2' transform='rotate(-15 6.5 10)'/%3E%3Cellipse cx='10' cy='7' rx='1.6' ry='2.2' transform='rotate(-5 10 7)'/%3E%3Cellipse cx='14' cy='7' rx='1.6' ry='2.2' transform='rotate(5 14 7)'/%3E%3Cellipse cx='17.5' cy='10' rx='1.6' ry='2.2' transform='rotate(15 17.5 10)'/%3E%3C/g%3E%3C/svg%3E") 16 16, pointer;
   }
   input[type="text"], input[type="search"], input[type="email"], input[type="password"] { cursor: text; }
 }

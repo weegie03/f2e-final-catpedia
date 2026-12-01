@@ -157,8 +157,172 @@
       "name_zh": "毛皮樣式",
       "name_en": "Fur Pattern",
       "short": "Fur",
-      "intro": "同樣的顏色，排列方式不同就會變成虎斑、斑點、雙色或玳瑁。毛的長短與捲度也都由基因決定，讓每隻貓都穿著獨一無二的毛皮大衣。",
-      "intro_en": "The same colors arranged differently become tabby stripes, spots, bicolor or tortoiseshell. Genes also decide fur length and curl, so every cat wears a one-of-a-kind coat."
+      "intro": "貓的毛皮樣式千變萬化，但追根究柢，每一隻貓骨子裡都是虎斑貓。斑點、漸層、重點色，都是不同基因在「虎斑」這張底稿上加工出來的；就算是最受寵的家貓，身上也還藏著祖先留下的野性印記。",
+      "intro_en": "Cat coat patterns seem endless, yet at heart every cat is a tabby. Spots, shading and points are all variations that different genes draw on top of the tabby 'sketch' — even the most pampered house cat still carries this mark of its wild ancestors.",
+      "source": "參考資料：《圖解貓咪大百科》〈毛皮樣式〉",
+      "source_en": "Reference: The Illustrated Cat Encyclopedia, \"Coat Patterns\"",
+      "sections": [
+        {
+          "title": "祖先留下的保護色",
+          "title_en": "Camouflage from the ancestors",
+          "body": [
+            "家貓的祖先非洲野貓是一身條紋的虎斑貓，條紋讓牠在草叢裡容易躲藏、方便打獵。虎斑區域的每一根毛都有好幾圈深淺色帶，毛根偏淺、毛尖偏深，這種毛叫做「刺豚鼠色」，松鼠和老鼠的毛也是這樣。",
+            "深淺交錯的毛看起來就像撒了鹽和胡椒，再加上條紋，貓在野外幾乎可以隱形。後來家貓和人一起生活，不再需要保護色，育種專家才能改變毛色基因，培育出斑點色、毛尖色、重點色等新樣式。"
+          ],
+          "body_en": [
+            "The house cat's ancestor, the African wildcat, is a striped tabby — stripes help it hide in the grass and hunt. Every hair in a tabby area carries several light and dark bands, pale at the root and dark at the tip. This is called agouti, the same kind of hair squirrels and mice have.",
+            "The banded hairs look like a sprinkle of salt and pepper, and together with the stripes they make a cat almost invisible in the wild. Once cats lived alongside people they no longer needed camouflage, so breeders could change the coat genes and create new looks such as spotted, tipped and pointed coats."
+          ],
+          "figure": {
+            "caption": "層層疊疊：虎斑覆蓋在玳瑁色的馬賽克花紋上，大概是最複雜的毛皮樣式。",
+            "caption_en": "Layer upon layer: tabby markings over a tortoiseshell mosaic — probably the most complex pattern of all.",
+            "image": ""
+          }
+        },
+        {
+          "title": "顯性的虎斑基因",
+          "title_en": "The dominant tabby gene",
+          "body": [
+            "遺傳學家把顯性的刺豚鼠色基因叫做 A。只要從爸爸或媽媽其中一方得到 A，貓的毛就會出現虎斑，寫成 A-。",
+            "全身只有一種顏色的單色貓，是從父母雙方各得到一個隱性的 a（aa），顏色才會均勻地蓋住虎斑。不過仔細看，還是能找到淡淡的「幽靈斑紋」，小貓身上特別明顯，長大後才慢慢消失。"
+          ],
+          "body_en": [
+            "Geneticists call the dominant agouti gene A. A cat that inherits A from either parent shows tabby markings, written A-.",
+            "A solid-colored cat has inherited a recessive a from each parent (aa), so one even color covers the tabby. Look closely, though, and you can still find faint 'ghost' stripes — very clear on kittens, fading as they grow up."
+          ],
+          "figure": {
+            "caption": "貓毛的玄機：單色貓身上其實也有虎斑，只是不容易看出來。單色貓和虎斑貓配種，一窩小貓裡一定會有幾隻虎斑貓。",
+            "caption_en": "The secret in the fur: solid cats still have tabby markings, just hard to see. Mate a solid cat with a tabby and some of the kittens will always be tabbies.",
+            "image": ""
+          }
+        },
+        {
+          "title": "四種虎斑",
+          "title_en": "Four kinds of tabby",
+          "body": [
+            "虎斑分成四種，看起來差很多，其實都是同一個虎斑基因的變化。「魚骨狀」（鯖魚紋）條紋細而平行，從背脊一路延伸到肚子兩側；「標準」（古典、污漬）條紋粗，在身體兩側繞成像牡蠣殼的漩渦，中間有一個圓斑，在北美和澳洲很常見，可能是十八、十九世紀從英國傳過去的。",
+            "「條紋」（細紋、阿比西尼亞）虎斑最模糊，只有頭、腿和尾巴有清楚條紋，身體只有小斑點。這種虎斑似乎從非洲往東傳到亞洲，斯里蘭卡、馬來西亞到新加坡都找得到，阿比西尼亞貓是第一個擁有它的品種。最後一種「斑點」虎斑全身是斑點，腿和尾巴通常還有條紋。"
+          ],
+          "body_en": [
+            "There are four kinds of tabby. They look very different, yet all are variations of the same tabby gene. Mackerel tabbies have thin, parallel stripes running from the spine down both sides of the belly. Classic (blotched) tabbies have bold stripes that swirl into an oyster-shell pattern around a central spot on each flank — common in North America and Australia, probably carried there from Britain in the 18th and 19th centuries.",
+            "Ticked (Abyssinian) tabbies are the faintest: clear stripes only on the head, legs and tail, with small flecks on the body. This type seems to have spread east from Africa into Asia and is found from Sri Lanka and Malaysia to Singapore; the Abyssinian was the first breed to carry it. Finally, spotted tabbies are covered in spots and usually still have stripes on the legs and tail."
+          ],
+          "figure": {
+            "caption": "兩隻虎斑貓：魚骨狀斑紋的基因能蓋過標準虎斑，不過在歐洲、北美和澳洲，反而是標準虎斑比較常見。",
+            "caption_en": "Two tabbies: the mackerel gene can mask the classic one, yet classic tabbies are the more common sight in Europe, North America and Australia.",
+            "image": ""
+          }
+        },
+        {
+          "title": "斑點與新樣式",
+          "title_en": "Spots and new designs",
+          "body": [
+            "斑點其實是虎斑條紋斷成一段一段形成的。較古老的歐洲、美洲品種，斑點大多排成魚骨狀；奧西貓的斑點排成標準虎斑的形狀；埃及貓的斑點則四處散落。",
+            "斑點霧貓的花紋大概是新品種裡最複雜的，散落的斑點再加上條紋虎斑，是好幾個基因一起作用的結果。育種專家不斷設計出好看的新花樣，但這樣做會不會帶來健康問題，遺傳學家和育種專家至今意見分歧。"
+          ],
+          "body_en": [
+            "Spots are really tabby stripes broken into pieces. In older European and American breeds the spots usually line up in a mackerel layout; the Ocicat's spots follow the classic tabby shape, while the Egyptian Mau's are scattered.",
+            "The Australian Mist (Spotted Mist) probably has the most complex pattern of any new breed: scattered spots plus ticked tabbing, the result of several genes working together. Breeders keep designing attractive new patterns, but geneticists and breeders still disagree on whether this may cause problems."
+          ],
+          "figure": {
+            "caption": "新式斑點：奧西貓等新品種是模仿野貓的樣子培育出來的，至於是哪些基因造就新的斑點花樣，目前還不知道。",
+            "caption_en": "New-style spots: breeds like the Ocicat were created to imitate wild cats, but which genes produce their new spotting is still unknown.",
+            "image": ""
+          }
+        },
+        {
+          "title": "淡淡的漸層色",
+          "title_en": "Subtle shading",
+          "body": [
+            "毛的顏色來自皮膚細胞送進毛髮的色素。「抑制基因 I」讓色素只能進到毛的上半段，毛根留白，形成漸層毛色；貓一走動，身上的顏色好像會跟著變化。",
+            "單色貓帶有 I 基因時，白色底毛上會出現「暗灰色」（煙色）。I 基因在刺豚鼠色的毛上變化比較少，依顏色深淺可以形成漸層色貓、銀白貓、銀色虎斑貓，以及好像蓋了一層霜的毛尖色貓。"
+          ],
+          "body_en": [
+            "Hair color comes from pigment that skin cells deliver into each hair. The inhibitor gene I lets pigment reach only the upper part of the hair, leaving the root white and creating a shaded coat — the color seems to shift as the cat moves.",
+            "A solid cat carrying I shows 'smoke' over a white undercoat. On agouti hair I makes subtler changes; depending on how deep the color goes, it produces shaded cats, silvers, silver tabbies and tipped cats that look dusted with frost."
+          ],
+          "figure": {
+            "caption": "煙霧特效：帶有抑制基因的貓，底毛大多是白色，長毛貓身上常會出現特別的色彩效果。",
+            "caption_en": "Smoke effect: cats with the inhibitor gene usually have a white undercoat, and long-haired cats often show striking color effects.",
+            "image": ""
+          }
+        },
+        {
+          "title": "一樣的漸層，不同的名字",
+          "title_en": "Same shading, different names",
+          "body": [
+            "漸層毛色的名稱常常變來變去：毛尖色有時叫做「金吉拉色」，紅色的漸層或毛尖又常被稱為「漸層紅寶石貓」。有些品種還會再細分成暖色調底毛的漸層，以及亮銀白底毛的銀白漸層。",
+            "銀色虎斑貓和銀色漸層單色貓都帶有刺豚鼠色基因，兩者長得不同，完全是其他幾個基因造成的差異。"
+          ],
+          "body_en": [
+            "The names for shaded coats keep changing: tipped is sometimes called 'chinchilla', and red shading or red tipping is often known as 'shaded cameo'. Some breeds further split shading into warm-toned undercoats and bright silver-white ones.",
+            "Silver tabbies and silver shaded solids both carry the agouti gene; the difference between them comes entirely from several other genes."
+          ],
+          "figure": {
+            "caption": "金色漸層的秘密：這隻年輕的漸層金色長毛貓，毛色背後到底是哪些基因組合，到現在仍然是個謎。",
+            "caption_en": "The secret of golden shading: the gene combination behind this young golden shaded longhair's coat is still a mystery.",
+            "image": ""
+          }
+        },
+        {
+          "title": "跟著溫度變色的重點色",
+          "title_en": "Points that follow the temperature",
+          "body": [
+            "把毛色控制到最極端，就會變成「重點色」：身體顏色淡，耳朵、腳、尾巴和臉部這些「重點」顏色深。原因是黑素細胞裡有一種怕熱的酵素，體溫正常的地方不太上色，比較冷的部位酵素才開始工作、把毛染上顏色。",
+            "所以小貓剛出生時全身都是白的；住在寒冷地區的貓顏色比溫暖地區深；年紀越大，毛色也越深。任何毛色和樣式都能出現重點色，最典型的是身體幾乎全白、重點部位深色的暹羅貓。緬甸貓的「深褐色」身體和重點顏色差不多；東奇尼貓的「豹色」則是暹羅和緬甸兩種重點色的混合，一窩可能同時生出豹色、深褐色和重點色的小貓。"
+          ],
+          "body_en": [
+            "Push color control to its extreme and you get a pointed coat: a pale body with darker 'points' on the ears, feet, tail and face. Melanocytes contain a heat-sensitive enzyme. Where the body is warm it barely works, but on cooler parts it switches on and colors the hair.",
+            "That is why pointed kittens are born white, cats in cold climates are darker than those in warm ones, and every pointed cat darkens with age. Any color or pattern can be pointed. The classic example is the Siamese, with an almost white body and dark points. The Burmese 'sepia' body is close in color to its points, and the Tonkinese 'mink' is a mix of the Siamese and Burmese genes — one litter can include mink, sepia and pointed kittens."
+          ],
+          "figure": {
+            "caption": "美麗的重點色：重點色基因會和其他毛色、樣式基因一起作用。伯曼貓「白手套」的美麗傳說，其實只是一位育種專家編出來的故事。",
+            "caption_en": "Beautiful points: the pointed gene works together with every other color and pattern gene. The lovely legend of the Birman's white 'gloves' was simply made up by a breeder.",
+            "image": ""
+          }
+        },
+        {
+          "title": "毛色也藏著個性",
+          "title_en": "Color and temperament",
+          "body": [
+            "毛色不只是好看而已。研究其他動物的專家發現，非刺豚鼠色（單色）的動物通常比較容易馴服。",
+            "研究貓毛色分布的遺傳學家尼爾・塔德博士發現，沿著古代從非洲到歐洲河流的貿易路線，單色貓越來越多，而位在路線終點的英國比例最高。他認為這是因為沿路的居民偏好溫馴的貓、長期挑選培育；早在貓協會成立之前，人們就已經在幫貓「選毛色」了。"
+          ],
+          "body_en": [
+            "Coat color is about more than looks. Researchers studying other animals have found that non-agouti (solid) animals tend to be easier to tame.",
+            "Geneticist Dr. Neil Todd, who mapped cat coat colors, found that solid cats became more common along ancient trade routes from Africa up Europe's rivers, peaking in Britain at the end of the route. He believed people along the way preferred gentler cats and kept breeding them — choosing coat colors long before any cat registry existed."
+          ],
+          "figure": { "caption": "", "caption_en": "", "image": "" }
+        }
+      ],
+      "tables": [
+        {
+          "title": "毛色樣式與基因",
+          "title_en": "Coat patterns and genes",
+          "note": "A 是刺豚鼠色（虎斑）基因、I 是抑制基因、cˢ / cᵇ 是重點色與深褐色基因；「-」表示另一個基因是什麼都可以。紅色系由性別決定，和 A / a 無關。",
+          "note_en": "A is the agouti (tabby) gene, I the inhibitor gene, and cˢ / cᵇ the pointed and sepia genes. \"-\" means the second gene can be anything. Red is sex-linked and unrelated to A / a.",
+          "head": ["樣式與基因", "類別", "特色"],
+          "head_en": ["Pattern and genes", "Group", "Features"],
+          "rows": [
+            [["單色（非刺豚鼠色）", "aa"], "基本樣式", "深色素布滿整根毛，把虎斑蓋住，形成單色或玳瑁色。"],
+            [["虎斑（刺豚鼠色）", "A-"], "基本樣式", "顯現虎斑，分成魚骨狀（T-）、條紋（Ta-）、污漬（tᵇtᵇ）等。"],
+            [["暗灰色（漸層非刺豚鼠色）", "aa I-"], "漸層樣式", "只有毛根是白色。"],
+            [["銀色虎斑、漸層色、毛尖色", "A- I-"], "漸層樣式", "染色的部分較少，差異來自多個基因。"],
+            [["重點色（暹羅貓）", "cˢcˢ"], "重點色樣式", "顏色集中在體溫較低的部位，黑色在暹羅貓身上變成海豹色。"],
+            [["深褐色（緬甸貓）", "cᵇcᵇ"], "重點色樣式", "身體和重點部位顏色差不多。"],
+            [["豹色（東奇尼貓）", "cˢcᵇ"], "重點色樣式", "暹羅與緬甸基因混合，比較偏向重點色。"]
+          ],
+          "rows_en": [
+            [["Solid (non-agouti)", "aa"], "Basic", "Dark pigment fills the whole hair and hides the tabby, giving solid or tortoiseshell coats."],
+            [["Tabby (agouti)", "A-"], "Basic", "Shows tabby markings: mackerel (T-), ticked (Ta-), blotched (tᵇtᵇ) and more."],
+            [["Smoke (shaded non-agouti)", "aa I-"], "Shaded", "Only the hair roots are white."],
+            [["Silver tabby, shaded, tipped", "A- I-"], "Shaded", "Less of each hair is colored; differences come from several genes."],
+            [["Pointed (Siamese)", "cˢcˢ"], "Pointed", "Color gathers on the cooler parts of the body; black becomes seal on a Siamese."],
+            [["Sepia (Burmese)", "cᵇcᵇ"], "Pointed", "Body and points are close in color."],
+            [["Mink (Tonkinese)", "cˢcᵇ"], "Pointed", "A mix of the Siamese and Burmese genes, leaning toward pointed."]
+          ]
+        }
+      ]
     },
     {
       "id": "eye_features",
@@ -430,20 +594,30 @@
       "detail_en": "Mackerel, classic or spotted — almost every tabby has an M-shaped marking on its forehead, and many folk tales try to explain it." },
     { "id": "fur-02", "category": "fur_pattern",
       "question": "虎斑一共有幾種花紋？", "question_en": "How many kinds of tabby pattern are there?",
-      "answer": "常見的分成四種。", "answer_en": "Four common ones.",
-      "detail": "鯖魚紋（細直條紋）、古典紋（漩渦狀大斑紋）、點狀紋（斑點）、以及細紋虎斑（每根毛都有深淺色帶，像阿比西尼亞貓）。",
-      "detail_en": "Mackerel (thin stripes), classic (bold swirls), spotted, and ticked (each hair banded light and dark, like the Abyssinian)." },
+      "answer": "分成四種，其實都是同一個基因的變化。", "answer_en": "Four — all variations of one gene.",
+      "detail": "魚骨狀（細而平行的條紋）、標準（像牡蠣殼的漩渦）、條紋（只有頭、腿、尾巴有清楚條紋，像阿比西尼亞貓），以及斑點（條紋斷成一段段）。",
+      "detail_en": "Mackerel (thin parallel stripes), classic (oyster-shell swirls), ticked (clear stripes only on the head, legs and tail, like the Abyssinian) and spotted (stripes broken into pieces)." },
     { "id": "fur-03", "category": "fur_pattern",
       "question": "玳瑁貓和三花貓有什麼不同？", "question_en": "What's the difference between tortoiseshell and calico?",
       "answer": "差別在於有沒有大片的白色。", "answer_en": "Whether there are large white patches.",
       "detail": "玳瑁貓是黑色與橘色交雜，幾乎沒有白毛；三花貓則是黑、橘再加上明顯的白色區塊。兩者通常都是母貓。",
       "detail_en": "Tortoiseshells mix black and orange with little or no white; calicos add clear white patches. Both are usually female." },
     { "id": "fur-04", "category": "fur_pattern",
+      "question": "暹羅貓的耳朵、腳和尾巴為什麼顏色特別深？", "question_en": "Why are a Siamese cat's ears, feet and tail so dark?",
+      "answer": "因為那些部位比較冷。", "answer_en": "Because those parts are cooler.",
+      "detail": "重點色貓的色素酵素怕熱，只在體溫較低的地方作用。所以小貓剛出生時是白色的，住在冷的地方或年紀越大，顏色也會越深。",
+      "detail_en": "A pointed cat's pigment enzyme is heat-sensitive and only works where the body is cooler. That's why kittens are born white, and cats in cold places or older cats get darker." },
+    { "id": "fur-05", "category": "fur_pattern",
+      "question": "全身黑色的單色貓，身上真的沒有虎斑嗎？", "question_en": "Does a solid black cat really have no tabby markings?",
+      "answer": "有，只是被顏色蓋住了。", "answer_en": "It does — they're just hidden.",
+      "detail": "每隻貓都遺傳了虎斑基因。單色貓帶有兩個隱性 a 基因，顏色均勻地蓋住虎斑，但小貓身上常看得到淡淡的「幽靈斑紋」，長大後才慢慢消失。",
+      "detail_en": "Every cat inherits tabby genes. A solid cat carries two recessive a genes that cover the tabby evenly, but kittens often show faint 'ghost' stripes that fade as they grow." },
+    { "id": "fur-06", "category": "fur_pattern",
       "question": "黑白相間的「賓士貓」是怎麼來的？", "question_en": "Where do black-and-white 'tuxedo' cats come from?",
       "answer": "來自白斑基因。", "answer_en": "The white spotting gene.",
       "detail": "白斑基因會讓身體某些部位沒有色素，形成白色區塊。黑色加上白胸口、白手套的貓，因為像穿著燕尾服，也被叫作「燕尾服貓」。",
       "detail_en": "The white spotting gene leaves some areas without pigment. A black cat with a white chest and white 'gloves' looks like it's wearing a tuxedo." },
-    { "id": "fur-05", "category": "fur_pattern",
+    { "id": "fur-07", "category": "fur_pattern",
       "question": "長毛貓和短毛貓，哪一種基因比較強勢？", "question_en": "Which is dominant: long hair or short hair?",
       "answer": "短毛是顯性，長毛是隱性。", "answer_en": "Short hair is dominant; long hair is recessive.",
       "detail": "父母雙方都要把長毛基因遺傳給小貓，牠才會是長毛貓；所以兩隻短毛貓也有機會生出長毛的小貓。",
