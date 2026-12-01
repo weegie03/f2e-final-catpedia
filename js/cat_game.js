@@ -40,7 +40,6 @@
   const stageCount = document.getElementById('gameStageCount');
   const scenarioTitle = document.getElementById('gameScenarioTitle');
   const scenarioText = document.getElementById('gameScenarioText');
-  const branchText = document.getElementById('gameBranch');
   const feedbackText = document.getElementById('gameFeedback');
   const choices = [
     document.getElementById('gameChoiceA'),
@@ -49,6 +48,8 @@
   const gameActions = document.getElementById('gameActions');
   const endingDialog = document.getElementById('gameEnding');
   const endingContent = document.getElementById('gameEndingContent');
+  const choiceFeedbackDialog = document.getElementById('gameChoiceFeedbackDialog');
+  const choiceFeedbackText = document.getElementById('gameChoiceFeedbackText');
   const endInline = document.getElementById('gameEndInline');
   const returnUrl = getReturnUrl();
 
@@ -79,6 +80,7 @@
       ended: false,
       goodChoiceIndexes: createGoodChoiceIndexes(),
       feedbackKey: null,
+      pendingFeedback: false,
     };
   }
 
@@ -113,7 +115,10 @@
       && value.goodChoiceIndexes.every((index) => index === 0 || index === 1)
       && value.goodChoiceIndexes.filter((index) => index === 0).length === STAGES.length / 2
       && !hasLongChoiceRun(value.goodChoiceIndexes)
-      && (value.feedbackKey === null || typeof value.feedbackKey === 'string');
+      && (value.feedbackKey === null || typeof value.feedbackKey === 'string')
+      && (value.pendingFeedback === undefined || typeof value.pendingFeedback === 'boolean')
+      && (value.pendingFeedback !== true
+        || (!value.ended && value.stage < STAGES.length && typeof value.feedbackKey === 'string'));
   }
 
   function loadState() {
@@ -147,14 +152,6 @@
     metersRight.innerHTML = METER_KEYS.slice(2).map(renderMeter).join('');
   }
 
-  function getBranch() {
-    if (state.stats.health < 40) return 'game.branchSick';
-    if (state.stats.hunger < 35) return 'game.branchPicky';
-    if (state.stats.bond >= 82) return 'game.branchClingy';
-    if (state.stats.happy < 35) return 'game.branchBored';
-    return `game.event${Math.min(state.stage + 1, STAGES.length)}`;
-  }
-
   function renderPet() {
     const kitten = state.stage < 3 && !state.ended;
     petArt.classList.toggle('is-kitten', kitten);
@@ -179,7 +176,6 @@
       stageCount.textContent = t(endedEarly ? 'game.endedEarly' : 'game.completed');
       scenarioTitle.textContent = t(endedEarly ? 'game.endedEarlyTitle' : 'game.grownTitle');
       scenarioText.textContent = ending ? t(ending.summaryKey) : t('game.completedText');
-      branchText.textContent = '';
       choices.forEach((button) => { button.disabled = true; });
       return;
     }
@@ -188,10 +184,9 @@
     stageCount.textContent = t('game.stageCount', { current: state.stage + 1, total: STAGES.length });
     scenarioTitle.textContent = t(stage.title);
     scenarioText.textContent = t(stage.prompt);
-    branchText.textContent = t(getBranch());
     const displayedChoices = getDisplayedChoices(state.stage);
     choices.forEach((button, index) => {
-      button.disabled = false;
+      button.disabled = Boolean(state.pendingFeedback);
       button.innerHTML = `<span class="game-choice__letter" aria-hidden="true">${index === 0 ? 'A' : 'B'}</span><span class="game-choice__text">${escapeHTML(t(displayedChoices[index].label))}</span>`;
     });
   }
@@ -242,9 +237,6 @@
     const statsMarkup = STAT_KEYS.map((key) => `<span class="tag">${escapeHTML(t(`game.stat.${key}`))} ${state.stats[key]}%</span>`).join('');
     endingContent.innerHTML = `
       <p class="eyebrow">${escapeHTML(t('game.endingEyebrow'))}</p>
-      <div class="game-ending__art" aria-hidden="true">
-        ${catSVG({ color: 'var(--surface-paper)', pattern: 'bicolor', fluffy: true, eye: 'var(--accent-primary)' })}
-      </div>
       <h2 class="game-ending__title" id="gameEndingTitle">${escapeHTML(t(ending.titleKey))}</h2>
       <p class="game-ending__summary">${escapeHTML(t(ending.summaryKey))}</p>
       <div class="game-ending__stats" aria-label="${escapeHTML(t('game.finalStats'))}">${statsMarkup}</div>
@@ -268,7 +260,7 @@
   }
 
   function choose(index) {
-    if (state.ended) return;
+    if (state.ended || state.pendingFeedback) return;
     const stage = STAGES[state.stage];
     if (!stage) return;
     const choice = getDisplayedChoices(state.stage)[index];
@@ -279,6 +271,27 @@
       state.stats[key] = clamp(state.stats[key] + effects[key]);
     });
     state.feedbackKey = choice.feedback;
+    state.pendingFeedback = true;
+    saveState();
+    renderMeters();
+    showChoiceFeedback();
+  }
+
+  function showChoiceFeedback() {
+    choiceFeedbackText.textContent = t(state.feedbackKey);
+    if (typeof choiceFeedbackDialog.showModal === 'function') {
+      choiceFeedbackDialog.showModal();
+      document.getElementById('gameChoiceFeedbackContinue').focus();
+    } else {
+      C.toast(t(state.feedbackKey), 'success');
+      advanceAfterFeedback();
+    }
+  }
+
+  function advanceAfterFeedback() {
+    if (!state.pendingFeedback) return;
+    state.pendingFeedback = false;
+    state.feedbackKey = null;
     state.stage += 1;
 
     if (getEarlyEnding() || state.stage >= STAGES.length) {
@@ -288,9 +301,12 @@
 
     saveState();
     renderStage();
+    choices[0].focus();
   }
 
   function restart() {
+    state.pendingFeedback = false;
+    if (choiceFeedbackDialog.open) choiceFeedbackDialog.close();
     if (endingDialog.open) endingDialog.close();
     state = createNewState();
     ending = null;
@@ -317,12 +333,21 @@
   endingDialog.addEventListener('close', () => {
     if (state.ended) endInline.hidden = false;
   });
+  document.getElementById('gameChoiceFeedbackContinue').addEventListener('click', () => {
+    choiceFeedbackDialog.close();
+  });
+  choiceFeedbackDialog.addEventListener('close', advanceAfterFeedback);
+  choiceFeedbackDialog.addEventListener('click', (event) => {
+    if (event.target === choiceFeedbackDialog) choiceFeedbackDialog.close();
+  });
   document.addEventListener('catpedia:langchange', () => {
     renderStage();
     if (state.ended) renderEnding();
+    if (state.pendingFeedback) choiceFeedbackText.textContent = t(state.feedbackKey);
   });
 
   if (state.ended) ending = getEnding();
   renderStage();
+  if (state.pendingFeedback) showChoiceFeedback();
   if (state.ended) renderEnding();
 })();
