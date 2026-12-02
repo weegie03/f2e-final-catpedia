@@ -1,0 +1,96 @@
+/* 翻牌卡片（從舊版 knowledge.css 搬過來） */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.progress strong { color: var(--accent-primary); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font-size: var(--fs-body);
+  color: var(--text-primary);
+  text-align: left;
+  background: none;
+  border: 0;
+  perspective: 1200px;
+}
+.inner {
+  display: grid;          /* 正反面疊在同一格，卡片高度自動取最高的一面 */
+  height: 100%;
+  min-height: 260px;
+  transform-style: preserve-3d;
+  transition: transform .6s var(--ease) var(--delay, 0ms);
+}
+.card[aria-pressed="true"] .inner { transform: rotateY(180deg); }
+
+.face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: box-shadow .18s var(--ease);
+}
+.front { background: var(--surface-paper); }
+.back {
+  background: var(--surface-inset);
+  transform: rotateY(180deg);
+}
+.card:hover .face { box-shadow: var(--shadow-hover); }
+.card:active .face { box-shadow: var(--shadow-press); }
+.card:focus-visible { outline: none; }
+.card:focus-visible .face { outline: 3px dashed var(--accent-primary); outline-offset: 4px; }
+
+.badge {
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  color: var(--text-on-accent);
+  background: var(--accent-primary);
+  border: var(--line);
+  border-radius: var(--radius-round);
+}
+.back .badge { background: var(--text-primary); }
+.question { flex: 1; font-size: var(--fs-sub); line-height: 1.5; }
+.answer { font-weight: 700; }
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-primary);
+}
+.back .hint { color: var(--text-primary); }
+.hint svg { width: 22px; height: 22px; transition: transform .4s var(--ease); }
+.card:hover .hint svg { transform: rotate(180deg); }
+
+/* 從搜尋結果跳過來的卡片：閃一下提示位置 */
+.isTarget .face { animation: target-glow 1.2s ease 2; }
+@keyframes target-glow {
+  50% { box-shadow: 0 0 0 6px var(--accent-primary), var(--shadow-hover); }
+}
+
+@media (max-width: 1023px) {
+  .cards { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+@media (max-width: 767px) {
+  .cards { grid-template-columns: 1fr; }
+  .inner { min-height: 220px; }
+}

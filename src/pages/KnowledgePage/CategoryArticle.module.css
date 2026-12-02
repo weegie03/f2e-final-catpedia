@@ -1,0 +1,132 @@
+/* 分類介紹、小節、表格（從舊版 knowledge.css 搬過來） */
+
+/* ---------- 介紹卡：文字 | 圖，下一個分類變成 圖 | 文字 ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  margin-bottom: 40px;
+  overflow: hidden;
+}
+.intro.isFlipped .introArt { order: -1; border-width: 0 2px 0 0; }
+.introText { padding: clamp(20px, 4vw, 40px); }
+.introText h2 { margin-bottom: 12px; }
+.introArt {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 240px;
+  padding: 24px;
+  background: var(--surface-inset);
+  border-left: var(--line);
+}
+.introCat { width: 30%; max-width: 130px; }
+.introCat:nth-child(2) { width: 38%; max-width: 160px; }
+
+/* ---------- 小節：文字＋插圖，左右交錯 ---------- */
+.article { margin-bottom: 24px; }
+.section {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+  padding-block: 40px;
+  border-bottom: 1.5px dashed var(--rule);
+}
+.section.isFlipped .figure { order: -1; }
+.sectionText h3 { margin-bottom: 12px; }
+.sectionText p + p { margin-top: 12px; }
+
+.figure { margin: 0; }
+.figure img,
+.placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-card);
+}
+.figure img {
+  object-fit: cover;
+  border: var(--line);
+  box-shadow: var(--shadow);
+}
+.placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: var(--accent-primary);
+  background: var(--bg-alt);
+  border: 1.5px dashed var(--accent-primary);
+}
+.placeholderCat { width: 88px; opacity: .85; }
+.figure figcaption {
+  margin-top: 12px;
+  padding-left: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  border-left: 3px solid var(--accent-secondary);
+}
+
+/* ---------- 表格 ---------- */
+.table { margin: 48px 0 0; }
+.tableTitle { margin-bottom: 12px; }
+.tableHint { display: none; margin-bottom: 6px; color: var(--accent-primary); }
+.tableScroll {
+  overflow-x: auto;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-primary) transparent;
+}
+.tableScroll:focus-visible { outline: 3px dashed var(--accent-primary); outline-offset: 3px; }
+.table table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  padding: 10px 16px;
+  line-height: 1.5;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1.5px dashed var(--rule);
+}
+.table thead th {
+  color: var(--text-on-accent);
+  background: var(--text-primary);
+  border-bottom: 0;
+  white-space: nowrap;
+}
+.table tbody tr { transition: background-color .12s; }
+.table tbody tr:nth-child(even) { background: var(--bg-alt); }
+.table tbody tr:last-child > * { border-bottom: 0; }
+.table tbody tr:hover { background: var(--surface-inset); }
+.table tbody th { font-weight: 700; }
+/* 基因代號：放在名稱下一行，用焦糖色區分 */
+.gene { display: block; color: var(--accent-primary); letter-spacing: .04em; white-space: nowrap; }
+.note { margin-top: 10px; color: var(--text-secondary); }
+
+.source {
+  margin-top: 32px;
+  padding-top: 8px;
+  text-align: right;
+  color: var(--text-secondary);
+  border-top: 1.5px dashed var(--rule);
+}
+
+@media (max-width: 767px) {
+  .intro { grid-template-columns: 1fr; }
+  .introArt,
+  .intro.isFlipped .introArt { order: -1; min-height: 180px; border-width: 0 0 2px 0; border-style: solid; }
+
+  /* 手機：小節改成上下排，文字在上、插圖在下 */
+  .section { grid-template-columns: 1fr; padding-block: 28px; }
+  .section.isFlipped .figure { order: 0; }
+  .placeholder { aspect-ratio: 16 / 9; }
+  .tableHint { display: block; }
+}

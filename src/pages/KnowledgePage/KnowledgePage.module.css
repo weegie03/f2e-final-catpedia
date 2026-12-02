@@ -1,0 +1,9 @@
+/* 冷知識頁版面（從舊版 knowledge.css 搬過來） */
+.hero { padding-block: clamp(32px, 6vw, 64px) 24px; text-align: center; }
+.desc { margin-top: 8px; }
+
+.panel {
+  padding-block: 40px 80px;
+  scroll-margin-top: calc(var(--header-h) + 88px); /* 留出黏住的頁籤列 */
+}
+.quizTitle { margin: 56px 0 16px; text-align: center; }
