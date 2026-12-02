@@ -53,7 +53,7 @@
   const endInline = document.getElementById('gameEndInline');
   const returnUrl = getReturnUrl();
 
-  let state = loadState();
+  let state = loadInitialState();
   let ending = null;
 
   function hasLongChoiceRun(indexes) {
@@ -129,6 +129,20 @@
     return freshState;
   }
 
+  function loadInitialState() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('new') !== '1') return loadState();
+
+    params.delete('new');
+    const query = params.toString();
+    const cleanUrl = `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`;
+    window.history.replaceState(window.history.state, '', cleanUrl);
+
+    const freshState = createNewState();
+    store.set(SAVE_KEY, freshState);
+    return freshState;
+  }
+
   function saveState() {
     store.set(SAVE_KEY, state);
   }
@@ -137,12 +151,46 @@
     return Math.max(0, Math.min(100, value));
   }
 
-  function renderMeters() {
+  function animateMeter(key, fromValue, toValue) {
+    const ring = metersLeft.querySelector(`[data-stat="${key}"]`) || metersRight.querySelector(`[data-stat="${key}"]`);
+    if (!ring) return;
+    const valueElement = ring.querySelector('.game-meter__value');
+    const difference = toValue - fromValue;
+    ring.classList.remove('is-increase', 'is-decrease');
+    void ring.offsetWidth;
+    if (difference > 0) ring.classList.add('is-increase');
+    if (difference < 0) ring.classList.add('is-decrease');
+
+    const updateRing = (value) => {
+      const rounded = Math.round(value);
+      ring.style.setProperty('--progress', `${rounded}%`);
+      ring.setAttribute('aria-valuenow', String(rounded));
+      valueElement.textContent = `${rounded}%`;
+    };
+
+    if (C.reduceMotion() || difference === 0) {
+      updateRing(toValue);
+      return;
+    }
+
+    const startedAt = performance.now();
+    const duration = 560;
+    const step = (now) => {
+      const progress = Math.min(1, (now - startedAt) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      updateRing(fromValue + ((toValue - fromValue) * eased));
+      if (progress < 1) requestAnimationFrame(step);
+      else ring.classList.remove('is-increase', 'is-decrease');
+    };
+    requestAnimationFrame(step);
+  }
+
+  function renderMeters(previousStats = null) {
     const renderMeter = (key) => {
       const value = state.stats[key];
       return `
         <div class="game-meter">
-          <div class="game-meter__ring" style="--progress:${value}%" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}" aria-label="${escapeHTML(t(`game.stat.${key}`))}">
+          <div class="game-meter__ring" data-stat="${key}" style="--progress:${value}%" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}" aria-label="${escapeHTML(t(`game.stat.${key}`))}">
             <span class="game-meter__value">${value}%</span>
           </div>
           <span class="game-meter__label">${escapeHTML(t(`game.stat.${key}`))}</span>
@@ -150,6 +198,9 @@
     };
     metersLeft.innerHTML = METER_KEYS.slice(0, 2).map(renderMeter).join('');
     metersRight.innerHTML = METER_KEYS.slice(2).map(renderMeter).join('');
+    if (previousStats) {
+      STAT_KEYS.forEach((key) => animateMeter(key, previousStats[key], state.stats[key]));
+    }
   }
 
   function renderPet() {
@@ -181,7 +232,8 @@
     }
 
     const stage = STAGES[state.stage];
-    stageCount.textContent = t('game.stageCount', { current: state.stage + 1, total: STAGES.length });
+    const phaseKey = state.stage < 3 ? 'game.phaseJuvenile' : 'game.phaseAdult';
+    stageCount.textContent = `${t(phaseKey)}・${t('game.stageCount', { current: state.stage + 1, total: STAGES.length })}`;
     scenarioTitle.textContent = t(stage.title);
     scenarioText.textContent = t(stage.prompt);
     const displayedChoices = getDisplayedChoices(state.stage);
@@ -266,6 +318,7 @@
     const choice = getDisplayedChoices(state.stage)[index];
     if (!choice) return;
 
+    const previousStats = { ...state.stats };
     const effects = choice.effects;
     STAT_KEYS.forEach((key) => {
       state.stats[key] = clamp(state.stats[key] + effects[key]);
@@ -273,19 +326,27 @@
     state.feedbackKey = choice.feedback;
     state.pendingFeedback = true;
     saveState();
-    renderMeters();
+    renderMeters(previousStats);
     showChoiceFeedback();
   }
 
   function showChoiceFeedback() {
+    if (!choiceFeedbackDialog) return;
     choiceFeedbackText.textContent = t(state.feedbackKey);
-    if (typeof choiceFeedbackDialog.showModal === 'function') {
-      choiceFeedbackDialog.showModal();
-      document.getElementById('gameChoiceFeedbackContinue').focus();
-    } else {
-      C.toast(t(state.feedbackKey), 'success');
-      advanceAfterFeedback();
+    if (choiceFeedbackDialog.open) return;
+
+    try {
+      if (typeof choiceFeedbackDialog.showModal === 'function') {
+        choiceFeedbackDialog.showModal();
+        document.getElementById('gameChoiceFeedbackContinue').focus();
+        return;
+      }
+    } catch (error) {
+      choiceFeedbackDialog.setAttribute('open', '');
     }
+
+    if (!choiceFeedbackDialog.open) choiceFeedbackDialog.setAttribute('open', '');
+    document.getElementById('gameChoiceFeedbackContinue').focus();
   }
 
   function advanceAfterFeedback() {

@@ -46,6 +46,23 @@ main.container { padding-block: calc(var(--header-h) + 32px) 64px; }
   box-shadow: var(--shadow-press);
 }
 
+.game-window button,
+.game-window a,
+.game-ending button,
+.game-ending a,
+.game-choice-feedback button {
+  position: relative;
+}
+.game-window button::before,
+.game-window a::before,
+.game-ending button::before,
+.game-ending a::before,
+.game-choice-feedback button::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+}
+
 .game-content { padding: clamp(16px, 3vw, 32px); }
 .game-stage {
   display: grid;
@@ -76,6 +93,15 @@ main.container { padding-block: calc(var(--header-h) + 32px) 64px; }
   background: conic-gradient(var(--accent-primary) var(--progress), var(--surface-inset) 0);
   border: var(--line);
   border-radius: var(--radius-round);
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+.game-meter__ring.is-increase {
+  transform: scale(1.06);
+  box-shadow: var(--shadow-accent);
+}
+.game-meter__ring.is-decrease {
+  transform: scale(.94);
+  box-shadow: var(--shadow-press);
 }
 .game-meter__ring::before {
   content: "";
