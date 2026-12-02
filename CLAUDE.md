@@ -75,7 +75,7 @@ legacy/                    舊版網站（移植參考用，不要修改）
 
 | 網址 | 頁面元件 | 負責 | 舊版參考 | 狀態 |
 |---|---|---|---|---|
-| `/` | `pages/HomePage` | 組員 A | `legacy/index.html`、`home.css`、`home.js` | 待移植 |
+| `/` | `pages/HomePage` | 組員 A | `legacy/index.html`、`home.css`、`home.js` | ✅ 完成（搜尋、建議標籤篩選、貓房間輪播、冷知識卡片） |
 | `/breeds` | `pages/BreedsPage` | 組員 A | `legacy/breeds.html` | ✅ 完成（篩選＋收藏＋layout 動畫） |
 | `/breeds/:breedId` | `pages/BreedDetailPage` | 組員 A | — | ✅ 完成（沒有完整頁的品種自動產生基本頁） |
 | `/breeds/ragdoll` | `pages/RagdollPage` | 組員 B | `legacy/ragdoll.html`、`ragdoll.css`、`ragdoll.js` | 待移植 |
@@ -203,6 +203,7 @@ import styles from './BreedCard.module.css';
 | `<BreedFilter … />` | 品種篩選列 |
 | `<FavoriteButton breed={b} />` | 收藏肉球按鈕 |
 | `<Reveal>…</Reveal>` | 捲動到畫面時淡入（取代舊版 `.reveal`） |
+| `<InkGap label="…" />` | 區塊之間隨捲動畫出的引導線（首頁用，取代舊版 `.ink-gap`） |
 | `<RequireAuth>…</RequireAuth>` | 包住需要登入的頁面 |
 | `<PagePlaceholder … />` | 還沒移植的頁面先用，移植完就拿掉 |
 

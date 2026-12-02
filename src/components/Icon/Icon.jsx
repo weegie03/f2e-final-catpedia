@@ -1,4 +1,5 @@
 // 線條手繪風圖示：<Icon name="paw" className={styles.icon} />
+// 可用：paw home cat book info user arrow search clear chevronDown chevronLeft chevronRight
 // 圖示都是裝飾用（aria-hidden），按鈕只有圖示時要另外加 aria-label
 const PAW = (
   <>
@@ -20,6 +21,11 @@ const ICONS = {
   info: { viewBox: '0 0 32 32', props: LINE, body: <><circle cx="16" cy="16" r="12" /><path d="M16 14.5V23" /><circle cx="16" cy="10" r="1.2" fill="currentColor" /></> },
   user: { viewBox: '0 0 32 32', props: LINE, body: <><circle cx="16" cy="11" r="5.5" /><path d="M5.5 27.5q1.5-9 10.5-9t10.5 9" /></> },
   arrow: { viewBox: '0 0 24 24', props: { ...LINE, strokeWidth: 2.4 }, body: <path d="M4 12.5q8-1 15 0M14 7l5 5.5-5 5" /> },
+  search: { viewBox: '0 0 24 24', props: { ...LINE, strokeWidth: 2.6 }, body: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></> },
+  clear: { viewBox: '0 0 24 24', props: { ...LINE, strokeWidth: 2.4 }, body: <><circle cx="12" cy="12" r="9" /><path d="m8.5 8.5 7 7m0-7-7 7" /></> },
+  chevronDown: { viewBox: '0 0 24 24', props: { ...LINE, strokeWidth: 2.4 }, body: <path d="m6 9.5 6 6 6-6" /> },
+  chevronLeft: { viewBox: '0 0 24 24', props: { ...LINE, strokeWidth: 2.6 }, body: <path d="m15 5-7 7 7 7" /> },
+  chevronRight: { viewBox: '0 0 24 24', props: { ...LINE, strokeWidth: 2.6 }, body: <path d="m9 5 7 7-7 7" /> },
 };
 
 export default function Icon({ name, className }) {
