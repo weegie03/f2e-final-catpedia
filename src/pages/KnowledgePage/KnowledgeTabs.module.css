@@ -1,0 +1,49 @@
+/* 分類頁籤（從舊版 knowledge.css 搬過來） */
+.bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 50;
+  padding-block: 12px;
+  background: var(--bg-main);
+  border-bottom: 1.5px dashed var(--accent-primary);
+}
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 6px 8px;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 20px;
+  font-size: var(--fs-body);
+  color: var(--text-primary);
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-press);
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), background-color .2s, color .2s;
+}
+.tab:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow); }
+.tab:active { transform: translate(1px, 1px); box-shadow: none; }
+.tab[aria-selected="true"] {
+  color: var(--text-on-accent);
+  background: var(--text-primary);
+  box-shadow: var(--shadow-accent);
+  transform: translate(-2px, -2px) rotate(-1.5deg);
+}
+.en { opacity: .8; }
+
+@media (max-width: 767px) {
+  .tabs { justify-content: flex-start; }
+  .tab { padding-inline: 14px; }
+  .en { display: none; }
+}
