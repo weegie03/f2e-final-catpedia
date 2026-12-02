@@ -81,7 +81,7 @@ legacy/                    舊版網站（移植參考用，不要修改）
 | `/breeds/ragdoll` | `pages/RagdollPage` | 組員 B | `legacy/ragdoll.html`、`ragdoll.css`、`ragdoll.js` | 待移植 |
 | `/game/ragdoll` | `pages/GamePage` | 組員 B | `legacy/ragdoll_game.html`、`.css`、`.js` | 待移植 |
 | `/knowledge` | `pages/KnowledgePage` | 組員 A | `legacy/knowledge.html` | ✅ 完成（分類頁籤、文章、表格、翻牌測驗；網址記住分類） |
-| `/about` | `pages/AboutPage` | 組員 A | `legacy/about.html` | 待移植 |
+| `/about` | `pages/AboutPage` | 組員 A | `legacy/about.html` | ✅ 完成 |
 | `/signin` | `pages/SignInPage` | 組員 A | `legacy/signin.html` | ✅ 功能完成，版面可再美化 |
 | `/profile` | `pages/ProfilePage` | 組員 A | — | ✅ 完成（要登入） |
 | 其他 | `pages/NotFoundPage` | — | — | ✅ |
