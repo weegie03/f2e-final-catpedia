@@ -1,0 +1,5 @@
+.cat { width: 100%; height: auto; overflow: visible; }
+
+/* 尾巴的轉軸在屁股。尾巴用固定的 class 名稱 cat-svg__tail，
+   其他元件可以用 :global(.cat-svg__tail) 讓牠搖尾巴（例如 CatScene） */
+.cat :global(.cat-svg__tail) { transform-origin: 70px 88px; }

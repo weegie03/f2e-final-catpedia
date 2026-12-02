@@ -1,0 +1,21 @@
+/* 肉球收藏按鈕：沒收藏 = 米白底淺色肉球；已收藏 = 焦糖底米白肉球 */
+.btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--rule);
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-round);
+  box-shadow: var(--shadow-press);
+  transition: color .15s var(--ease), background-color .15s var(--ease), box-shadow .15s var(--ease);
+}
+.btn:hover { color: var(--accent-primary); box-shadow: var(--shadow); }
+.btn.isOn {
+  color: var(--text-on-accent);
+  background: var(--accent-primary);
+}
+.icon { display: grid; place-items: center; }
+.icon svg { width: 26px; height: 26px; }

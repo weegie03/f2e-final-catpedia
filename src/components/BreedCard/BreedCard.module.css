@@ -1,0 +1,64 @@
+/* 品種卡片（從舊版 breeds.css 搬過來） */
+.card {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  height: 100%;
+  padding: 16px;
+}
+
+.art {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  background: var(--bg-alt);
+  border: 1.5px dashed var(--accent-primary);
+  border-radius: var(--radius-card);
+}
+.art svg { width: 76px; transition: transform .3s var(--ease); }
+.card:hover .art svg { transform: rotate(-8deg) scale(1.08); }
+
+.body { display: flex; flex-direction: column; min-width: 0; padding-right: 40px; }
+
+/* 標題連結撐滿整張卡片 */
+.link { text-decoration: none; }
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius-card);
+}
+.link:focus-visible { outline: none; }
+.link:focus-visible::after {
+  outline: 3px dashed var(--accent-primary);
+  outline-offset: 3px;
+}
+
+.sub,
+.meta { color: var(--text-secondary); line-height: 1.5; }
+.meta { color: var(--accent-primary); }
+.summary { flex: 1; margin-top: 6px; line-height: 1.6; }
+.more {
+  margin-top: 10px;
+  color: var(--accent-primary);
+  transition: transform .2s var(--ease);
+}
+.card:hover .more { transform: translateX(6px); }
+.soon {
+  align-self: flex-start;
+  margin-top: 10px;
+  padding: 0 10px;
+  color: var(--text-secondary);
+  border: 1.5px dashed var(--rule);
+  border-radius: var(--radius-btn);
+}
+
+/* 收藏按鈕疊在整張卡片的連結上面，才按得到 */
+.fav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+}

@@ -1,84 +1,141 @@
 # にゃにこれ Catpedia — 專案規範（組員與 Claude 都必須遵守）
 
-> 這是本專案**唯一的規格書**（舊的《專案開發規格書》已停用並刪除）。寫程式、請 AI 幫忙、送出 commit 之前，都以這份為準。
-> 使用 Claude Code 時，Claude 會自動讀取本檔並照著做。
+> 這是本專案**唯一的規格書**，依照老師的《期末報告說明》技術要求撰寫（Vite + React）。
+> 寫程式、請 AI 幫忙、送出 commit 之前，都以這份為準。使用 Claude Code 時，Claude 會自動讀取本檔。
 > 規範有疑問或想改，先在群組討論、由組長更新這份文件，不要各自決定。
+> 舊版（原生 HTML/CSS/JS，期中風格）整份放在 `legacy/`，只當作**移植參考**，不再修改。
 
 ---
 
-## 1. 專案基本條件
+## 1. 老師的要求與本專案的對應
 
-- 期末課程作業：貓咪百科網站，部署在 **GitHub Pages**（`main` 分支）。
-- 技術：原生 **HTML5 + CSS3 + JavaScript（ES6+）**，HTML / CSS / JS 分開檔案。
-- **禁止**：npm、Webpack、Vite 或任何建置工具。外部資源（字型、Firebase）一律用 CDN 引入。
-- 所有路徑一律用 `./` 開頭的**相對路徑**（例如 `./assets/images/xxx.svg`），上線才不會破圖。
-- 本機預覽用 VS Code 的 **Live Server**。直接雙擊 HTML 檔會讀不到 JSON 和模組。
-
-## 2. 檔案分工（只改自己負責的檔案）
-
-| 檔案 | 負責 | 備註 |
+| 老師要求 | 本專案做法 | 位置 |
 |---|---|---|
-| `index.html`、`css/home.css`、`js/home.js` | 組員 A | 首頁 |
-| `knowledge.html`、`css/knowledge.css`、`js/knowledge.js` | 組員 A | 冷知識 |
-| `about.html`、`css/about.css` | 組員 A | 關於 |
-| `signin.html`、`css/signin.css`、`js/signin.js` | 組員 A | 登入 |
-| `breeds.html`、`css/breeds.css`、`js/breeds.js` | 組員 A | 品種總覽（貓咪房間＋全部品種列表），是所有品種頁的入口 |
-| 各品種介紹頁（`ragdoll.html`、`css/ragdoll.css`、`js/ragdoll.js`…） | 組員 B | 每個品種一組檔案，檔名用品種 id |
-| `cat_game.html`、`css/cat_game.css`、`js/cat_game.js` | 組員 B | 養成遊戲 |
-| `css/common.css`、`js/common.js`、`js/i18n.js` | **共用** | 修改前先在群組說，避免衝突 |
-| `js/firebase-init.js` | **共用** | Firebase 設定與共用讀寫 |
-| `data/breeds.json`、`data/knowledge.json` | **共用** | 欄位規則見第 8 節 |
-| `assets/images/` | 共用 | 檔名用英文小寫加連字號，例如 `maine-coon.jpg` |
+| 用 Vite 建立專案 | Vite + React 19 | `vite.config.js` |
+| 依範例的檔案結構，用 CSS Module 元件化 | 每個元件、每頁一個資料夾，樣式一律 `Xxx.module.css` | `src/components/`、`src/pages/` |
+| 動態網頁（記錄操作或後台資料） | 會員登入、收藏品種、遊戲紀錄存到 Firebase（未設定時存瀏覽器） | `src/api/` |
+| RWD（至少 Mobile / Desktop） | 電腦 3 欄、平板 2 欄、手機 1 欄，手機漢堡選單 | 見第 6.5 節 |
+| React-Router-Dom 至少 4 個頁面網址 | 9 條路由（見第 4 節） | `src/App.jsx` |
+| 任何動畫設計 | Framer Motion（篩選、換頁、進場）＋ CSS 動畫（載入、爪痕） | — |
+| useState 與 Redux 管理前端狀態 | 語言、登入者、遊戲進度用 Redux；單一元件的小狀態用 useState | `src/store/` |
+| react-query 管理後端狀態 | 品種 JSON、收藏、遊戲紀錄、登入動作 | `src/api/queries.js` |
+| Git 管理版本 | 第 12 節流程 | — |
+| 加分：帳號管理 | 登入 / 註冊 / 登出（Firebase Auth 或示範模式） | `src/pages/SignInPage/` |
+| 加分：登入後的個人化 UI | 「我的貓窩」：收藏的品種＋遊戲紀錄 | `src/pages/ProfilePage/` |
+| 加分：PWA 離線功能 | vite-plugin-pwa，離線也能開站、看品種資料 | `vite.config.js` |
+| 加分：Framer Motion layout animation | 品種篩選、取消收藏時卡片滑動補位 | `BreedsPage`、`ProfilePage` |
+| 設計：字級、字型、色相各不超過三種 | 見第 6 節 | `src/styles/tokens.css` |
 
-- 自己頁面專屬的樣式和程式，只寫在自己的 `xxx.css` / `xxx.js`。
-- **不要**為了自己的頁面去改 `common.css`。真的需要共用元件，先提出來討論。
+## 2. 開發環境與指令
 
-## 3. 每一頁的標準範本（照抄，不要漏）
+1. 安裝 **Node.js LTS**（https://nodejs.org，下載 LTS 版安裝檔，一路下一步）。
+2. 第一次拿到專案：在專案資料夾開終端機，執行 `npm install`。
+3. 常用指令：
 
-全站的背景、肉球游標、導覽列、頁尾、載入動畫、中英文切換，都來自 `common.css` + `common.js`。**少了任何一行，頁面就會和其他頁不一樣。**
+| 指令 | 用途 |
+|---|---|
+| `npm run dev` | 本機開發，打開終端機顯示的網址（通常是 http://localhost:5173），存檔會自動更新 |
+| `npm run build` | 打包成正式版到 `dist/`，**發 PR 前一定要跑一次確認沒有錯誤** |
+| `npm run preview` | 預覽打包後的正式版（測試 PWA 離線功能要用這個） |
 
-```html
-<!DOCTYPE html>
-<html lang="zh-Hant-TW">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="breeds.pageTitle">貓咪品種｜にゃにこれ Catpedia</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+- **不再使用** Live Server，也不要直接雙擊 HTML 檔。
+- 部署：合併到 `main` 後，GitHub Actions 會自動 build 並發布到 GitHub Pages（`.github/workflows/deploy.yml`）。
+- `package-lock.json` 要 commit；`node_modules/`、`dist/` 不要 commit（已寫在 `.gitignore`）。
+- 新增套件前先在群組討論，不要各自 `npm install` 新東西。**整站不使用** Bootstrap、Tailwind、其他 UI 元件庫。
 
-  <!-- 字型（只用這兩套） -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+## 3. 資料夾結構
 
-  <!-- 順序固定：common.css 一定在自己的 css 前面，而且後面不能再載入 Bootstrap / Tailwind -->
-  <link rel="stylesheet" href="./css/common.css">
-  <link rel="stylesheet" href="./css/breeds.css">
-
-  <!-- 順序固定：i18n.js → common.js → 自己的 js，全部加 defer -->
-  <script src="./js/i18n.js" defer></script>
-  <script src="./js/common.js" defer></script>
-  <script src="./js/breeds.js" defer></script>
-</head>
-<body data-page="breeds">          <!-- index | breeds | knowledge | about | signin；各品種介紹頁也用 breeds -->
-  <div class="loader" id="loader"></div>   <!-- 第一次進站的載入動畫 -->
-  <div id="site-header"></div>             <!-- 導覽列（common.js 自動產生） -->
-
-  <main id="main">
-    <!-- 自己的內容放這裡，用 <section class="section"><div class="container">…</div></section> -->
-  </main>
-
-  <div id="site-footer"></div>             <!-- 頁尾（common.js 自動產生） -->
-</body>
-</html>
+```
+index.html                 Vite 入口（只有字型和 <div id="root">，不要放內容）
+public/                    不經過打包、原樣複製的檔案
+  assets/images/           圖片（檔名英文小寫加連字號，例如 ragdoll-seal.jpg）
+  data/breeds.json         品種資料
+  data/knowledge.json      冷知識資料
+src/
+  main.jsx                 進入點：掛上 Redux、react-query、Toast、PWA
+  App.jsx                  路由表
+  styles/                  全站共用樣式（tokens / base / ui），只有組長改
+  i18n/                    中英文字典 dictionary.js、useI18n()
+  store/                   Redux（前端狀態）
+  api/                     Firebase、登入、會員資料、react-query hooks（後端狀態）
+  hooks/                   共用 hook（usePageTitle、useOnlineStatus、useScratch）
+  utils/                   小工具（storage、asset()、breedFilters）
+  components/元件名/        共用元件：元件名.jsx ＋ 元件名.module.css
+  pages/頁面名/             頁面：頁面名.jsx ＋ 頁面名.module.css
+  pages/breedPages.js      有完整介紹頁的品種登記表
+legacy/                    舊版網站（移植參考用，不要修改）
 ```
 
-要用 Firebase 的頁面，自己的 JS 改成 `<script src="./js/xxx.js" type="module"></script>`，再從 `./firebase-init.js` 匯入。
+- 元件和頁面的檔名、資料夾名用 **PascalCase**（`BreedCard/BreedCard.jsx`）；hook 用 `useXxx`。
+- 一個頁面太大時，把區塊拆成同一個資料夾裡的小元件（例如 `pages/HomePage/SearchBox.jsx`）；兩頁以上會用到的才放 `components/`。
 
-## 4. 視覺規範（Sketch 手繪風 × 奶茶色）
+## 4. 分工與路由（只改自己負責的檔案）
 
-### 4.1 顏色：只能用 CSS 變數
-所有顏色都寫成 `var(--變數)`，**禁止**在自己的 CSS 裡寫色碼。全站都是同一個暖棕色相，符合「不超過三種色相」的評分標準。
+網址用 HashRouter（GitHub Pages 才不會重新整理就 404），所以實際網址長這樣：`…/f2e-final-catpedia/#/breeds`。
+
+| 網址 | 頁面元件 | 負責 | 舊版參考 | 狀態 |
+|---|---|---|---|---|
+| `/` | `pages/HomePage` | 組員 A | `legacy/index.html`、`home.css`、`home.js` | 待移植 |
+| `/breeds` | `pages/BreedsPage` | 組員 A | `legacy/breeds.html` | ✅ 完成（篩選＋收藏＋layout 動畫） |
+| `/breeds/:breedId` | `pages/BreedDetailPage` | 組員 A | — | ✅ 完成（沒有完整頁的品種自動產生基本頁） |
+| `/breeds/ragdoll` | `pages/RagdollPage` | 組員 B | `legacy/ragdoll.html`、`ragdoll.css`、`ragdoll.js` | 待移植 |
+| `/game/ragdoll` | `pages/GamePage` | 組員 B | `legacy/ragdoll_game.html`、`.css`、`.js` | 待移植 |
+| `/knowledge` | `pages/KnowledgePage` | 組員 A | `legacy/knowledge.html` | 待移植 |
+| `/about` | `pages/AboutPage` | 組員 A | `legacy/about.html` | 待移植 |
+| `/signin` | `pages/SignInPage` | 組員 A | `legacy/signin.html` | ✅ 功能完成，版面可再美化 |
+| `/profile` | `pages/ProfilePage` | 組員 A | — | ✅ 完成（要登入） |
+| 其他 | `pages/NotFoundPage` | — | — | ✅ |
+
+| 共用檔案 | 修改規則 |
+|---|---|
+| `src/styles/`、`src/components/Layout`、`Header`、`Footer`、`Loader` | **只有組長改**，需要調整先在群組提 |
+| `src/i18n/dictionary.js` | 兩人都會加字，**只加自己頁面開頭的 key**，PR 說明要寫 |
+| `src/store/`、`src/api/` | 共用，修改前先在群組說 |
+| `public/data/*.json` | 共用，規則見第 9 節 |
+| `pages/breedPages.js` | 組員 B 做好新的品種介紹頁時加一行 |
+
+- 自己頁面專屬的樣式和程式，只寫在自己的資料夾。**不要**為了自己的頁面去改 `src/styles/`。
+
+## 5. 狀態管理：什麼東西放哪裡（評分重點，一定要照做）
+
+| 狀態種類 | 用什麼 | 例子 |
+|---|---|---|
+| 只有一個元件用、離開頁面就不要了 | `useState` | 篩選條件、選單開關、彈跳視窗開關、表單內容、目前分頁 |
+| 很多元件都要用、要記住的**前端**狀態 | **Redux**（`src/store/`） | 語言 `ui.lang`、登入者 `auth.user`、遊戲進度 `game` |
+| 從**後端**（JSON 檔、Firebase）來的資料 | **react-query**（`src/api/queries.js`） | 品種、冷知識、收藏清單、遊戲紀錄、登入動作 |
+
+### 5.1 Redux 用法
+```jsx
+import { useDispatch, useSelector } from 'react-redux';
+import { applyChoice } from '../../store/gameSlice';
+
+const game = useSelector((state) => state.game);
+const dispatch = useDispatch();
+dispatch(applyChoice({ effects: { health: 4, hunger: 18, bond: 6, happy: 5 }, good: true }));
+```
+- 新增全站狀態：在 `src/store/` 新增 `xxxSlice.js`（用 `createSlice`），再到 `store/index.js` 註冊。
+- Redux 狀態會自動存到 localStorage（`store/index.js` 統一處理），元件裡**不要**自己再存一次。
+
+### 5.2 react-query 用法
+```jsx
+import { useBreeds, useFavorites, useToggleFavorite, useSaveGameRecord } from '../../api/queries';
+
+const { data: breeds = [], isPending, isError } = useBreeds();
+```
+| hook | 用途 |
+|---|---|
+| `useBreeds()`、`useKnowledge()` | 讀 `public/data` 的 JSON（有快取，全站只抓一次） |
+| `useSignIn()`、`useSignUp()`、`useSignOut()` | 登入、註冊、登出（成功後自動更新 Redux 的 `auth.user`） |
+| `useFavorites()`、`useToggleFavorite()` | 收藏清單、切換收藏（按下去畫面立刻變，失敗會還原） |
+| `useGameRecords()`、`useSaveGameRecord()` | 遊戲紀錄、遊戲結束時存一筆紀錄 |
+
+- 畫面元件**不要**直接 `fetch()`，也不要直接呼叫 `api/auth.js`、`api/userData.js`，一律透過 `queries.js` 的 hook。
+- 需要新的後端資料：在 `queries.js` 加一個 hook，再在 `userData.js` 加讀寫函式（示範模式和 Firestore 兩邊都要寫）。
+
+## 6. 視覺規範（Sketch 手繪風 × 奶茶色）
+
+### 6.1 顏色：只能用 CSS 變數
+所有顏色都寫成 `var(--變數)`，**禁止**在自己的 CSS 寫色碼。全站都是同一個暖棕色相，符合「不超過三種色相」。
 
 | 變數 | 色碼 | 用途 |
 |---|---|---|
@@ -93,140 +150,171 @@
 | `--rule` | `#D2BFAC` | 分隔線、一般陰影 |
 | `--text-on-accent` | `#FFF8F0` | 深色按鈕上的文字 |
 
-### 4.2 字型與字級
-- 字型只有兩套：**Patrick Hand**（英數）＋ **Zen Maru Gothic**（中文），已經設定在 `body`，不用自己再設。
-- 字級**全站只能用三種**：`var(--fs-title)` 標題、`var(--fs-sub)` 副標、`var(--fs-body)` 內文。**禁止**另外寫 `font-size: 14px` 這類數值。
+### 6.2 字型與字級
+- 字型只有兩套：**Patrick Hand**（英數）＋ **Zen Maru Gothic**（中文），已在 `index.html` 引入、設定在 `body`。
+- 字級**全站只能用三種**：`var(--fs-title)` 標題、`var(--fs-sub)` 副標、`var(--fs-body)` 內文。**禁止**另外寫 `font-size: 14px`。
 - 內文行高 `1.7`（已設定在 `body`）。
 
-### 4.3 線條、圓角、陰影
-- 外框：`border: var(--line);`（1.5px 深咖啡實線）
-- 圓角：卡片 `var(--radius-card)`，按鈕與標籤 `var(--radius-btn)`
-- 陰影：`var(--shadow)`，hover 用 `var(--shadow-hover)`，按下用 `var(--shadow-press)`，主要按鈕用 `var(--shadow-accent)`
-- **禁止模糊陰影**（例如 `box-shadow: 0 4px 12px rgba(...)`），只能用硬邊偏移陰影。
+### 6.3 線條、圓角、陰影
+- 外框 `border: var(--line);`；圓角：卡片 `var(--radius-card)`、按鈕與標籤 `var(--radius-btn)`。
+- 陰影：`var(--shadow)`，hover `var(--shadow-hover)`，按下 `var(--shadow-press)`，主要按鈕 `var(--shadow-accent)`。
+- **禁止模糊陰影**（例如 `0 4px 12px rgba(...)`），只能用硬邊偏移陰影。
 
-### 4.4 直接拿來用的共用元件（不要自己重做一套）
+### 6.4 CSS Module 寫法
+```jsx
+import styles from './BreedCard.module.css';
+
+<article className={`sketch-card is-pressable ${styles.card}`}>   {/* 共用 class 直接寫字串 */}
+  <span className={`${styles.chip} ${on ? styles.isOn : ''}`}>…</span>
+</article>
+```
+- class 名稱用 **camelCase**（`.heroText`、`.isOn`），JSX 才能寫 `styles.heroText`。
+- 要選到別的元件或全域的 class，用 `:global(.cat-svg__tail)`，盡量少用。
+- 共用的 Sketch class（第 7.1 節）直接用字串，不要在自己的 module 重做一份。
+
+### 6.5 RWD 斷點（必做）
+- 電腦 `≥1024px`：卡片 3 欄；平板 `768–1023px`：2 欄；手機 `≤767px`：1 欄（導覽列已自動變成漢堡選單）。
+- 寫法統一用 `@media (max-width: 1023px)` 和 `@media (max-width: 767px)`。
+- 用 DevTools 手機模式檢查，**畫面不能左右滑動、不能跑版**；手機上可點的東西至少 44×44px。
+
+## 7. 共用元件與工具（直接用，不要自己再做一套）
+
+### 7.1 全域 class（`src/styles/ui.css`）
 | class | 效果 |
 |---|---|
-| `.container` | 內容最大寬度 1140px＋左右留白 |
-| `.section` | 區塊上下間距 |
+| `.container` / `.section` | 內容最大寬度＋左右留白 / 區塊上下間距 |
 | `.section-head` + `.eyebrow` | 區塊標題（小英文眉標＋大標題） |
 | `.sketch-card` | 手繪卡片（米白底＋細框＋陰影） |
-| `.is-pressable` | 加在可點的卡片上：hover 浮起、按下壓下 |
-| `.btn`、`.btn--paper` | 主要按鈕、次要按鈕 |
-| `.tag` | 標籤 |
+| `.is-pressable` | 可點的卡片：hover 浮起、按下壓下 |
+| `.btn`、`.btn--paper`、`.is-loading` | 主要按鈕、次要按鈕、按鈕載入中 |
+| `.tag`、`.text-btn` | 標籤、像連結的文字按鈕 |
 | `.highlight` | 螢光筆底色 |
-| `.reveal` | 捲動到畫面時淡入（動態產生的元素要呼叫 `Catpedia.observeReveal(容器)`） |
+| `.breadcrumb` | 麵包屑 |
+| `.state-msg` | 載入中、空狀態、錯誤訊息的文字 |
 | `.sr-only` | 只給螢幕閱讀器讀的文字 |
 
-### 4.5 RWD 斷點（必做）
-- 電腦 `≥1024px`：卡片 3 欄
-- 平板 `768–1023px`：卡片 2 欄
-- 手機 `≤767px`：單欄，導覽列自動變成漢堡選單（common 已處理）
-- 寫法統一用 `@media (max-width: 1023px)` 和 `@media (max-width: 767px)`。完成後要用 DevTools 的手機模式檢查，**畫面不能左右滑動、不能跑版**。
+### 7.2 元件（`src/components/`）
+| 元件 | 用途 |
+|---|---|
+| `<CatArt look={breed.look} />` | 手繪向量貓（取代舊版 `catSVG()`） |
+| `<Icon name="paw" />` | 線條圖示：paw、home、cat、book、info、user、arrow |
+| `<CatScene breeds={breeds} />` | 貓咪房間（首頁、品種頁共用） |
+| `<BreedCard breed={b} />` | 品種卡片（含收藏按鈕） |
+| `<BreedFilter … />` | 品種篩選列 |
+| `<FavoriteButton breed={b} />` | 收藏肉球按鈕 |
+| `<Reveal>…</Reveal>` | 捲動到畫面時淡入（取代舊版 `.reveal`） |
+| `<RequireAuth>…</RequireAuth>` | 包住需要登入的頁面 |
+| `<PagePlaceholder … />` | 還沒移植的頁面先用，移植完就拿掉 |
 
-## 5. 禁止或避免事項（最常出錯的地方）
+### 7.3 hook 與工具
+| 工具 | 用途 |
+|---|---|
+| `useI18n()` → `t`、`L`、`lang` | 多語系（第 8 節） |
+| `usePageTitle('key')` | 設定分頁標題，**每個頁面都要呼叫** |
+| `useToast()` | 提示訊息：`toast('訊息', 'success' \| 'error')`，**禁止** `alert()`、`confirm()` |
+| `asset('assets/images/x.jpg')` | 取得 `public/` 檔案的正確路徑（部署後才不會破圖） |
+| `store.get/set/remove`（`utils/storage.js`） | 安全的 localStorage，key 一律 `catpedia-` 開頭 |
+| `reduceMotion()` | 使用者是否偏好減少動態 |
+
+## 8. 中英文切換（i18n）
+
+- 介面文字一律寫在 `src/i18n/dictionary.js`，`zh` 和 `en` **兩邊都要加**。key 用頁面當開頭，例如 `breeds.title`、`game.feed`。
+- 寫法：
+  ```jsx
+  const { t, L, lang } = useI18n();
+  <h2>{t('breeds.listTitle')}</h2>
+  <p>{t('breeds.listDesc', { n: breeds.length })}</p>     // {n} 會被替換
+  <p>{L(breed, 'summary')}</p>                           // 英文版自動讀 summary_en
+  <Html as="h1" k="breeds.title" />                      // 字典文字含 <span class="highlight"> 時
+  ```
+- 語言切換時，React 會自動重新畫，**不需要**監聽事件。
+- **禁止**在 JSX 直接寫中文或英文介面文字（品種名這類資料除外）。
+- `<Html>` 只能放字典文字，**絕對不能**放資料或使用者輸入（會有 XSS 風險）。一般文字用 `{}` 放，React 會自動跳脫。
+
+## 9. 資料格式（`public/data/`）
+
+### `breeds.json`
+- 欄位：`id`、`name_zh`、`name_en`、`origin`、`size`、`coat`、`energy`、`shedding`、`summary`、`look`，英文版欄位一律加 `_en`。
+- 欄位值只能用：`size` 小型／中型／中大型／大型；`coat` 短毛／長毛／無毛（可用 `／` 寫多種）；`energy` 低／中／高；`shedding` 少／中／多。篩選靠這些值運作。
+- 可以自由**新增**欄位；**不要刪除或改名**既有欄位。
+- 每個品種的網址固定是 `/breeds/品種id`。
+- 做好完整介紹頁時，在 `src/pages/breedPages.js` 加一行（例如 `ragdoll: lazy(() => import('./RagdollPage/RagdollPage'))`），不用改其他程式。
+- 想讓牠出現在貓咪房間：加上 `"scene": { "x": 36, "y": 84, "w": 11, "image": "" }`（x、y 是貓腳底位置百分比，w 是寬度百分比，image 是 `public` 裡的圖片路徑，留空用向量貓）。
+
+### `knowledge.json`
+- `categories`（分類）和 `items`（題目），英文版一樣加 `_en`。
+
+## 10. Firebase、示範模式與 PWA
+
+- 沒有設定 Firebase 時自動是**示範模式**：帳號、收藏、遊戲紀錄存在瀏覽器 localStorage，示範帳號 `demo@catpedia.tw` / `meow1234`。
+- 啟用 Firebase：複製 `.env.example` 成 `.env.local` 填入設定值（**不要 commit**），步驟寫在 `src/api/firebase.js` 開頭；Firestore 規則用根目錄的 `firestore.rules`。部署用的值設定在 GitHub repo 的 Actions Variables。
+- 資料位置：`users/{uid}`（`favorites` 陣列）、`users/{uid}/gameRecords`（遊戲紀錄）。
+- PWA：`vite-plugin-pwa` 已設定好，程式、樣式、JSON 會預先快取；圖片看過一次才快取。離線時畫面上方會出現提示。測試離線要用 `npm run build` + `npm run preview`，再到 DevTools → Application → Service Workers 勾 Offline。
+
+## 11. 互動、動畫與易用性（評分重點）
+
+- 每個可以點的東西都要有 **hover、按下、鍵盤 focus** 三種回饋（用 `.btn`、`.is-pressable`、`.tag` 就有）。
+- 動作之後要有結果回饋：成功或失敗用 `toast`；載入中、沒有資料、讀取失敗都要在畫面上顯示 `.state-msg` 文字，**不可以**只寫 `console.log`。
+- 語意化標籤：`header`、`nav`、`main`、`section`、`article`、`footer`；圖片都要有 `alt`；只有圖示的按鈕要有 `aria-label`；切換按鈕用 `aria-pressed`。
+- 所有功能都要能只用鍵盤操作（Tab、Enter、Esc）。
+- 動畫：
+  - React 元件的動畫用 **Framer Motion**（`motion.div`、`AnimatePresence`、`layout`）；純裝飾的循環動畫可以用 CSS `@keyframes`。
+  - hover 回饋 0.1–0.2 秒，用 `var(--ease)`。
+  - `App.jsx` 已設定 `<MotionConfig reducedMotion="user">`，Framer Motion 會自動尊重「減少動態」；自己寫的 JS 動畫要先檢查 `reduceMotion()`。
+- 已有的全站效果（不要重做、不要關掉）：第一次進站載入動畫、肉球游標、點擊爪痕、導覽列 hover 名稱、頁尾金句輪播與數字動畫、回頂部、換頁淡入、離線提示。
+
+## 12. 禁止或避免事項
 
 **禁止**
-- ❌ 在自己的 CSS 改 `html`、`body` 的 `background`、`cursor`、`font-family`。這會讓背景和肉球游標消失。
-- ❌ 在頁面最外層加有底色的 `div` 把背景蓋住。區塊需要底色時用 `var(--bg-alt)`，而且不要整頁滿版。
+- ❌ 在自己的 CSS 改 `html`、`body`、`#root` 的 `background`、`cursor`、`font-family`。
+- ❌ 在頁面最外層加有底色的 `div` 把筆記紙背景蓋住。區塊需要底色時用 `var(--bg-alt)`，不要整頁滿版。
 - ❌ 寫 `* { cursor: … }` 或在大範圍元素上改游標。
-- ❌ 在自己的 CSS 重新定義 `:root` 變數，或新增顏色。
-- ❌ 在 `common.css` 後面載入 **Bootstrap 或 Tailwind**：它們會重設背景、字型和按鈕樣式。目前規定**整站不使用** Bootstrap / Tailwind。
-- ❌ 寫死色碼、自訂字級、模糊陰影、第三套字型。
-- ❌ 使用 `alert()`、`confirm()` 給使用者回饋。改用 `Catpedia.toast('訊息')`。
-- ❌ 直接在 HTML 寫中文或英文介面文字卻不加 `data-i18n`（見第 6 節）。
-- ❌ 修改不是自己負責的檔案、直接 push 到 `main`。
-- ❌ 把 API 金鑰以外的密碼、個人資料、`wireframe稿` 照片 commit 上去。
+- ❌ 重新定義 `:root` 變數、新增顏色、寫死色碼、自訂字級、模糊陰影、第三套字型。
+- ❌ 使用 Bootstrap、Tailwind、MUI 等 UI 套件。
+- ❌ 使用 `alert()`、`confirm()`；直接操作 DOM（`document.querySelector` 改畫面）。要改畫面就改 state。
+- ❌ 用 `dangerouslySetInnerHTML` 放資料或使用者輸入。
+- ❌ 在 JSX 寫介面文字卻不經過 `t()`。
+- ❌ 路徑寫死 `/assets/...`：public 裡的檔案一律用 `asset('assets/...')`。
+- ❌ 修改不是自己負責的檔案、直接 push 到 `main`、修改 `legacy/`。
+- ❌ commit `.env.local`、密碼、個人資料、`wireframe稿/` 照片、老師的 PDF。
 
 **避免**
 - ⚠️ `!important`：除非是為了蓋掉第三方程式碼，而且要加註解說明。
-- ⚠️ 行內樣式 `style="…"`：只在設定 CSS 變數時使用（例如 `style="--delay:.1s"`）。
-- ⚠️ 用 `id` 寫樣式：樣式用 class，`id` 留給 JS 和錨點。
-- ⚠️ 動畫太長或太花：hover 回饋 0.1–0.2 秒，用 `var(--ease)`。
+- ⚠️ 行內樣式 `style={{…}}`：只在設定 CSS 變數時使用（例如 `style={{ '--x': '36%' }}`）。
+- ⚠️ 一個元件超過 200 行：把區塊拆成小元件。
+- ⚠️ `useEffect` 裡 fetch 資料：改用 react-query。
 
-## 6. 中英文切換（i18n）
+## 13. 從 legacy 移植到 React 的步驟
 
-- 介面文字一律寫在 `js/i18n.js` 的字典裡，`zh` 和 `en` **兩邊都要加**。key 用頁面當開頭，例如 `breeds.title`、`game.feed`。
-- HTML 寫法：
-  - 純文字：`<h1 data-i18n="breeds.title">貓咪品種</h1>`
-  - 內含標籤：`<h1 data-i18n-html="breeds.titleHtml">…</h1>`
-  - 屬性：`<input data-i18n-attr="placeholder:breeds.search|aria-label:breeds.searchLabel">`
-- JS 寫法：`Catpedia.t('key', { n: 3 })` 取文字；`Catpedia.L(資料物件, 'summary')` 取資料欄位的目前語言版本（英文版會自動讀 `summary_en`）。
-- JS 產生的內容要監聽語言切換，然後重新產生：
-  ```js
-  document.addEventListener('catpedia:langchange', renderAll);
-  ```
+1. 打開舊版的 HTML、CSS、JS 三個檔案，先把頁面切成幾個區塊（每個 `<section>` 大概就是一個區塊）。
+2. HTML → JSX：`class` 改 `className`，`for` 改 `htmlFor`，`data-i18n="key"` 改成 `{t('key')}`，`data-i18n-html` 改成 `<Html k="key" />`。
+3. CSS → `頁面名.module.css`：class 名稱改成 camelCase，共用 class（`.btn`、`.sketch-card`…）不用搬。
+4. JS：
+   - `document.getElementById(...).innerHTML = …` → 改成在 JSX 裡用 `.map()` 畫出來。
+   - `addEventListener('click')` → 改成 `onClick`。
+   - 會變動的值 → `useState`；要讀 JSON → `useBreeds()` / `useKnowledge()`。
+   - `Catpedia.toast` → `useToast()`；`Catpedia.catSVG` → `<CatArt />`；`Catpedia.store` → `utils/storage.js`。
+   - `catpedia:langchange` 監聽 → 不需要了，刪掉。
+5. 圖片路徑：`./assets/images/x.jpg` → `asset('assets/images/x.jpg')`。
+6. 頁面最上面呼叫 `usePageTitle('xxx.pageTitle')`，然後把 `<PagePlaceholder>` 拿掉。
+7. `npm run dev` 檢查，`npm run build` 確認沒錯誤，再發 PR。
 
-## 7. JavaScript 規範
+## 14. Git 協作流程
 
-- 每支 JS 用 `(() => { 'use strict'; … })();` 包起來，**不要產生全域變數**。
-- 共用工具都在 `window.Catpedia`，直接用，不要自己再寫一套：
+1. 開始工作前先 `git pull`，拿到最新的共用檔；`package.json` 有變時再跑一次 `npm install`。
+2. 在**自己的分支**上工作（例如 `feature/home-page`），不要直接改 `main`。
+3. commit 訊息用中文寫清楚改了什麼，例如「首頁：移植搜尋框與篩選」。
+4. 完成後發 Pull Request 到 `main`，另一位組員看過再合併。合併後 GitHub Actions 會自動部署。
+5. 改到共用檔（第 4 節）時，PR 說明要特別寫出來。
 
-| 工具 | 用途 |
-|---|---|
-| `Catpedia.loadJSON(url)` | 讀 JSON（有快取） |
-| `Catpedia.toast(msg, 'success' \| 'error')` | 提示訊息 |
-| `Catpedia.t()`、`Catpedia.L()`、`Catpedia.lang` | 多語系 |
-| `Catpedia.catSVG(look)` | 畫手繪貓咪（用 breeds.json 的 `look` 欄位） |
-| `Catpedia.escapeHTML(str)` | 把資料放進 `innerHTML` 前**一定要先跳脫** |
-| `Catpedia.store.get/set/remove` | 安全的 localStorage（無痕模式不會出錯） |
-| `Catpedia.observeReveal(el)` | 讓動態產生的 `.reveal` 元素有進場動畫 |
-| `Catpedia.reduceMotion()` | 使用者是否偏好減少動態 |
+## 15. 送出前的檢查清單
 
-- localStorage 的 key 一律用 `catpedia-` 開頭，例如 `catpedia-game-save`。
-- 註解用**繁體中文**，說明「這段在做什麼、為什麼」。
-- 讀取資料失敗時要在畫面上告訴使用者，可以用 `Catpedia.loadErrorText()` 的文字，不可以只寫 `console.log`。
-
-## 8. 資料格式（共用 JSON）
-
-### `data/breeds.json`
-- 一筆品種的欄位：`id`、`name_zh`、`name_en`、`origin`、`size`、`coat`、`energy`、`shedding`、`summary`、`look`，英文版欄位一律加 `_en`。
-- 欄位值只能用以下這些，首頁的篩選選單靠它們運作：
-  - `size`：`小型`／`中型`／`中大型`／`大型`
-  - `coat`：`短毛`／`長毛`／`無毛`，可以用 `／` 寫多種
-  - `energy`：`低`／`中`／`高`
-  - `shedding`：`少`／`中`／`多`
-- 可以自由**新增**欄位（例如照片、性格分數）；**不要刪除或改名**既有欄位。
-- **網站結構**：首頁 → `breeds.html`（品種總覽：貓咪房間＋全部品種卡片）→ 各品種介紹頁（例如 `ragdoll.html`）。
-- **做好一個品種介紹頁時，只要改 breeds.json，不用改任何 JS：**
-  - 加上 `"page": "./xxx.html"`：首頁貓房間、搜尋、篩選、品種總覽的卡片都會自動連到這一頁。
-  - 想讓牠出現在貓咪房間圖裡，再加上 `"scene": { "x": 36, "y": 84, "w": 11, "image": "" }`：`x`、`y` 是貓腳底在圖上的位置（百分比），`w` 是貓的寬度（百分比），`image` 是手繪圖路徑，留空會先用向量貓。
-  - 範例見 breeds.json 裡的布偶貓。
-- 還沒有介紹頁的品種，連結會指到 `./breeds.html#品種id`，自動捲到品種總覽頁上那張卡片（卡片的 `id` 就是品種 id）。
-
-### `data/knowledge.json`
-- `categories`（分類）和 `items`（題目），英文版一樣加 `_en`。
-
-## 9. 互動、動畫與易用性（評分重點）
-
-- 每個可以點的東西都要有 **hover、按下、鍵盤 focus** 三種回饋。用共用的 `.btn`、`.is-pressable` 就有。
-- 動作之後要有結果回饋：成功或失敗用 `toast`，載入中顯示文字或轉圈，沒有資料時顯示空狀態說明。
-- 使用語意化標籤：`header`、`nav`、`main`、`section`、`article`、`footer`。圖片都要有 `alt`，只有圖示的按鈕要有 `aria-label`。
-- 所有功能都要能只用鍵盤操作（Tab、Enter、Esc），手機上的點擊區域至少 44×44px。
-- 動畫要尊重系統的「減少動態」設定：`common.css` 已經統一處理，JS 動畫要先檢查 `Catpedia.reduceMotion()`。
-- 已有的全站動畫（不要重做、不要關掉）：第一次進站的載入動畫、肉球游標、點擊爪痕、導覽列 hover 名稱、頁尾金句輪播與數字動畫、回頂部。
-
-## 10. Firebase
-
-- 設定和所有登入、讀寫功能都放在 `js/firebase-init.js`。還沒填 `firebaseConfig` 時會自動使用**示範模式**（示範帳號 `demo@catpedia.tw` / `meow1234`）。
-- 需要 Firestore 的頁面：`import { getFirebaseApp } from './firebase-init.js';`，Firebase SDK 一樣用 CDN（版本跟 `firebase-init.js` 裡的一致）。
-- 目前登入者用 `getCurrentUser()` 取得。
-
-## 11. Git 協作流程
-
-1. 開始工作前先 `git pull`，拿到最新的共用檔。
-2. 在**自己的分支**上工作，不要直接改 `main`。
-3. commit 訊息用中文寫清楚改了什麼，例如「品種頁：新增篩選與彈跳視窗」。
-4. 完成後發 Pull Request 到 `main`，另一位組員看過再合併。
-5. 改到共用檔（第 2 節標「共用」的檔案）時，PR 說明要特別寫出來。
-6. **不要 commit**：`wireframe稿/` 照片、`.vscode/` 個人設定、測試用暫存檔。
-
-## 12. 送出前的檢查清單
-
-- [ ] 用 Live Server 打開，背景是筆記紙、滑鼠是肉球、導覽列和頁尾都有出現
+- [ ] `npm run build` 成功，沒有錯誤
+- [ ] `npm run dev` 打開，背景是筆記紙、滑鼠是肉球、導覽列和頁尾都有出現
 - [ ] 切換「中 / EN」，所有文字都會變，沒有出現 `breeds.xxx` 這種 key
 - [ ] 手機（375px）、平板（768px）、電腦（1280px）都不跑版，也不會左右滑
 - [ ] 用 Tab 鍵可以操作所有按鈕，有看得到的焦點框
-- [ ] 主控台（F12 → Console）沒有紅字錯誤
+- [ ] 主控台（F12 → Console）沒有紅字錯誤或 React 警告
 - [ ] 沒有寫死的色碼和自訂字級，沒有模糊陰影
+- [ ] 狀態放對地方：前端共用 → Redux、後端資料 → react-query、元件自己的 → useState
 - [ ] 只改了自己負責的檔案；有動到共用檔的話，已經通知組員

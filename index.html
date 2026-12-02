@@ -3,152 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="home.title">にゃにこれ？喵的什麼?</title>
-  <meta name="description" content="にゃにこれ Catpedia：搜尋 13 種貓咪品種與毛色、花紋、眼睛、體型的冷知識。">
-  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+  <title>にゃにこれ Catpedia</title>
+  <meta name="description" content="にゃにこれ Catpedia 貓咪百科：認識貓咪品種、冷知識，還能玩布偶貓養成小遊戲。">
+  <meta name="theme-color" content="#4A392D">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 
-  <!-- 字體：Zen Maru Gothic（中文）＋ Patrick Hand（英數） -->
+  <!-- 字型（只用這兩套） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="./css/common.css">
-  <link rel="stylesheet" href="./css/home.css">
-
-  <script src="./js/i18n.js" defer></script>
-  <script src="./js/common.js" defer></script>
-  <script src="./js/home.js" defer></script>
 </head>
-<body data-page="index">
-  <div class="loader" id="loader"></div>
-  <div id="site-header"></div>
-
-  <!-- data-ink：區塊之間的玻璃筆引導線（往下捲拉長、捲過去縮回） -->
-  <main id="main">
-    <!-- ① 搜尋區 -->
-    <section class="search-hero" aria-labelledby="searchTitle">
-      <div class="container">
-        <h1 id="searchTitle" class="search-hero__title" data-i18n-html="search.title">你想知道<span class="highlight">喵</span>的什麼？</h1>
-
-        <a class="see-more" href="#heroVisual">
-          <span data-i18n="search.seeMore">了解更多</span>
-          <span class="see-more__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5q8-1 15 0M14 7l5 5.5-5 5"/></svg></span>
-        </a>
-
-        <form class="search" id="searchForm" role="search" autocomplete="off">
-          <label class="sr-only" for="searchInput" data-i18n="search.label">搜尋貓咪品種或冷知識</label>
-          <div class="search__box">
-            <input
-              id="searchInput"
-              class="search__input"
-              type="search"
-              placeholder="輸入品種、毛色、眼睛顏色等……"
-              data-i18n-attr="placeholder:search.placeholder"
-              role="combobox"
-              aria-expanded="false"
-              aria-controls="searchResults"
-              aria-autocomplete="list"
-              enterkeyhint="search"
-            >
-            <button class="search__clear" id="searchClear" type="button" aria-label="清除搜尋文字" data-i18n-attr="aria-label:search.clear" hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg>
-            </button>
-            <button class="search__submit" type="submit" aria-label="搜尋" data-i18n-attr="aria-label:search.submit">
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-            </button>
-          </div>
-          <div class="search__panel" id="searchPanel" hidden>
-            <p class="search__status" id="searchStatus" aria-live="polite"></p>
-            <ul class="search__results" id="searchResults" role="listbox" aria-label="搜尋結果" data-i18n-attr="aria-label:search.results"></ul>
-          </div>
-        </form>
-
-        <div class="suggest">
-          <p class="suggest__label" data-i18n="suggest.label">建議搜尋項目</p>
-          <div class="suggest__groups">
-            <div class="suggest__group">
-              <span class="suggest__caption" data-i18n="suggest.breed">品種資料</span>
-              <!-- 每個標籤滑鼠移上去（或點一下）會展開勾選選單，由 home.js 產生 -->
-              <ul class="suggest__tags" id="filterBreed"></ul>
-            </div>
-            <div class="suggest__group">
-              <span class="suggest__caption" data-i18n="suggest.knowledge">冷知識</span>
-              <ul class="suggest__tags" id="filterKnowledge"></ul>
-            </div>
-          </div>
-          <p class="filter-summary" id="filterSummary" hidden></p>
-        </div>
-
-        <!-- 玻璃筆引導線 1：搜尋 → 主視覺 -->
-        <div class="ink-gap" data-ink aria-hidden="true">
-          <span class="ink-gap__label" data-i18n="guide.scroll">往下滑</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ② 百科主視覺 -->
-    <section class="hero-visual section" id="heroVisual" aria-labelledby="heroTitle">
-      <div class="container">
-        <!-- 主視覺：貓咪房間圖，房間裡的貓可以直接點（和品種頁同一套，由 home.js 呼叫 Catpedia.renderSceneCats 產生） -->
-        <div class="hero-room sketch-card reveal">
-          <div class="cat-scene__stage" id="heroScene" role="group" aria-label="貓咪房間：點房間裡的貓咪可以打開牠的介紹頁" data-i18n-attr="aria-label:breeds.sceneLabel">
-            <img src="./assets/images/cat-room.jpg" alt="有貓跳台、吊床和圓地毯的貓咪房間" data-i18n-attr="alt:hero.alt" width="1376" height="768">
-          </div>
-          <div class="hero-visual__caption">
-            <div class="hero-visual__titles">
-              <h2 id="heroTitle" data-i18n="hero.title">走進貓咪百科</h2>
-              <p class="hero-visual__hint" data-i18n="hero.hint">點房間裡的貓咪，或走進品種頁認識每一種貓</p>
-            </div>
-            <a class="btn" href="./breeds.html" data-i18n="hero.cta">開始探索品種 →</a>
-          </div>
-        </div>
-      </div>
-      <!-- 玻璃筆引導線 2：主視覺 → 貓房間 -->
-      <div class="ink-gap" data-ink aria-hidden="true"></div>
-    </section>
-
-    <!-- ③ 15 隻品種的貓房間 -->
-    <section class="cat-room section" id="catRoom" aria-labelledby="roomTitle">
-      <div class="container">
-        <header class="section-head reveal">
-          <span class="eyebrow">Cat Room</span>
-          <h2 id="roomTitle">收錄 <span class="highlight" id="roomCount">13</span> 種品種的貓房間</h2>
-          <p data-i18n="room.desc">點一隻貓，認識牠的品種故事。</p>
-        </header>
-
-        <div class="room sketch-card reveal">
-          <p class="room__swipe-hint" aria-hidden="true" data-i18n="room.swipe">← 左右滑動，或按箭頭看更多 →</p>
-          <button class="room__arrow room__arrow--prev" id="roomPrev" type="button" aria-controls="roomGrid" aria-label="上一組貓咪" data-i18n-attr="aria-label:room.prev">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
-          </button>
-          <button class="room__arrow room__arrow--next" id="roomNext" type="button" aria-controls="roomGrid" aria-label="下一組貓咪" data-i18n-attr="aria-label:room.next">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
-          </button>
-          <ul class="room__grid" id="roomGrid" aria-label="貓咪品種列表" data-i18n-attr="aria-label:room.label">
-            <!-- 由 home.js 依照 data/breeds.json 產生 -->
-          </ul>
-        </div>
-
-        <!-- 玻璃筆引導線 3：貓房間 → 冷知識 -->
-        <div class="ink-gap" data-ink aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- ④ Feature：進入冷知識的區塊連結 -->
-    <section class="features section" id="features" aria-labelledby="featureTitle">
-      <div class="container">
-        <header class="section-head reveal">
-          <span class="eyebrow">Feature</span>
-          <h2 id="featureTitle" data-i18n-html="feature.title">貓咪<span class="highlight">冷知識</span></h2>
-          <p data-i18n="feature.desc">從毛色、花紋、眼睛到體型，一次看懂貓咪的外表密碼。</p>
-        </header>
-        <ul class="feature-grid" id="featureGrid">
-          <!-- 由 home.js 依照 data/knowledge.json 的分類產生 -->
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <div id="site-footer"></div>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

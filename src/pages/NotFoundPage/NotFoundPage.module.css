@@ -1,0 +1,2 @@
+.wrap { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.cat { width: 140px; }

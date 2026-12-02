@@ -1,0 +1,21 @@
+/* 主要內容：上方預留浮動導覽列的高度 */
+.main {
+  flex: 1;
+  padding-top: var(--header-h);
+}
+.main:focus { outline: none; }
+
+/* 離線提示：固定在導覽列下方 */
+.offline {
+  position: fixed;
+  top: calc(var(--header-h) + 4px);
+  left: 50%;
+  z-index: 95;
+  width: min(calc(100% - 24px), 520px);
+  padding: 6px 16px;
+  text-align: center;
+  background: var(--surface-inset);
+  border: 1.5px dashed var(--text-primary);
+  border-radius: var(--radius-btn);
+  transform: translateX(-50%);
+}
