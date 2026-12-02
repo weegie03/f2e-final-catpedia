@@ -1,0 +1,27 @@
+/* 捲動引導線（從舊版 common.css 第 9 節搬過來）
+   上下各留「一格筆記紙」的空隙，和前後區塊接起來 */
+.gap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 300px;
+  padding-block: var(--paper-gap);
+  pointer-events: none;
+}
+.label {
+  color: var(--accent-primary);
+  animation: hint-bob 1.6s ease-in-out infinite;
+}
+.track {
+  position: relative;
+  flex: 1;
+  width: 2px;
+}
+.line {
+  position: absolute;
+  left: 0;
+  width: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+}
+@keyframes hint-bob { 50% { transform: translateY(6px); } }

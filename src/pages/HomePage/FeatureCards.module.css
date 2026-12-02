@@ -1,0 +1,40 @@
+/* ④ Feature 卡片（從舊版 home.css 搬過來） */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+  text-decoration: none;
+}
+.art {
+  display: grid;
+  place-items: center;
+  height: 140px;
+  margin-bottom: 12px;
+  background: var(--bg-main);
+  border: 1.5px dashed var(--accent-primary);
+  border-radius: var(--radius-card);
+}
+.cat { width: 110px; transition: transform .35s var(--ease); }
+.card:hover .cat { transform: rotate(-8deg) scale(1.08); }
+.en { color: var(--accent-primary); }
+.name { margin-bottom: 8px; }
+.intro { flex: 1; }
+.more {
+  margin-top: 12px;
+  color: var(--accent-primary);
+  transition: transform .2s var(--ease);
+}
+.card:hover .more { transform: translateX(6px); }
+
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767px) {
+  .grid { grid-template-columns: 1fr; }
+}
