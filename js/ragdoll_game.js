@@ -2,7 +2,7 @@
   'use strict';
 
   const C = window.Catpedia;
-  const { escapeHTML, catSVG, store, t } = C;
+  const { escapeHTML, store, t } = C;
   const SAVE_KEY = 'catpedia-game-save';
   const INITIAL_STATS = { health: 88, hunger: 72, bond: 58, happy: 78 };
   const STAT_KEYS = ['health', 'hunger', 'bond', 'happy'];
@@ -206,12 +206,8 @@
   function renderPet() {
     const kitten = state.stage < 3 && !state.ended;
     petArt.classList.toggle('is-kitten', kitten);
-    petArt.innerHTML = catSVG({
-      color: state.stats.health < 35 ? 'var(--surface-inset)' : 'var(--surface-paper)',
-      pattern: state.stats.bond >= 82 ? 'bicolor' : 'point',
-      fluffy: !kitten,
-      eye: 'var(--accent-primary)',
-    });
+    const image = kitten ? './assets/images/ragdollbaby.jpg' : './assets/images/ragdollmature.jpg';
+    petArt.innerHTML = `<img class="game-pet-photo" src="${image}" alt="">`;
     petArt.setAttribute('aria-label', t(kitten ? 'game.kittenAlt' : 'game.adultAlt'));
   }
 
