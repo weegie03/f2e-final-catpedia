@@ -17,17 +17,17 @@
     seal: {
       titleKey: 'ragdoll.sealName',
       visualKey: 'ragdoll.sealVisual',
-      look: { color: 'var(--surface-paper)', pattern: 'bicolor', fluffy: true, eye: 'var(--accent-primary)' },
+      image: './assets/images/ragdoll_seal.jpg',
     },
     bluegray: {
       titleKey: 'ragdoll.bluegrayName',
       visualKey: 'ragdoll.bluegrayVisual',
-      look: { color: 'var(--surface-inset)', pattern: 'bicolor', fluffy: true, eye: 'var(--accent-primary)' },
+      image: './assets/images/ragdoll_blue.jpg',
     },
     chocolate: {
       titleKey: 'ragdoll.chocolateName',
       visualKey: 'ragdoll.chocolateVisual',
-      look: { color: 'var(--surface-paper)', pattern: 'point', fluffy: true, eye: 'var(--accent-primary)' },
+      image: './assets/images/ragdoll_chocolate.jpg',
     },
   };
 
@@ -48,7 +48,8 @@
     });
     coatTitle.textContent = C.t(coat.titleKey);
     coatVisual.setAttribute('aria-label', C.t(coat.visualKey));
-    coatVisual.innerHTML = C.catSVG(coat.look);
+    coatVisual.dataset.coat = id;
+    coatVisual.innerHTML = `<img class="ragdoll-photo__image" src="${escapeHTML(coat.image)}" alt="">`;
   };
 
   document.querySelector('.ragdoll-profile__colors').addEventListener('click', (event) => {
