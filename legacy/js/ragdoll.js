@@ -17,17 +17,17 @@
     seal: {
       titleKey: 'ragdoll.sealName',
       visualKey: 'ragdoll.sealVisual',
-      image: './assets/images/ragdollseal.jpg',
+      image: './assets/images/ragdoll-seal.jpg',
     },
     bluegray: {
       titleKey: 'ragdoll.bluegrayName',
       visualKey: 'ragdoll.bluegrayVisual',
-      image: './assets/images/ragdollblue.jpg',
+      image: './assets/images/ragdoll-blue.jpg',
     },
     chocolate: {
       titleKey: 'ragdoll.chocolateName',
       visualKey: 'ragdoll.chocolateVisual',
-      image: './assets/images/ragdollchocolate.jpg',
+      image: './assets/images/ragdoll-chocolate.jpg',
     },
   };
 

@@ -1,0 +1,70 @@
+/* ① 會員資訊 */
+.hero { padding-top: clamp(32px, 6vw, 64px); }
+.heroInner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+.avatar {
+  width: 120px;
+  padding: 12px;
+  background: var(--bg-alt);
+  border: 1.5px dashed var(--accent-primary);
+  border-radius: var(--radius-round);
+}
+.heroText { display: grid; gap: 4px; }
+.muted { color: var(--text-secondary); }
+
+/* 區塊標題：左標題、右數量 */
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px dashed var(--rule);
+}
+
+/* ② 收藏卡片：電腦 3 欄、平板 2 欄、手機 1 欄 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+/* ③ 遊戲紀錄（區塊用淺奶茶底色分開，不滿版） */
+.gameSection { padding-top: 0; }
+.records { display: grid; gap: 12px; }
+.record {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+}
+.badge { box-shadow: none; }
+.badge:hover { transform: none; box-shadow: none; background: var(--surface-paper); }
+.badge.isGrown,
+.badge.isGrown:hover {
+  color: var(--text-on-accent);
+  background: var(--accent-primary);
+}
+
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767px) {
+  .heroInner { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .grid { grid-template-columns: 1fr; }
+  .record { grid-template-columns: 1fr; justify-items: start; gap: 6px; }
+}

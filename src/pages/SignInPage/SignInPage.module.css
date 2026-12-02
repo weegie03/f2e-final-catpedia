@@ -1,0 +1,33 @@
+.wrap { display: grid; place-items: center; }
+.card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(100%, 520px);
+  padding: clamp(20px, 5vw, 40px);
+  text-align: center;
+}
+.cat { width: 110px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+.form { display: grid; gap: 12px; width: 100%; margin-top: 8px; text-align: left; }
+.field { display: grid; gap: 4px; }
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 14px;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  box-shadow: inset 2px 2px 0 var(--bg-alt);
+  transition: box-shadow .12s var(--ease), border-color .12s var(--ease);
+}
+.input:focus-visible { outline: none; border-color: var(--accent-primary); box-shadow: var(--shadow-accent); }
+.input[aria-invalid="true"] { border-style: dashed; }
+
+.pwRow { display: flex; gap: 8px; }
+.pwToggle { flex: none; min-height: 48px; }
+
+.hint { color: var(--text-secondary); }
+.error { min-height: 0; color: var(--accent-primary); }
+.error:empty { display: none; }

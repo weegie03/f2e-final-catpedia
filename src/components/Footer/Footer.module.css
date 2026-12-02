@@ -1,0 +1,133 @@
+/* 頁尾（從舊版 common.css 第 5 節搬過來） */
+.footer {
+  margin-top: auto;
+  padding-top: 40px;
+  background: var(--bg-alt);
+  border-top: 1.5px dashed var(--text-primary);
+}
+
+/* 吸貓金句 */
+.quote {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 680px;
+  min-height: 84px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-left: 6px solid var(--accent-primary);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+.quotePaw {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  color: var(--text-on-accent);
+  background: var(--accent-primary);
+  border: var(--line);
+  border-radius: var(--radius-round);
+}
+.quotePaw svg { width: 26px; height: 26px; }
+.quoteText { flex: 1; transition: opacity .5s ease; }
+.quoteText.isFading { opacity: 0; }
+
+.main {
+  display: grid;
+  gap: 32px;
+  padding-block: 40px;
+  grid-template-columns: 1.4fr 1fr 1fr;
+}
+.title { font-size: var(--fs-sub); margin-bottom: 8px; }
+.count {
+  display: inline-block;
+  min-width: 1.4em;
+  font-size: var(--fs-title);
+  text-align: center;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+}
+.count.isDone { animation: count-pop .4s var(--ease-bounce); }
+@keyframes count-pop { 50% { transform: scale(1.25) rotate(-4deg); } }
+
+.links li + li { margin-top: 4px; }
+.links a {
+  text-decoration: none;
+  background-image: linear-gradient(var(--text-primary), var(--text-primary));
+  background-size: 0 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size .25s;
+}
+.links a:hover { background-size: 100% 2px; }
+.bottom {
+  padding-block: 12px;
+  text-align: center;
+  color: var(--text-secondary);
+  border-top: 1.5px dashed var(--rule);
+}
+
+/* 回到頂端（肉球按鈕） */
+.toTop {
+  position: fixed;
+  right: 20px; bottom: 20px;
+  z-index: 90;
+  width: 48px; height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--text-on-accent);
+  background: var(--accent-primary);
+  border: var(--line);
+  border-radius: var(--radius-round);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity .25s, visibility .25s, transform .2s var(--ease), box-shadow .15s;
+}
+.toTop.isVisible { opacity: 1; visibility: visible; transform: none; }
+.toTop:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hover); }
+.toTop:active { transform: translate(1px, 1px); box-shadow: var(--shadow-press); }
+.toTop svg { width: 32px; height: 32px; transition: transform .25s var(--ease-bounce); }
+.toTop:hover svg { transform: rotate(-12deg) scale(1.08); }
+
+/* 滑鼠移上去，在按鈕左邊跳出「回到頂部」 */
+.toTopTip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  padding: 0 10px;
+  white-space: nowrap;
+  color: var(--text-on-accent);
+  background: var(--text-primary);
+  border-radius: var(--radius-btn);
+  box-shadow: 2px 2px 0 var(--accent-primary);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(6px, -50%);
+  transition: opacity .15s, transform .2s var(--ease);
+}
+.toTopTip::after {
+  content: "";
+  position: absolute;
+  right: -4px; top: 50%;
+  width: 9px; height: 9px;
+  background: var(--text-primary);
+  transform: translateY(-50%) rotate(45deg);
+  z-index: -1;
+}
+.toTop:hover .toTopTip,
+.toTop:focus-visible .toTopTip { opacity: 1; transform: translate(0, -50%); }
+
+@media (max-width: 1023px) {
+  .main { gap: 24px; }
+}
+@media (max-width: 767px) {
+  .quote { padding: 12px 16px; gap: 12px; }
+  .main { grid-template-columns: 1fr; gap: 24px; }
+  .toTop { width: 46px; height: 46px; right: 14px; bottom: 14px; }
+}

@@ -1,0 +1,48 @@
+.filter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px 24px;
+  margin-bottom: 32px;
+  padding: 20px 24px;
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.legend {
+  padding: 0;
+  margin-bottom: 6px;
+  color: var(--accent-primary);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* 共用 .tag 再加上：手機點擊區域至少 44px、選中狀態 */
+.chip { min-height: 44px; }
+.chip.isOn {
+  color: var(--text-on-accent);
+  background: var(--accent-primary);
+  box-shadow: var(--shadow-press);
+}
+.chip.isOn:hover { background: var(--accent-primary); }
+
+.footer {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--rule);
+}
+.hint { color: var(--text-secondary); }
+
+@media (max-width: 1023px) {
+  .filter { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767px) {
+  .filter { grid-template-columns: 1fr; padding: 16px; }
+}

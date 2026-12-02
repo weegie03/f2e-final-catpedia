@@ -1,0 +1,83 @@
+/* 載入動畫（從舊版 common.css 第 6 節搬過來） */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--bg-main);
+  transition: opacity .45s ease, visibility .45s;
+  /* 保險：如果 JS 出錯，6 秒後也會自己消失 */
+  animation: loader-fallback 0s 6s forwards;
+}
+.isHidden { opacity: 0; visibility: hidden; }
+
+.stage { position: relative; width: 280px; height: 150px; }
+
+/* 左右移動 + 到邊緣時轉身 */
+.catX {
+  position: absolute;
+  left: 0; bottom: 16px;
+  width: 100px;
+  animation: cat-x 2.4s ease-in-out infinite;
+}
+/* 上下跳躍 */
+.catY { animation: cat-y 1.2s infinite; transform-origin: 50% 100%; }
+.leapCat { width: 100%; overflow: visible; }
+
+.shadow {
+  position: absolute;
+  left: 24px; bottom: 8px;
+  width: 56px; height: 10px;
+  background: rgba(74, 57, 45, .22);
+  border-radius: 50%;
+  animation: cat-x 2.4s ease-in-out infinite, shadow-pulse 1.2s infinite;
+}
+
+.text { font-size: var(--fs-sub); letter-spacing: .08em; }
+.dots i { font-style: normal; animation: dot-blink 1.2s infinite; }
+.dots i:nth-child(2) { animation-delay: .2s; }
+.dots i:nth-child(3) { animation-delay: .4s; }
+
+.skip {
+  position: absolute;
+  right: 24px; bottom: 24px;
+  min-height: 44px;
+  padding: 4px 16px;
+  font-size: var(--fs-body);
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-press);
+  transition: transform .18s var(--ease), box-shadow .18s;
+}
+.skip:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow); }
+.skip:active { transform: translate(1px, 1px); box-shadow: none; }
+
+@keyframes cat-x {
+  0%   { transform: translateX(0) scaleX(1); }
+  46%  { transform: translateX(180px) scaleX(1); }
+  50%  { transform: translateX(180px) scaleX(-1); }
+  96%  { transform: translateX(0) scaleX(-1); }
+  100% { transform: translateX(0) scaleX(1); }
+}
+@keyframes cat-y {
+  0%   { transform: translateY(0) scale(1.06, .88); animation-timing-function: ease-out; }
+  8%   { transform: translateY(0) scale(1); animation-timing-function: ease-out; }
+  46%  { transform: translateY(-78px) rotate(-10deg); animation-timing-function: ease-in; }
+  88%  { transform: translateY(0) rotate(8deg); }
+  100% { transform: translateY(0) scale(1.06, .88); }
+}
+@keyframes shadow-pulse {
+  0%, 100% { scale: 1; opacity: 1; }
+  46% { scale: .45; opacity: .5; }
+}
+@keyframes dot-blink { 0%, 100% { opacity: .15; } 30% { opacity: 1; } }
+@keyframes loader-fallback { to { opacity: 0; visibility: hidden; } }
+
+@media (max-width: 767px) {
+  .stage { transform: scale(.85); }
+}

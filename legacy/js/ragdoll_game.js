@@ -206,7 +206,7 @@
   function renderPet() {
     const kitten = state.stage < 3 && !state.ended;
     petArt.classList.toggle('is-kitten', kitten);
-    const image = kitten ? './assets/images/ragdollbaby.jpg' : './assets/images/ragdollmature.jpg';
+    const image = kitten ? './assets/images/ragdoll-baby.jpg' : './assets/images/ragdoll-mature.jpg';
     petArt.innerHTML = `<img class="game-pet-photo" src="${image}" alt="">`;
     petArt.setAttribute('aria-label', t(kitten ? 'game.kittenAlt' : 'game.adultAlt'));
   }

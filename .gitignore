@@ -1,5 +1,21 @@
 # 書籍翻拍與打字資料：有著作權，只留在本機，不上傳公開 repo
 cat info image and text/
 
-# 原始圖檔（已複製到 assets/images/），不上傳
+# 原始圖檔（已複製到 public/assets/images/），不上傳
 cat room image/
+
+# 手繪線框稿照片、老師的說明書：只留在本機
+wireframe稿/
+*.pdf
+
+# Node / Vite
+node_modules/
+dist/
+dev-dist/
+*.local
+.env.local
+
+# 個人編輯器設定
+.vscode/
+.DS_Store
+Thumbs.db
