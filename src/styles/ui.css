@@ -1,0 +1,180 @@
+/* =========================================================
+   ui.css — 手繪 Sketch 共用 class（直接在 JSX 的 className 使用）
+   .sketch-card .is-pressable .btn .btn--paper .tag .highlight
+   .section-head .eyebrow .breadcrumb .divider .text-btn
+   以及 toast、爪痕的樣式（由共用元件產生）
+   ========================================================= */
+
+/* ---------- 3. 手繪 Sketch 共用元件 ---------- */
+.sketch-card {
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.is-pressable { transition: transform .12s var(--ease), box-shadow .12s var(--ease); }
+.is-pressable:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hover); }
+.is-pressable:active { transform: translate(2px, 2px); box-shadow: var(--shadow-press); }
+
+/* 主要按鈕：深咖啡底 + 焦糖色偏移陰影（Sketch 風的主要行動按鈕） */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 22px;
+  font-size: var(--fs-body);
+  text-decoration: none;
+  color: var(--text-on-accent);
+  background: var(--text-primary);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-accent);
+  transition: transform .12s var(--ease), box-shadow .12s var(--ease), background-color .12s;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--accent-primary); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--accent-primary); }
+/* 次要按鈕：米白底 + 深色細框 + 柔和陰影 */
+.btn--paper { color: var(--text-primary); background: var(--surface-paper); box-shadow: var(--shadow); }
+.btn--paper:hover { box-shadow: var(--shadow-hover); }
+.btn--paper:active { box-shadow: var(--shadow-press); }
+.btn[disabled],
+.btn.is-loading { opacity: .7; pointer-events: none; }
+.btn.is-loading::after {
+  content: "";
+  width: 18px; height: 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 14px;
+  font-size: var(--fs-body);
+  text-decoration: none;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-press);
+  transition: transform .12s var(--ease), box-shadow .12s var(--ease), background-color .12s, color .12s;
+}
+.tag:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow); background: var(--surface-inset); }
+.tag:active { transform: translate(1px, 1px); box-shadow: none; }
+
+/* 手繪螢光筆底色 */
+.highlight {
+  background: linear-gradient(100deg, transparent 2%, var(--surface-inset) 4%, var(--surface-inset) 96%, transparent 98%) 0 72% / 100% 46% no-repeat;
+  padding-inline: 4px;
+}
+
+.section-head { margin-bottom: 32px; text-align: center; }
+.section-head p { margin-top: 8px; }
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: var(--fs-sub);
+  color: var(--accent-primary);
+}
+
+/* 麵包屑（目前位置） */
+.breadcrumb { margin-bottom: 16px; color: var(--accent-primary); }
+.breadcrumb a { color: var(--text-primary); }
+.breadcrumb a:hover { color: var(--accent-primary); }
+
+.divider { border: 0; border-top: 1.5px dashed var(--accent-primary); margin: 0; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- 7. 提示訊息 (toast) ---------- */
+.toast-area {
+  position: fixed;
+  top: calc(var(--header-h) + 4px);
+  left: 50%;
+  z-index: 400;
+  display: grid;
+  gap: 8px;
+  width: min(92vw, 420px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.toast {
+  padding: 12px 20px;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  animation: toast-in .35s var(--ease);
+}
+.toast--success { background: var(--surface-inset); }
+.toast--error { border-style: dashed; }
+.toast.is-leaving { animation: toast-out .25s forwards; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-16px) scale(.95); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(-12px); } }
+
+.scratch {
+  position: fixed;
+  z-index: 250;
+  width: var(--size, 60px);
+  height: calc(var(--size, 60px) * 1.25);
+  pointer-events: none;
+  transform: translate(-50%, -25%) rotate(var(--rot, -20deg));
+  animation: scratch-fade 1.6s ease-out forwards;
+}
+.scratch svg { width: 100%; height: 100%; overflow: visible; }
+.scratch.is-mirrored svg { transform: scaleX(-1); }
+
+/* 深色的爪痕外框：從上往下「劃」出來 */
+.scratch__claws path,
+.scratch__gouges path {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: claw-in .16s ease-out both;
+  animation-delay: calc(var(--i) * 35ms);
+}
+.scratch__claws path { fill: var(--text-primary); }
+/* 爪痕中間露出的淺色紙底，看起來像真的被抓破 */
+.scratch__gouges path { fill: var(--surface-paper); opacity: .9; }
+/* 紙屑：爪痕劃完之後才噴出來 */
+.scratch__chips path {
+  fill: var(--accent-primary);
+  stroke: var(--text-primary);
+  stroke-width: .5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chip-pop .5s ease-out forwards;
+  animation-delay: calc(.12s + var(--i) * 35ms);
+}
+@keyframes claw-in { from { transform: scaleY(0); } }
+@keyframes chip-pop {
+  0% { opacity: 0; transform: translateY(-6px) scale(.4) rotate(0); }
+  40% { opacity: 1; }
+  100% { opacity: .9; transform: translateY(4px) scale(1) rotate(50deg); }
+}
+@keyframes scratch-fade { 0%, 65% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 文字按鈕（像連結的按鈕，例如「立即註冊」） */
+.text-btn {
+  min-height: 44px;
+  padding: 4px 2px;
+  font-size: var(--fs-body);
+  color: var(--accent-primary);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-underline-offset: 4px;
+}
+.text-btn:hover { color: var(--text-primary); }
+
+/* 載入中、空狀態、錯誤的說明文字 */
+.state-msg {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text-secondary);
+}

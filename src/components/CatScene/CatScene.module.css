@@ -1,0 +1,78 @@
+/* 貓咪房間（從舊版 common.css 的「貓咪房間場景」搬過來） */
+.scene { overflow: hidden; }
+
+/* 底圖固定比例，貓咪用百分比定位，縮放時位置不會跑掉 */
+.stage { position: relative; aspect-ratio: 1376 / 768; }
+.stage > img { width: 100%; height: 100%; object-fit: cover; }
+
+.cat {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 2;
+  width: max(var(--w), 56px);
+  transform: translate(-50%, -100%); /* 定位點是貓咪腳底的中心 */
+  text-decoration: none;
+}
+.art {
+  width: 100%;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(3px 3px 0 var(--rule));
+  transition: transform .3s var(--ease);
+}
+/* 滑鼠移上去：貓跳一下、搖尾巴、跳出名牌 */
+.cat:hover .art,
+.cat:focus-visible .art { animation: cat-hop .5s var(--ease); }
+.cat:hover :global(.cat-svg__tail) { animation: tail-wag .6s ease-in-out 2; }
+.cat:active .art { transform: scale(.92); }
+.cat:focus-visible { outline-offset: 6px; border-radius: var(--radius-card); }
+
+.tip {
+  position: absolute;
+  left: 50%; bottom: 100%;
+  z-index: 5;
+  width: max-content;
+  max-width: 220px;
+  padding: 2px 12px;
+  color: var(--text-on-accent);
+  background: var(--text-primary);
+  border-radius: var(--radius-btn);
+  box-shadow: 2px 2px 0 var(--accent-primary);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity .15s, transform .2s var(--ease);
+}
+.cat:hover .tip,
+.cat:focus-visible .tip { opacity: 1; transform: translate(-50%, 0); }
+
+/* 提示這隻貓可以點：腳邊一圈慢慢擴散的光暈 */
+.cat::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -4px;
+  z-index: -1;
+  width: 80%;
+  height: 14%;
+  border: 2px solid var(--accent-primary);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: scene-ping 2.2s ease-out infinite;
+}
+.cat:hover::after { animation: none; opacity: 0; }
+
+@keyframes scene-ping {
+  0% { opacity: .9; transform: translateX(-50%) scale(.7); }
+  100% { opacity: 0; transform: translateX(-50%) scale(1.5); }
+}
+@keyframes cat-hop {
+  0% { transform: none; }
+  40% { transform: translateY(-14px) scaleY(1.05); }
+  70% { transform: translateY(0) scaleY(.94); }
+  100% { transform: none; }
+}
+@keyframes tail-wag { 50% { transform: rotate(-12deg); } }
+
+@media (max-width: 767px) {
+  .cat { width: max(var(--w), 48px); }
+}

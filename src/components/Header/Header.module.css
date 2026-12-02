@@ -1,0 +1,190 @@
+/* 毛玻璃浮動導覽列（從舊版 common.css 第 4 節搬過來） */
+.header {
+  position: fixed;
+  top: var(--nav-top);
+  left: 50%;
+  z-index: 100;
+  width: min(calc(100% - 24px), calc(var(--container) + 40px));
+  height: var(--nav-h);
+  transform: translateX(-50%);
+  background: rgba(255, 248, 241, .55);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  transition: background-color .3s, box-shadow .3s, top .3s;
+}
+.isScrolled {
+  background: rgba(255, 248, 241, .75);
+  box-shadow: var(--shadow-hover);
+}
+/* 不支援毛玻璃的瀏覽器：改用較不透明的底色，確保文字看得清楚 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header { background: rgba(255, 248, 241, .96); }
+}
+
+.wrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 16px 10px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  font-size: var(--fs-sub);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo svg { width: 32px; height: 32px; color: var(--accent-primary); transition: transform .3s var(--ease-bounce); }
+.logo:hover svg { transform: rotate(-15deg) scale(1.12); }
+
+.nav ul { display: flex; gap: 2px; }
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-btn);
+  transition: background-color .12s, border-color .12s, box-shadow .12s;
+}
+.link svg { width: 24px; height: 24px; flex: none; transition: transform .25s var(--ease-bounce); }
+.link:hover { border-color: var(--text-primary); background: var(--surface-paper); box-shadow: var(--shadow-press); }
+.link:hover svg { transform: translateY(-2px) rotate(-8deg); }
+
+/* 目前所在頁面（NavLink 會自動加 aria-current="page"）：焦糖色文字 + 手繪底線 */
+.link[aria-current="page"] { color: var(--accent-primary); }
+.link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 10px; right: 10px; bottom: 0;
+  height: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4 Q25 1 50 3.5 T99 2.5' fill='none' stroke='%23A57C55' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* 電腦／平板：只顯示圖示，滑鼠移上去（或鍵盤 focus）才在下方跳出名稱 */
+@media (min-width: 768px) {
+  .link { padding: 8px 10px; }
+  .link svg { width: 26px; height: 26px; }
+  .label {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    z-index: 5;
+    max-width: 10em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 10px;
+    color: var(--text-on-accent);
+    background: var(--text-primary);
+    border-radius: var(--radius-btn);
+    box-shadow: 2px 2px 0 var(--accent-primary);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -6px);
+    transition: opacity .12s, transform .15s var(--ease);
+  }
+  /* 名稱上方的小三角形 */
+  .label::before {
+    content: "";
+    position: absolute;
+    top: -5px; left: 50%;
+    width: 10px; height: 10px;
+    background: var(--text-primary);
+    transform: translateX(-50%) rotate(45deg);
+    z-index: -1;
+  }
+  .link:hover .label,
+  .link:focus-visible .label { opacity: 1; transform: translate(-50%, 0); }
+  .link[aria-current="page"]::after { left: 6px; right: 6px; }
+}
+
+.tools { display: flex; align-items: center; gap: 8px; }
+
+/* 中 / EN 切換 */
+.lang {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-press);
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+.lang:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow); }
+.lang:active { transform: translate(1px, 1px); box-shadow: none; }
+.lang span {
+  min-width: 38px;
+  padding: 0 8px;
+  line-height: 32px;
+  text-align: center;
+  border-radius: 999px;
+  transition: background-color .25s, color .25s;
+}
+.lang .langOn {
+  color: var(--text-on-accent);
+  background: var(--accent-primary);
+}
+
+/* 漢堡按鈕（手機才顯示） */
+.burger {
+  display: none;
+  width: 48px; height: 44px;
+  padding: 0;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-press);
+}
+.bar {
+  display: block;
+  width: 22px; height: 2.5px;
+  margin: 5px auto;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform .25s var(--ease), opacity .2s;
+}
+.bar:nth-child(1) { transform: rotate(-2deg); }
+.bar:nth-child(3) { width: 16px; transform: rotate(3deg) translateX(-3px); }
+.burger[aria-expanded="true"] .bar:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.burger[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] .bar:nth-child(3) { width: 22px; transform: translateY(-7.5px) rotate(-45deg); }
+
+@media (max-width: 767px) {
+  .burger { display: block; }
+  .lang span { min-width: 32px; padding: 0 6px; line-height: 28px; }
+
+  /* 手機選單：從導覽列下方展開的毛玻璃小卡片 */
+  .nav {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(240px, calc(100vw - 24px));
+    padding: 10px;
+    background: rgba(255, 248, 241, .92);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(.96);
+    transform-origin: top right;
+    transition: opacity .2s, transform .25s var(--ease), visibility .2s;
+  }
+  .nav.isOpen { opacity: 1; visibility: visible; transform: none; }
+  .nav ul { flex-direction: column; gap: 4px; }
+  .link { gap: 12px; padding: 8px 12px; }
+}

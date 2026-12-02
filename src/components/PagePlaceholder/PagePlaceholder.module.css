@@ -1,0 +1,12 @@
+.wrap { display: grid; place-items: center; }
+.card {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  max-width: 640px;
+  padding: 32px 24px;
+  text-align: center;
+}
+.cat { width: 120px; }
+.meta { color: var(--text-secondary); }
+.meta code { font-family: inherit; color: var(--accent-primary); }

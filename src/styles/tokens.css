@@ -1,0 +1,60 @@
+/* =========================================================
+   tokens.css — 設計變數（全站唯一的顏色、字級、圓角、陰影來源）
+   ※ 不要在別的檔案重新定義 :root 或新增顏色
+   ========================================================= */
+
+/* ---------- 1. 設計變數 ---------- */
+:root {
+  /* ---- 配色（全部是同一個暖棕色相，深淺不同） ----
+     參考 LandingKit Sketch：淺米色紙底、細線、柔和的偏移陰影 */
+  --bg-main: #FFF8F1;           /* 網頁主背景（淺米白紙） */
+  --bg-alt: #F4E6D8;            /* 分區底色、頁尾（淺奶茶） */
+  --surface-paper: #FFFDF9;     /* 浮起的卡片、輸入框底色 */
+  --surface-inset: #E6CCB2;     /* 螢光筆、選取、凹陷區塊（奶茶色） */
+  --text-primary: #4A392D;      /* 內文、標題、手繪外框線（深咖啡） */
+  --text-secondary: #6E5848;    /* 次要文字、說明 */
+  --accent-primary: #A57C55;    /* 重點標記、選中狀態、強調陰影（焦糖色） */
+  --accent-secondary: #C49B84;  /* 次要裝飾、分區塊（暖褐色） */
+  --rule: #D2BFAC;              /* 細分隔線與一般陰影（柔和棕灰） */
+  --text-on-accent: #FFF8F0;    /* 深色按鈕上的淺色文字 */
+  --shadow-sketch: var(--rule);
+
+  /* 筆記紙的橫線與左側邊線 */
+  --paper-line: rgba(74, 57, 45, .075);
+  --paper-margin: rgba(196, 155, 132, .6);
+  --paper-gap: 36px;
+
+  /* 字型：英數用 Patrick Hand，中文用 Zen Maru Gothic */
+  --font-main: 'Patrick Hand', 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+
+  /* 字級：全站只用三種大小（標題 / 副標 / 內文），參考 Sketch 風格放大 */
+  --fs-title: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --fs-sub: 1.5rem;
+  --fs-body: 1.25rem;
+
+  /* 手繪不規則圓角（Sketch 風：接近方形、四個角各歪一點） */
+  --radius-card: 5px 14px 7px 3px / 12px 4px 16px 6px;
+  --radius-btn: 9px 4px 17px 5px / 4px 12px 5px 9px;
+  --radius-blob: 9px 4px 17px 5px / 4px 12px 5px 9px;
+  --radius-round: 50% 46% 52% 48% / 48% 52% 46% 50%;
+
+  /* 線條與陰影：細線 + 3px 柔和偏移陰影 */
+  --line: 1.5px solid var(--text-primary);
+  --shadow: 3px 3px 0 var(--shadow-sketch);
+  --shadow-hover: 5px 5px 0 var(--shadow-sketch);
+  --shadow-press: 1px 1px 0 var(--shadow-sketch);
+  --shadow-accent: 3px 3px 0 var(--accent-primary);
+
+  /* 版面 */
+  --container: 1140px;
+  --gutter: 16px;
+  --nav-h: 64px;                               /* 導覽列本身的高度 */
+  --nav-top: 14px;                             /* 導覽列離頂部的距離（浮起來） */
+  --header-h: calc(var(--nav-h) + var(--nav-top) + 12px); /* 內容要預留的高度 */
+  --ease: cubic-bezier(.22, .9, .3, 1);        /* 俐落的 ease-out（Sketch 風動作短而乾脆） */
+  --ease-bounce: cubic-bezier(.34, 1.56, .64, 1); /* 少數可愛動畫用的彈跳 */
+}
+
+@media (max-width: 767px) {
+  :root { --nav-h: 58px; --nav-top: 10px; }
+}
