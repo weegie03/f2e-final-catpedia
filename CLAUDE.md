@@ -34,7 +34,7 @@
 
 | 指令 | 用途 |
 |---|---|
-| `npm run dev` | 本機開發，打開終端機顯示的網址（通常是 http://localhost:5173），存檔會自動更新 |
+| `npm run dev` | 本機開發，打開 http://localhost:5173/f2e-final-catpedia/ （終端機會顯示，按住 Ctrl 點網址），存檔會自動更新 |
 | `npm run build` | 打包成正式版到 `dist/`，**發 PR 前一定要跑一次確認沒有錯誤** |
 | `npm run preview` | 預覽打包後的正式版（測試 PWA 離線功能要用這個） |
 
