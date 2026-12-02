@@ -86,7 +86,8 @@ export default function AboutPage() {
             <h2 id="refTitle" className={styles.refTitle}>{t('about.refTitle')}</h2>
             <ul className={styles.refList}>
               <li>
-                <strong>{t('about.ref1t')}</strong>
+                {/* 博客來的書籍頁（貓頭鷹出版，ISBN 9789866651441），想找書的人可以直接點 */}
+                <ExternalLink href="https://www.books.com.tw/products/0010420981">{t('about.ref1t')}</ExternalLink>
                 <span>{t('about.ref1')}</span>
               </li>
               <li>
