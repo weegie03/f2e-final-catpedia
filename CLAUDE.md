@@ -78,8 +78,8 @@ legacy/                    舊版網站（移植參考用，不要修改）
 | `/` | `pages/HomePage` | 組員 A | `legacy/index.html`、`home.css`、`home.js` | ✅ 完成（搜尋、建議標籤篩選、貓房間輪播、冷知識卡片） |
 | `/breeds` | `pages/BreedsPage` | 組員 A | `legacy/breeds.html` | ✅ 完成（篩選＋收藏＋layout 動畫） |
 | `/breeds/:breedId` | `pages/BreedDetailPage` | 組員 A | — | ✅ 完成（沒有完整頁的品種自動產生基本頁） |
-| `/breeds/ragdoll` | `pages/RagdollPage` | 組員 B | `legacy/ragdoll.html`、`ragdoll.css`、`ragdoll.js` | 待移植 |
-| `/game/ragdoll` | `pages/GamePage` | 組員 B | `legacy/ragdoll_game.html`、`.css`、`.js` | 待移植 |
+| `/breeds/ragdoll` | `pages/RagdollPage` | 組員 B | `legacy/ragdoll.html`、`ragdoll.css`、`ragdoll.js` | ✅ 完成（毛色切換、部位介紹、分頁、迷思視窗）。待補：照片的 `cursor: pointer` 要刪、加收藏按鈕 |
+| `/game/ragdoll` | `pages/GamePage` | 組員 B | `legacy/ragdoll_game.html`、`.css`、`.js` | ✅ 完成（6 關選擇、四項數值、多種結局，結束時存紀錄到我的貓窩） |
 | `/knowledge` | `pages/KnowledgePage` | 組員 A | `legacy/knowledge.html` | ✅ 完成（分類頁籤、文章、表格、翻牌測驗；網址記住分類） |
 | `/about` | `pages/AboutPage` | 組員 A | `legacy/about.html` | ✅ 完成 |
 | `/signin` | `pages/SignInPage` | 組員 A | `legacy/signin.html` | ✅ 功能完成，版面可再美化 |
@@ -197,7 +197,7 @@ import styles from './BreedCard.module.css';
 | 元件 | 用途 |
 |---|---|
 | `<CatArt look={breed.look} />` | 手繪向量貓（取代舊版 `catSVG()`） |
-| `<Icon name="paw" />` | 線條圖示：paw、home、cat、book、info、user、arrow |
+| `<Icon name="paw" />` | 線條圖示：paw、home、cat、book、info、user、arrow、search、clear、chevronDown、chevronLeft、chevronRight、flip |
 | `<CatScene breeds={breeds} />` | 貓咪房間（首頁、品種頁共用） |
 | `<BreedCard breed={b} />` | 品種卡片（含收藏按鈕） |
 | `<BreedFilter … />` | 品種篩選列 |
@@ -205,7 +205,7 @@ import styles from './BreedCard.module.css';
 | `<Reveal>…</Reveal>` | 捲動到畫面時淡入（取代舊版 `.reveal`） |
 | `<InkGap label="…" />` | 區塊之間隨捲動畫出的引導線（首頁用，取代舊版 `.ink-gap`） |
 | `<RequireAuth>…</RequireAuth>` | 包住需要登入的頁面 |
-| `<PagePlaceholder … />` | 還沒移植的頁面先用，移植完就拿掉 |
+| `<PagePlaceholder … />` | 新增頁面還沒做好時先放（目前所有頁面都已移植完成） |
 
 ### 7.3 hook 與工具
 | 工具 | 用途 |
