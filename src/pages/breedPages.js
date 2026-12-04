@@ -5,4 +5,5 @@ import { lazy } from 'react';
 
 export const BREED_PAGES = {
   ragdoll: lazy(() => import('./RagdollPage/RagdollPage')),
+  'british-shorthair': lazy(() => import('./BritishPage/BritishPage')),
 };
