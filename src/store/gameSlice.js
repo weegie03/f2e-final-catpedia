@@ -6,7 +6,10 @@ import { store } from '../utils/storage';
 
 export const INITIAL_STATS = { health: 88, hunger: 72, bond: 58, happy: 78 };
 
-const freshState = () => ({
+// breed：這份進度是哪一隻貓的遊戲（多個遊戲共用這個 slice，遊戲頁發現不是自己的就重新開始）
+// 舊版存檔沒有 breed，當作布偶貓（那時只有布偶貓遊戲）
+const freshState = (breed = 'ragdoll') => ({
+  breed,
   stage: 0,                 // 目前第幾題（0 開始）
   stats: { ...INITIAL_STATS },
   goodChoices: 0,           // 選了幾個好選項
@@ -33,8 +36,9 @@ const gameSlice = createSlice({
     finishGame(state) {
       state.finished = true;
     },
-    resetGame() {
-      return freshState();
+    // dispatch(resetGame('british-shorthair'))：重新開始某一隻貓的遊戲
+    resetGame(state, action) {
+      return freshState(action.payload || state.breed);
     },
   },
 });

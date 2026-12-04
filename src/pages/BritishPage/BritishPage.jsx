@@ -53,7 +53,7 @@ export default function BritishPage() {
   };
 
   return (
-    <section className={styles.britishHero} aria-label={t('british.crumb')}>
+    <section className={styles.britishHero} aria-labelledby="britishTitle">
       <div className="container">
         <nav className="breadcrumb" aria-label={t('breadcrumb')}>
           <Link to="/">{t('nav.home')}</Link>
@@ -62,6 +62,9 @@ export default function BritishPage() {
           <span aria-hidden="true">›</span>
           <span aria-current="page">{t('british.crumb')}</span>
         </nav>
+
+        {/* 每頁都要有一個 h1 主標題（語意化、螢幕閱讀器用） */}
+        <h1 id="britishTitle" className={styles.britishTitle}>{t('british.title')}</h1>
 
         <div className={styles.britishBasic}>
           <article className={`sketch-card ${styles.britishPhoto}`}>
@@ -186,7 +189,7 @@ export default function BritishPage() {
             <button className="btn" type="button" onClick={() => setMythsOpen(true)}>
               {t('british.mythButton')}
             </button>
-            <Link className="btn" to="/game/british">
+            <Link className="btn" to="/game/british?new=1">
               {t('british.gameButton')}
             </Link>
           </div>

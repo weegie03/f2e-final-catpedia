@@ -53,7 +53,7 @@ export default function RagdollPage() {
   };
 
   return (
-    <section className={styles.ragdollHero} aria-label={t('ragdoll.crumb')}>
+    <section className={styles.ragdollHero} aria-labelledby="ragdollTitle">
       <div className="container">
         <nav className="breadcrumb" aria-label={t('breadcrumb')}>
           <Link to="/">{t('nav.home')}</Link>
@@ -62,6 +62,9 @@ export default function RagdollPage() {
           <span aria-hidden="true">›</span>
           <span aria-current="page">{t('ragdoll.crumb')}</span>
         </nav>
+
+        {/* 每頁都要有一個 h1 主標題（語意化、螢幕閱讀器用） */}
+        <h1 id="ragdollTitle" className={styles.ragdollTitle}>{t('ragdoll.title')}</h1>
 
         <div className={styles.ragdollBasic}>
           <article className={`sketch-card ${styles.ragdollPhoto}`}>

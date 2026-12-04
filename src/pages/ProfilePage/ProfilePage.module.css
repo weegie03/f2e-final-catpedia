@@ -15,6 +15,7 @@
 }
 .heroText { display: grid; gap: 4px; }
 .muted { color: var(--text-secondary); }
+.recordBreed { font-weight: 700; color: var(--accent-primary); }
 
 /* 區塊標題：左標題、右數量 */
 .head {

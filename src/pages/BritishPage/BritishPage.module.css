@@ -1,4 +1,5 @@
 .britishHero { padding-block: 32px 80px; }
+.britishTitle { margin: 8px 0 28px; text-align: center; line-height: 1.3; }
 
 /* ---------- 基本資料：照片與檔案卡 ---------- */
 .britishBasic {
@@ -282,6 +283,7 @@
 
 @media (max-width: 767px) {
   .britishHero { padding-block: 24px 48px; }
+  .britishTitle { margin-bottom: 20px; }
   .britishBasic,
   .britishInteractiveButtons { grid-template-columns: 1fr; }
   .britishBasic { gap: 20px; }

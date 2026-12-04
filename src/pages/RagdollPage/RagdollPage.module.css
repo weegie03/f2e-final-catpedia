@@ -1,4 +1,5 @@
 .ragdollHero { padding-block: 32px 80px; }
+.ragdollTitle { margin: 8px 0 28px; text-align: center; line-height: 1.3; }
 
 /* ---------- 基本資料：照片與檔案卡 ---------- */
 .ragdollBasic {
@@ -282,6 +283,7 @@
 
 @media (max-width: 767px) {
   .ragdollHero { padding-block: 24px 48px; }
+  .ragdollTitle { margin-bottom: 20px; }
   .ragdollBasic,
   .ragdollInteractiveButtons { grid-template-columns: 1fr; }
   .ragdollBasic { gap: 20px; }

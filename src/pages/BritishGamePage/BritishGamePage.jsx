@@ -12,6 +12,9 @@ import GameMeters from './GameMeters';
 import { ChoiceFeedbackDialog, EndingDialog } from './GameDialogs';
 import styles from './BritishGamePage.module.css';
 
+// 這個遊戲是哪一隻貓的：兩個遊戲共用 Redux 的 game 進度，用它分辨，才不會接到另一隻貓的進度
+const BREED = 'british-shorthair';
+
 export default function BritishGamePage() {
   usePageTitle('britishGame.pageTitle');
   const { t } = useI18n();
@@ -19,7 +22,7 @@ export default function BritishGamePage() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { stage, stats, goodChoices, finished } = useSelector((s) => s.game);
+  const { breed, stage, stats, goodChoices, finished } = useSelector((s) => s.game);
   const saveRecord = useSaveGameRecord();
 
   const [choiceOrder, setChoiceOrder] = useState(createGoodChoiceIndexes);
@@ -27,17 +30,21 @@ export default function BritishGamePage() {
   const [endingModalOpen, setEndingModalOpen] = useState(false);
   const savedRef = useRef(false);
 
+  // 網址有 ?new=1，或存著的是另一隻貓的進度 → 從頭開始這隻貓的遊戲
   useEffect(() => {
-    if (searchParams.get('new') === '1') {
-      dispatch(resetGame());
+    const wantsNew = searchParams.get('new') === '1';
+    if (wantsNew || breed !== BREED) {
+      dispatch(resetGame(BREED));
       setChoiceOrder(createGoodChoiceIndexes());
       setFeedbackKey(null);
       setEndingModalOpen(false);
       savedRef.current = false;
-      searchParams.delete('new');
-      setSearchParams(searchParams, { replace: true });
+      if (wantsNew) {
+        searchParams.delete('new');
+        setSearchParams(searchParams, { replace: true });
+      }
     }
-  }, [searchParams, setSearchParams, dispatch]);
+  }, [searchParams, setSearchParams, dispatch, breed]);
 
   const ending = useMemo(() => (finished ? getEnding(stats, stage) : null), [finished, stats, stage]);
 
@@ -67,6 +74,7 @@ export default function BritishGamePage() {
       if (!savedRef.current) {
         savedRef.current = true;
         saveRecord.mutate({
+          breed: BREED,
           grown: nextIdx >= STAGES.length && !getEarlyEnding(stats, nextIdx),
           goodChoices,
           total: STAGES.length,
@@ -77,7 +85,7 @@ export default function BritishGamePage() {
   };
 
   const handleRestart = () => {
-    dispatch(resetGame());
+    dispatch(resetGame(BREED));
     setChoiceOrder(createGoodChoiceIndexes());
     setFeedbackKey(null);
     setEndingModalOpen(false);
