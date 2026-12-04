@@ -24,6 +24,7 @@ import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
 
 // 比較大、不是每個人都會用到的頁面，等到要看的時候才下載
 const GamePage = lazy(() => import('./pages/GamePage/GamePage'));
+const BritishGamePage = lazy(() => import('./pages/BritishGamePage/BritishGamePage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage/ProfilePage'));
 
 export default function App() {
@@ -38,6 +39,7 @@ export default function App() {
               <Route path="breeds" element={<BreedsPage />} />
               <Route path="breeds/:breedId" element={<BreedDetailPage />} />
               <Route path="game/ragdoll" element={<GamePage />} />
+              <Route path="game/british" element={<BritishGamePage />} />
               <Route path="knowledge" element={<KnowledgePage />} />
               <Route path="about" element={<AboutPage />} />
               <Route path="signin" element={<SignInPage />} />

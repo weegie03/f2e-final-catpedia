@@ -1,9 +1,11 @@
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useI18n, Html } from '../../i18n/useI18n';
+import { useI18n } from '../../i18n/useI18n';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { useBreeds } from '../../api/queries';
 import { asset } from '../../utils/storage';
+import FavoriteButton from '../../components/FavoriteButton/FavoriteButton';
+import SimilarBreeds from '../../components/SimilarBreeds/SimilarBreeds';
 import AnatomyModal from './AnatomyModal';
 import MythModal from './MythModal';
 import styles from './RagdollPage.module.css';
@@ -25,20 +27,13 @@ export default function RagdollPage() {
   usePageTitle('ragdoll.pageTitle');
   const { t } = useI18n();
   const { data: breeds = [] } = useBreeds();
+  const ragdoll = breeds.find((b) => b.id === 'ragdoll');
 
   const [coatId, setCoatId] = useState('seal');
   const [activeTab, setActiveTab] = useState('overview');
   const [partsOpen, setPartsOpen] = useState(false);
   const [mythsOpen, setMythsOpen] = useState(false);
   const tabRefs = useRef([]);
-
-  const { prevLink, nextLink } = useMemo(() => {
-    const idx = breeds.findIndex((b) => b.id === 'ragdoll');
-    if (idx < 0 || breeds.length === 0) return { prevLink: '/breeds', nextLink: '/breeds' };
-    const prev = breeds[(idx - 1 + breeds.length) % breeds.length];
-    const next = breeds[(idx + 1) % breeds.length];
-    return { prevLink: `/breeds/${prev.id}`, nextLink: `/breeds/${next.id}` };
-  }, [breeds]);
 
   const currentCoat = COATS.find((c) => c.id === coatId) || COATS[0];
   const currentTab = TABS.find((tab) => tab.id === activeTab) || TABS[0];
@@ -68,11 +63,8 @@ export default function RagdollPage() {
           <span aria-current="page">{t('ragdoll.crumb')}</span>
         </nav>
 
-        <div className={styles.ragdollHeading}>
-          <Link className={`btn btn--paper ${styles.ragdollNavBtn}`} to={prevLink} aria-label={t('ragdoll.prevLabel')}>←</Link>
-          <Html as="h1" id="ragdollTitle" k="ragdoll.title" />
-          <Link className={`btn btn--paper ${styles.ragdollNavBtn}`} to={nextLink} aria-label={t('ragdoll.nextLabel')}>→</Link>
-        </div>
+        {/* 每頁都要有一個 h1 主標題（語意化、螢幕閱讀器用） */}
+        <h1 id="ragdollTitle" className={styles.ragdollTitle}>{t('ragdoll.title')}</h1>
 
         <div className={styles.ragdollBasic}>
           <article className={`sketch-card ${styles.ragdollPhoto}`}>
@@ -98,7 +90,11 @@ export default function RagdollPage() {
                 <span>{t('ragdoll.partsHint')}</span>
               </span>
             </button>
-            <h2 className={styles.ragdollPhotoTitle}>{t(currentCoat.nameKey)}</h2>
+            <div className={styles.ragdollPhotoFooter}>
+              <span aria-hidden="true" />
+              <h2 className={styles.ragdollPhotoTitle}>{t(currentCoat.nameKey)}</h2>
+              {ragdoll && <FavoriteButton breed={ragdoll} className={styles.ragdollPhotoFavorite} />}
+            </div>
           </article>
 
           <article className={`sketch-card ${styles.ragdollProfile}`} aria-labelledby="profileTitle">
@@ -196,6 +192,15 @@ export default function RagdollPage() {
             </Link>
           </div>
         </section>
+        <SimilarBreeds
+          breeds={breeds}
+          prefix="ragdoll"
+          recommendations={[
+            { id: 'maine-coon', reasonKey: 'ragdoll.similarMaineCoon' },
+            { id: 'norwegian-forest', reasonKey: 'ragdoll.similarNorwegianForest' },
+            { id: 'siamese', reasonKey: 'ragdoll.similarSiamese' },
+          ]}
+        />
       </div>
 
       <MythModal open={mythsOpen} onClose={() => setMythsOpen(false)} />

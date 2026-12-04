@@ -18,8 +18,11 @@ import { BREED_PAGES } from '../breedPages';
 import styles from './ProfilePage.module.css';
 
 function GameRecords() {
-  const { t, lang } = useI18n();
+  const { t, L, lang } = useI18n();
   const { data: records = [], isPending, isError } = useGameRecords();
+  const { data: breeds = [] } = useBreeds();
+  // 紀錄是哪一隻貓的遊戲（舊紀錄沒有 breed，那時只有布偶貓遊戲）
+  const breedName = (id = 'ragdoll') => L(breeds.find((b) => b.id === id), 'name');
   const dateFormat = useMemo(
     () => new Intl.DateTimeFormat(lang === 'en' ? 'en' : 'zh-TW', { dateStyle: 'medium', timeStyle: 'short' }),
     [lang],
@@ -43,6 +46,7 @@ function GameRecords() {
             {t(r.grown ? 'profile.gameGrown' : 'profile.gameEarly')}
           </span>
           <div>
+            {breedName(r.breed) && <p className={styles.recordBreed}>{breedName(r.breed)}</p>}
             <p>{t('profile.gameScore', { good: r.goodChoices ?? 0, total: r.total ?? 6 })}</p>
             {r.stats && <p className={styles.muted}>{t('profile.stats', r.stats)}</p>}
           </div>
