@@ -24,12 +24,10 @@ import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
 
 // 比較大、不是每個人都會用到的頁面，等到要看的時候才下載
 const GamePage = lazy(() => import('./pages/GamePage/GamePage'));
-const BritishGamePage = lazy(() => import('./pages/BritishGamePage/BritishGamePage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage/ProfilePage'));
 
 export default function App() {
   return (
-    // reducedMotion="user"：使用者系統設定「減少動態」時，Framer Motion 自動關掉位移與縮放動畫
     <MotionConfig reducedMotion="user">
       <HashRouter>
         <Suspense fallback={null}>
@@ -38,12 +36,14 @@ export default function App() {
               <Route index element={<HomePage />} />
               <Route path="breeds" element={<BreedsPage />} />
               <Route path="breeds/:breedId" element={<BreedDetailPage />} />
-              <Route path="game/ragdoll" element={<GamePage />} />
-              <Route path="game/british" element={<BritishGamePage />} />
+              <Route path="game/:breedId" element={<GamePage />} />
               <Route path="knowledge" element={<KnowledgePage />} />
               <Route path="about" element={<AboutPage />} />
               <Route path="signin" element={<SignInPage />} />
-              <Route path="profile" element={<RequireAuth><ProfilePage /></RequireAuth>} />
+              <Route
+                path="profile"
+                element={<RequireAuth><ProfilePage /></RequireAuth>}
+              />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
