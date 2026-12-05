@@ -54,4 +54,31 @@ export const BREED_DETAIL_CONFIGS = {
       { id: 'russian-blue', reasonKey: 'british.similarRussianBlue' },
     ],
   },
+  'maine-coon': {
+    prefix: 'maineCoon',
+    gameTo: '/game/maine-coon?new=1',
+    coats: [
+      { id: 'brown', nameKey: 'maineCoon.brownName', visualKey: 'maineCoon.brownVisual', img: 'assets/images/maine-coon-brown.jpg', pos: '42' },
+      { id: 'silver', nameKey: 'maineCoon.silverName', visualKey: 'maineCoon.silverVisual', img: 'assets/images/maine-coon-silver.jpg', pos: '42' },
+      { id: 'red', nameKey: 'maineCoon.redName', visualKey: 'maineCoon.redVisual', img: 'assets/images/maine-coon-red.jpg', pos: '42' },
+    ],
+    tabs: [
+      { id: 'overview', labelKey: 'maineCoon.tabOverview', titleKey: 'maineCoon.overviewTitle', itemsKey: 'maineCoon.overviewItems' },
+      { id: 'personality', labelKey: 'maineCoon.tabPersonality', titleKey: 'maineCoon.personalityTitle', itemsKey: 'maineCoon.personalityItems' },
+      { id: 'health', labelKey: 'maineCoon.tabHealth', titleKey: 'maineCoon.healthTitle', itemsKey: 'maineCoon.healthItems' },
+      { id: 'diet', labelKey: 'maineCoon.tabDiet', titleKey: 'maineCoon.dietTitle', itemsKey: 'maineCoon.dietItems' },
+    ],
+    parts: [
+      { key: 'ears', titleKey: 'maineCoon.partEarsTitle', textKey: 'maineCoon.partEarsText' },
+      { key: 'eyes', titleKey: 'maineCoon.partEyesTitle', textKey: 'maineCoon.partEyesText' },
+      { key: 'body', titleKey: 'maineCoon.partBodyTitle', textKey: 'maineCoon.partBodyText' },
+      { key: 'tail', titleKey: 'maineCoon.partTailTitle', textKey: 'maineCoon.partTailText' },
+      { key: 'legs', titleKey: 'maineCoon.partLegsTitle', textKey: 'maineCoon.partLegsText' },
+    ],
+    recommendations: [
+      { id: 'norwegian-forest', reasonKey: 'maineCoon.similarNorwegianForest' },
+      { id: 'ragdoll', reasonKey: 'maineCoon.similarRagdoll' },
+      { id: 'siberian', reasonKey: 'maineCoon.similarSiberian' },
+    ],
+  },
 };

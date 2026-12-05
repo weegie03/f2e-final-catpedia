@@ -116,6 +116,63 @@ export const GAME_CONFIGS = {
       },
     ],
   },
+  'maine-coon': {
+    breedId: 'maine-coon',
+    prefix: 'maineCoonGame',
+    returnTo: '/breeds/maine-coon',
+    babyImg: 'assets/images/maine-coon-baby.jpg',
+    matureImg: 'assets/images/maine-coon-mature.jpg',
+    stages: [
+      {
+        title: 'maineCoonGame.stage1Title',
+        prompt: 'maineCoonGame.stage1Prompt',
+        choices: [
+          { label: 'maineCoonGame.stage1A', feedback: 'maineCoonGame.feedback1A', good: true, effects: { health: 4, hunger: 18, bond: 6, happy: 5 } },
+          { label: 'maineCoonGame.stage1B', feedback: 'maineCoonGame.feedback1B', good: false, effects: { health: -4, hunger: 0, bond: -18, happy: -10 } },
+        ],
+      },
+      {
+        title: 'maineCoonGame.stage2Title',
+        prompt: 'maineCoonGame.stage2Prompt',
+        choices: [
+          { label: 'maineCoonGame.stage2A', feedback: 'maineCoonGame.feedback2A', good: true, effects: { health: 5, hunger: 3, bond: 8, happy: 6 } },
+          { label: 'maineCoonGame.stage2B', feedback: 'maineCoonGame.feedback2B', good: false, effects: { health: -15, hunger: -3, bond: -8, happy: -8 } },
+        ],
+      },
+      {
+        title: 'maineCoonGame.stage3Title',
+        prompt: 'maineCoonGame.stage3Prompt',
+        choices: [
+          { label: 'maineCoonGame.stage3A', feedback: 'maineCoonGame.feedback3A', good: true, effects: { health: 14, hunger: 0, bond: 3, happy: -2 } },
+          { label: 'maineCoonGame.stage3B', feedback: 'maineCoonGame.feedback3B', good: false, effects: { health: -55, hunger: 0, bond: -5, happy: -10 } },
+        ],
+      },
+      {
+        title: 'maineCoonGame.stage4Title',
+        prompt: 'maineCoonGame.stage4Prompt',
+        choices: [
+          { label: 'maineCoonGame.stage4A', feedback: 'maineCoonGame.feedback4A', good: true, effects: { health: 3, hunger: 16, bond: -5, happy: 3 } },
+          { label: 'maineCoonGame.stage4B', feedback: 'maineCoonGame.feedback4B', good: false, effects: { health: -12, hunger: -35, bond: -10, happy: -8 } },
+        ],
+      },
+      {
+        title: 'maineCoonGame.stage5Title',
+        prompt: 'maineCoonGame.stage5Prompt',
+        choices: [
+          { label: 'maineCoonGame.stage5A', feedback: 'maineCoonGame.feedback5A', good: true, effects: { health: 14, hunger: 0, bond: 2, happy: -3 } },
+          { label: 'maineCoonGame.stage5B', feedback: 'maineCoonGame.feedback5B', good: false, effects: { health: -25, hunger: -45, bond: -10, happy: -8 } },
+        ],
+      },
+      {
+        title: 'maineCoonGame.stage6Title',
+        prompt: 'maineCoonGame.stage6Prompt',
+        choices: [
+          { label: 'maineCoonGame.stage6A', feedback: 'maineCoonGame.feedback6A', good: true, effects: { health: 5, hunger: 8, bond: 20, happy: 14 } },
+          { label: 'maineCoonGame.stage6B', feedback: 'maineCoonGame.feedback6B', good: false, effects: { health: -5, hunger: -10, bond: -8, happy: -53 } },
+        ],
+      },
+    ],
+  },
 };
 
 export { STAT_KEYS, getEarlyEnding, getEnding };
