@@ -50,9 +50,9 @@ export default function FullBreedView({ breed, breeds, config }) {
       <div className="container">
         <nav className="breadcrumb" aria-label={t('breadcrumb')}>
           <Link to="/">{t('nav.home')}</Link>
-          <span aria-hidden="true">&gt;</span>
+          <span aria-hidden="true">›</span>
           <Link to="/breeds">{t('nav.breeds')}</Link>
-          <span aria-hidden="true">&gt;</span>
+          <span aria-hidden="true">›</span>
           <span aria-current="page">{t(`${prefix}.crumb`)}</span>
         </nav>
 

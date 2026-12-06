@@ -1,5 +1,5 @@
 // 品種卡片：整張可以點進品種介紹頁，右上角是收藏肉球
-//   <BreedCard breed={b} hasFullPage={Boolean(BREED_PAGES[b.id])} />
+//   <BreedCard breed={b} hasFullPage={Boolean(BREED_DETAIL_CONFIGS[b.id])} />
 // ※ 卡片外層的 <motion.li>（篩選動畫）由使用的頁面負責，這個元件只畫卡片本身
 import { Link } from 'react-router-dom';
 import CatArt from '../CatArt/CatArt';

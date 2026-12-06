@@ -14,7 +14,7 @@ import { usePageTitle } from '../../hooks/usePageTitle';
 import { useBreeds, useFavorites, useGameRecords, useSignOut } from '../../api/queries';
 import { isDemoMode } from '../../api/firebase';
 import { selectUser } from '../../store/authSlice';
-import { BREED_PAGES } from '../breedPages';
+import { BREED_DETAIL_CONFIGS } from '../BreedDetailPage/breedDetailConfigs';
 import styles from './ProfilePage.module.css';
 
 function GameRecords() {
@@ -132,7 +132,7 @@ export default function ProfilePage() {
                   exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.18 } }}
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                 >
-                  <BreedCard breed={b} hasFullPage={Boolean(BREED_PAGES[b.id])} />
+                  <BreedCard breed={b} hasFullPage={Boolean(BREED_DETAIL_CONFIGS[b.id])} />
                 </motion.li>
               ))}
             </AnimatePresence>

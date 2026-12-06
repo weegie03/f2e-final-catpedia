@@ -1,5 +1,5 @@
 // 品種介紹頁 /breeds/:breedId
-// ▶ 有完整介紹頁的品種（pages/breedPages.js 有登記）→ 顯示那個頁面元件
+// ▶ 有完整介紹頁的品種（breedDetailConfigs.js 有設定）→ 用 FullBreedView 顯示完整介紹
 // ▶ 還沒有的品種 → 用 breeds.json 的資料產生基本介紹
 import { Link, useParams } from 'react-router-dom';
 import CatArt from '../../components/CatArt/CatArt';
@@ -22,8 +22,8 @@ function BasicBreedPage({ breed }) {
     <section className="section">
       <div className="container">
         <nav className="breadcrumb" aria-label={t('breadcrumb')}>
-          <Link to="/">{t('nav.home')}</Link> <span aria-hidden="true">&gt;</span>{' '}
-          <Link to="/breeds">{t('breeds.crumb')}</Link> <span aria-hidden="true">&gt;</span>{' '}
+          <Link to="/">{t('nav.home')}</Link> <span aria-hidden="true">›</span>{' '}
+          <Link to="/breeds">{t('breeds.crumb')}</Link> <span aria-hidden="true">›</span>{' '}
           <span aria-current="page">{name}</span>
         </nav>
 
