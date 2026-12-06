@@ -39,7 +39,7 @@ export function ChoiceFeedbackDialog({ open, feedbackKey, onContinue }) {
   );
 }
 
-export function EndingDialog({ open, ending, stats, onClose, onRestart }) {
+export function EndingDialog({ open, ending, stats, prefix = 'game', returnTo = '/breeds/ragdoll', onClose, onRestart }) {
   const { t } = useI18n();
   const dialogRef = useRef(null);
 
@@ -65,7 +65,7 @@ export function EndingDialog({ open, ending, stats, onClose, onRestart }) {
     >
       {ending && (
         <div className={styles.gameEndingContent}>
-          <p className="eyebrow">{t('game.endingEyebrow')}</p>
+          <p className="eyebrow">{t(`${prefix}.endingEyebrow`)}</p>
           <h2 className={styles.gameEndingTitle} id="gameEndingTitle">{t(ending.titleKey)}</h2>
           <p className={styles.gameEndingSummary}>{t(ending.summaryKey)}</p>
           <div className={styles.gameEndingStats} aria-label={t('game.finalStats')}>
@@ -77,8 +77,8 @@ export function EndingDialog({ open, ending, stats, onClose, onRestart }) {
             <button className="btn" type="button" onClick={onRestart}>
               {t('game.restartFromStart')}
             </button>
-            <Link className="btn btn--paper" to="/breeds/ragdoll">
-              {t('game.returnBreed')}
+            <Link className="btn btn--paper" to={returnTo}>
+              {t(`${prefix}.returnBreed`)}
             </Link>
           </div>
         </div>

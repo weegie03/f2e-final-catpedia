@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useI18n } from '../../i18n/useI18n';
-import styles from './RagdollPage.module.css';
+import styles from './BreedDetailPage.module.css';
 
-export default function MythModal({ open, onClose }) {
+export default function MythModal({ open, onClose, prefix }) {
   const { t } = useI18n();
   const dialogRef = useRef(null);
 
@@ -16,34 +16,34 @@ export default function MythModal({ open, onClose }) {
     }
   }, [open]);
 
-  const myths = t('ragdoll.mythItems');
+  const myths = t(`${prefix}.mythItems`);
 
   return (
     <dialog
       ref={dialogRef}
-      className={`sketch-card ${styles.ragdollModal}`}
-      id="ragdollModal"
-      aria-labelledby="ragdollModalTitle"
+      className={`sketch-card ${styles.modal}`}
+      id="breedMythModal"
+      aria-labelledby="breedMythTitle"
       onClose={onClose}
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose();
       }}
     >
-      <div className={styles.ragdollModalHeader}>
-        <h2 id="ragdollModalTitle">{t('ragdoll.modalTitle')}</h2>
+      <div className={styles.modalHeader}>
+        <h2 id="breedMythTitle">{t(`${prefix}.modalTitle`)}</h2>
         <button
-          className={styles.ragdollModalClose}
+          className={styles.modalClose}
           type="button"
-          aria-label={t('ragdoll.modalClose')}
+          aria-label={t(`${prefix}.modalClose`)}
           onClick={onClose}
         >
           ×
         </button>
       </div>
-      <div className={styles.ragdollModalBody} id="ragdollMythList">
+      <div className={styles.modalBody} id="breedMythList">
         {Array.isArray(myths) &&
           myths.map((item, idx) => (
-            <article key={idx} className={styles.ragdollMyth}>
+            <article key={idx} className={styles.myth}>
               <p><strong>{item.myth}</strong></p>
               <p>{item.fact}</p>
             </article>

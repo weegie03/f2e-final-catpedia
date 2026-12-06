@@ -12,7 +12,7 @@ import { usePageTitle } from '../../hooks/usePageTitle';
 import { useBreeds, useFavorites } from '../../api/queries';
 import { selectUser } from '../../store/authSlice';
 import { emptySelection, matchesFilters } from '../../utils/breedFilters';
-import { BREED_PAGES } from '../breedPages';
+import { BREED_DETAIL_CONFIGS } from '../BreedDetailPage/breedDetailConfigs';
 import styles from './BreedsPage.module.css';
 
 // 卡片進場、退場的樣子（layout 動畫負責「移動到新位置」）
@@ -83,7 +83,7 @@ export default function BreedsPage() {
                   <AnimatePresence mode="popLayout" initial={false}>
                     {shown.map((b) => (
                       <motion.li key={b.id} layout {...cardMotion}>
-                        <BreedCard breed={b} hasFullPage={Boolean(BREED_PAGES[b.id])} />
+                        <BreedCard breed={b} hasFullPage={Boolean(BREED_DETAIL_CONFIGS[b.id])} />
                       </motion.li>
                     ))}
                   </AnimatePresence>

@@ -62,7 +62,8 @@ src/
   utils/                   小工具（storage、asset()、breedFilters）
   components/元件名/        共用元件：元件名.jsx ＋ 元件名.module.css
   pages/頁面名/             頁面：頁面名.jsx ＋ 頁面名.module.css
-  pages/breedPages.js      有完整介紹頁的品種登記表
+  pages/BreedDetailPage/breedDetailConfigs.js   有完整介紹頁的品種設定
+  pages/GamePage/gameConfigs.js                 各品種養成遊戲的題目設定
 legacy/                    舊版網站（移植參考用，不要修改）
 ```
 
@@ -78,8 +79,8 @@ legacy/                    舊版網站（移植參考用，不要修改）
 | `/` | `pages/HomePage` | 組員 A | `legacy/index.html`、`home.css`、`home.js` | ✅ 完成（搜尋、建議標籤篩選、貓房間輪播、冷知識卡片） |
 | `/breeds` | `pages/BreedsPage` | 組員 A | `legacy/breeds.html` | ✅ 完成（篩選＋收藏＋layout 動畫） |
 | `/breeds/:breedId` | `pages/BreedDetailPage` | 組員 A | — | ✅ 完成（沒有完整頁的品種自動產生基本頁） |
-| `/breeds/ragdoll` | `pages/RagdollPage` | 組員 B | `legacy/ragdoll.html`、`ragdoll.css`、`ragdoll.js` | ✅ 完成（毛色切換、部位介紹、分頁、迷思視窗）。待補：照片的 `cursor: pointer` 要刪、加收藏按鈕 |
-| `/game/ragdoll` | `pages/GamePage` | 組員 B | `legacy/ragdoll_game.html`、`.css`、`.js` | ✅ 完成（6 關選擇、四項數值、多種結局，結束時存紀錄到我的貓窩） |
+| `/breeds/ragdoll`、`british-shorthair`、`maine-coon` | `pages/BreedDetailPage/FullBreedView`（設定在 `breedDetailConfigs.js`） | 組員 B | `legacy/ragdoll.html`、`ragdoll.css`、`ragdoll.js` | ✅ 完成（毛色切換、部位介紹、分頁、迷思視窗、收藏、相似品種推薦）。待補：緬因貓照片 |
+| `/game/:breedId`（ragdoll、british-shorthair、maine-coon） | `pages/GamePage`（設定在 `gameConfigs.js`） | 組員 B | `legacy/ragdoll_game.html`、`.css`、`.js` | ✅ 完成（6 關選擇、四項數值、多種結局，結束時存紀錄到我的貓窩） |
 | `/knowledge` | `pages/KnowledgePage` | 組員 A | `legacy/knowledge.html` | ✅ 完成（分類頁籤、文章、表格、翻牌測驗；網址記住分類） |
 | `/about` | `pages/AboutPage` | 組員 A | `legacy/about.html` | ✅ 完成 |
 | `/signin` | `pages/SignInPage` | 組員 A | `legacy/signin.html` | ✅ 功能完成，版面可再美化 |
@@ -92,7 +93,7 @@ legacy/                    舊版網站（移植參考用，不要修改）
 | `src/i18n/dictionary.js` | 兩人都會加字，**只加自己頁面開頭的 key**，PR 說明要寫 |
 | `src/store/`、`src/api/` | 共用，修改前先在群組說 |
 | `public/data/*.json` | 共用，規則見第 9 節 |
-| `pages/breedPages.js` | 組員 B 做好新的品種介紹頁時加一行 |
+| `BreedDetailPage/breedDetailConfigs.js`、`GamePage/gameConfigs.js` | 組員 B 新增品種介紹頁、遊戲時加一段設定 |
 
 - 自己頁面專屬的樣式和程式，只寫在自己的資料夾。**不要**為了自己的頁面去改 `src/styles/`。
 
@@ -239,7 +240,7 @@ import styles from './BreedCard.module.css';
 - 欄位值只能用：`size` 小型／中型／中大型／大型；`coat` 短毛／長毛／無毛（可用 `／` 寫多種）；`energy` 低／中／高；`shedding` 少／中／多。篩選靠這些值運作。
 - 可以自由**新增**欄位；**不要刪除或改名**既有欄位。
 - 每個品種的網址固定是 `/breeds/品種id`。
-- 做好完整介紹頁時，在 `src/pages/breedPages.js` 加一行（例如 `ragdoll: lazy(() => import('./RagdollPage/RagdollPage'))`），不用改其他程式。
+- 做好完整介紹頁時，在 `src/pages/BreedDetailPage/breedDetailConfigs.js` 加一段設定（照抄 `ragdoll` 那段改 key 和圖片），字典加上同樣前綴的文字，品種卡片會自動標成「有完整介紹」。要有養成遊戲就在 `src/pages/GamePage/gameConfigs.js` 加一段，網址是 `/game/品種id`。
 - 想讓牠出現在貓咪房間：加上 `"scene": { "x": 36, "y": 84, "w": 11, "image": "" }`（x、y 是貓腳底位置百分比，w 是寬度百分比，image 是 `public` 裡的圖片路徑，留空用向量貓）。
 
 ### `knowledge.json`

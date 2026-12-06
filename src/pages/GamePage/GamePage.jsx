@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useI18n } from '../../i18n/useI18n';
 import { usePageTitle } from '../../hooks/usePageTitle';
@@ -7,16 +7,18 @@ import { useToast } from '../../components/Toast/ToastProvider';
 import { useSaveGameRecord } from '../../api/queries';
 import { applyChoice, nextStage, finishGame, resetGame } from '../../store/gameSlice';
 import { asset } from '../../utils/storage';
-import { STAGES, createGoodChoiceIndexes, getEarlyEnding, getEnding } from './gameData';
+import { createGoodChoiceIndexes, getEarlyEnding, getEnding } from './gameData';
+import { GAME_CONFIGS } from './gameConfigs';
 import GameMeters from './GameMeters';
 import { ChoiceFeedbackDialog, EndingDialog } from './GameDialogs';
 import styles from './GamePage.module.css';
 
-// 這個遊戲是哪一隻貓的：兩個遊戲共用 Redux 的 game 進度，用它分辨，才不會接到另一隻貓的進度
-const BREED = 'ragdoll';
-
 export default function GamePage() {
-  usePageTitle('game.pageTitle');
+  const { breedId } = useParams();
+  const normalizedId = breedId === 'british' ? 'british-shorthair' : (breedId || 'ragdoll');
+  const config = GAME_CONFIGS[normalizedId];
+
+  usePageTitle(config ? `${config.prefix}.pageTitle` : 'game.pageTitle');
   const { t } = useI18n();
   const toast = useToast();
   const navigate = useNavigate();
@@ -30,11 +32,13 @@ export default function GamePage() {
   const [endingModalOpen, setEndingModalOpen] = useState(false);
   const savedRef = useRef(false);
 
-  // 網址有 ?new=1，或存著的是另一隻貓的進度 → 從頭開始這隻貓的遊戲
+  const activeBreed = config?.breedId;
+
   useEffect(() => {
+    if (!activeBreed) return;
     const wantsNew = searchParams.get('new') === '1';
-    if (wantsNew || breed !== BREED) {
-      dispatch(resetGame(BREED));
+    if (wantsNew || breed !== activeBreed) {
+      dispatch(resetGame(activeBreed));
       setChoiceOrder(createGoodChoiceIndexes());
       setFeedbackKey(null);
       setEndingModalOpen(false);
@@ -44,17 +48,27 @@ export default function GamePage() {
         setSearchParams(searchParams, { replace: true });
       }
     }
-  }, [searchParams, setSearchParams, dispatch, breed]);
+  }, [searchParams, setSearchParams, dispatch, breed, activeBreed]);
 
-  const ending = useMemo(() => (finished ? getEnding(stats, stage) : null), [finished, stats, stage]);
+  const ending = useMemo(() => {
+    if (!config || !finished) return null;
+    return getEnding(stats, stage, config.prefix, config.stages.length);
+  }, [config, finished, stats, stage]);
 
   const displayedChoices = useMemo(() => {
-    const current = STAGES[stage];
+    if (!config) return [];
+    const current = config.stages[stage];
     if (!current) return [];
     const good = current.choices.find((c) => c.good);
     const bad = current.choices.find((c) => !c.good);
     return choiceOrder[stage] === 0 ? [good, bad] : [bad, good];
-  }, [stage, choiceOrder]);
+  }, [config, stage, choiceOrder]);
+
+  if (!config) {
+    return <Navigate to="/breeds" replace />;
+  }
+
+  const { prefix, returnTo, babyImg, matureImg, stages } = config;
 
   const handleChoose = (choice) => {
     if (finished || feedbackKey) return;
@@ -67,17 +81,16 @@ export default function GamePage() {
     const nextIdx = stage + 1;
     setFeedbackKey(null);
     dispatch(nextStage());
-
-    if (getEarlyEnding(stats, nextIdx) || nextIdx >= STAGES.length) {
+    if (getEarlyEnding(stats, nextIdx, prefix, stages.length) || nextIdx >= stages.length) {
       dispatch(finishGame());
       setEndingModalOpen(true);
       if (!savedRef.current) {
         savedRef.current = true;
         saveRecord.mutate({
-          breed: BREED,
-          grown: nextIdx >= STAGES.length && !getEarlyEnding(stats, nextIdx),
+          breed: activeBreed,
+          grown: nextIdx >= stages.length && !getEarlyEnding(stats, nextIdx, prefix, stages.length),
           goodChoices,
-          total: STAGES.length,
+          total: stages.length,
           stats,
         });
       }
@@ -85,17 +98,17 @@ export default function GamePage() {
   };
 
   const handleRestart = () => {
-    dispatch(resetGame(BREED));
+    dispatch(resetGame(activeBreed));
     setChoiceOrder(createGoodChoiceIndexes());
     setFeedbackKey(null);
     setEndingModalOpen(false);
     savedRef.current = false;
-    toast(t('game.restarted'), 'success');
+    toast(t(`${prefix}.restarted`), 'success');
   };
 
   const isKitten = stage < 3 && !finished;
-  const endedEarly = finished && stage < STAGES.length;
-  const currentStage = STAGES[stage];
+  const endedEarly = finished && stage < stages.length;
+  const currentStage = stages[stage];
 
   return (
     <div className={`container ${styles.gamePage}`}>
@@ -104,12 +117,12 @@ export default function GamePage() {
           <button className={styles.gameToolbarRestart} type="button" onClick={handleRestart}>
             {t('game.restart')}
           </button>
-          <h1 id="gameTitle">{t('game.title')}</h1>
+          <h1 id="gameTitle">{t(`${prefix}.title`)}</h1>
           <button
             className={styles.gameToolbarClose}
             type="button"
             aria-label={t('game.closeLabel')}
-            onClick={() => navigate('/breeds/ragdoll')}
+            onClick={() => navigate(returnTo)}
           >
             ×
           </button>
@@ -121,26 +134,28 @@ export default function GamePage() {
 
             <section className={styles.gamePetPanel} aria-label={t('game.petPanelLabel')}>
               <div className={styles.gamePetFrame}>
-                <div className={styles.gamePetArt} role="img" aria-label={t(isKitten ? 'game.kittenAlt' : 'game.adultAlt')}>
+                <div
+                  className={styles.gamePetArt}
+                  role="img"
+                  aria-label={t(isKitten ? `${prefix}.kittenAlt` : `${prefix}.adultAlt`)}
+                >
                   <img
                     className={styles.gamePetPhoto}
-                    src={asset(isKitten ? 'assets/images/ragdoll-baby.jpg' : 'assets/images/ragdoll-mature.jpg')}
+                    src={asset(isKitten ? babyImg : matureImg)}
                     alt=""
                   />
                 </div>
               </div>
-
               <div className={styles.gameStory}>
                 <p className={styles.gameStageCount} aria-live="polite">
                   {finished
                     ? t(endedEarly ? 'game.endedEarly' : 'game.completed')
-                    : `${t(stage < 3 ? 'game.phaseJuvenile' : 'game.phaseAdult')}・${t('game.stageCount', { current: stage + 1, total: STAGES.length })}`}
+                    : `${t(stage < 3 ? 'game.phaseJuvenile' : 'game.phaseAdult')} · ${t('game.stageCount', { current: stage + 1, total: stages.length })}`}
                 </p>
                 <h2>{finished ? t(endedEarly ? 'game.endedEarlyTitle' : 'game.grownTitle') : t(currentStage.title)}</h2>
                 <p aria-live="polite">
                   {finished ? (ending ? t(ending.summaryKey) : t('game.completedText')) : t(currentStage.prompt)}
                 </p>
-
                 {finished && (
                   <div className={styles.gameEndInline}>
                     <button className="btn btn--paper" type="button" onClick={() => setEndingModalOpen(true)}>
@@ -149,8 +164,8 @@ export default function GamePage() {
                     <button className="btn" type="button" onClick={handleRestart}>
                       {t('game.restartFromStart')}
                     </button>
-                    <Link className="btn btn--paper" to="/breeds/ragdoll">
-                      {t('game.returnBreed')}
+                    <Link className="btn btn--paper" to={returnTo}>
+                      {t(`${prefix}.returnBreed`)}
                     </Link>
                   </div>
                 )}
@@ -188,6 +203,8 @@ export default function GamePage() {
         open={endingModalOpen}
         ending={ending}
         stats={stats}
+        prefix={prefix}
+        returnTo={returnTo}
         onClose={() => setEndingModalOpen(false)}
         onRestart={handleRestart}
       />
