@@ -21,6 +21,8 @@ export default function FavoriteButton({ breed, className = '' }) {
 
   const name = L(breed, 'name');
   const on = favorites.includes(breed.id);
+  // 滑鼠移上去（或用鍵盤 Tab 到）時出現的小提示
+  const tip = t(!user ? 'fav.tipLogin' : on ? 'fav.tipRemove' : 'fav.tipAdd');
 
   const onClick = () => {
     if (!user) {
@@ -56,6 +58,8 @@ export default function FavoriteButton({ breed, className = '' }) {
       >
         <Icon name="paw" />
       </motion.span>
+      {/* 螢幕閱讀器已經會唸 aria-label，所以提示框只給眼睛看 */}
+      <span className={styles.tip} aria-hidden="true">{tip}</span>
     </motion.button>
   );
 }

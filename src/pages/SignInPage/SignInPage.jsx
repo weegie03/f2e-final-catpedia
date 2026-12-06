@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import CatArt from '../../components/CatArt/CatArt';
+import Icon from '../../components/Icon/Icon';
 import { useToast } from '../../components/Toast/ToastProvider';
 import { useI18n } from '../../i18n/useI18n';
 import { usePageTitle } from '../../hooks/usePageTitle';
@@ -128,8 +129,11 @@ export default function SignInPage() {
                 <input id="password" type={showPw ? 'text' : 'password'} className={styles.input} value={form.password}
                   onChange={update('password')} autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                   aria-invalid={Boolean(errors.password)} aria-describedby="pwErr pwHint" />
-                <button type="button" className={`tag ${styles.pwToggle}`} aria-pressed={showPw} onClick={() => setShowPw((v) => !v)}>
-                  {t(showPw ? 'signin.hidePw' : 'signin.showPw')}
+                {/* 眼睛圖示：密碼隱藏時是睜開的眼睛（按下顯示），顯示時是劃掉的眼睛（按下隱藏） */}
+                <button type="button" className={`tag ${styles.pwToggle}`} aria-pressed={showPw}
+                  aria-label={t(showPw ? 'signin.hidePw' : 'signin.showPw')} title={t(showPw ? 'signin.hidePw' : 'signin.showPw')}
+                  onClick={() => setShowPw((v) => !v)}>
+                  <Icon name={showPw ? 'eyeOff' : 'eye'} />
                 </button>
               </div>
               <p id="pwHint" className={styles.hint}>{t('signin.pwHint')}</p>

@@ -1,5 +1,6 @@
 /* 肉球收藏按鈕：沒收藏 = 米白底淺色肉球；已收藏 = 焦糖底米白肉球 */
 .btn {
+  position: relative;
   display: grid;
   place-items: center;
   width: 44px;
@@ -19,3 +20,36 @@
 }
 .icon { display: grid; place-items: center; }
 .icon svg { width: 26px; height: 26px; }
+
+/* 小提示：出現在按鈕上方、往左延伸（卡片右上角的按鈕才不會超出畫面） */
+.tip {
+  position: absolute;
+  right: -4px;
+  bottom: calc(100% + 10px);
+  z-index: 20;
+  padding: 2px 12px;
+  white-space: nowrap;
+  color: var(--text-on-accent);
+  background: var(--text-primary);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-press);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity .15s var(--ease), transform .15s var(--ease), visibility .15s;
+}
+/* 小三角形 */
+.tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 18px;
+  border: 6px solid transparent;
+  border-top-color: var(--text-primary);
+}
+.btn:focus-visible .tip { opacity: 1; visibility: visible; transform: none; }
+/* 只有滑鼠才用 hover 顯示（手機點一下不會卡著提示） */
+@media (hover: hover) {
+  .btn:hover .tip { opacity: 1; visibility: visible; transform: none; }
+}

@@ -26,7 +26,14 @@
 .input[aria-invalid="true"] { border-style: dashed; }
 
 .pwRow { display: flex; gap: 8px; }
-.pwToggle { flex: none; min-height: 48px; }
+.pwToggle {
+  flex: none;
+  justify-content: center;
+  width: 48px;
+  min-height: 48px;
+  padding: 0;
+}
+.pwToggle svg { width: 24px; height: 24px; }
 
 .hint { color: var(--text-secondary); }
 .error { min-height: 0; color: var(--accent-primary); }
