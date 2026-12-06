@@ -173,6 +173,825 @@ export const GAME_CONFIGS = {
       },
     ],
   },
+  'norwegian-forest': {
+    breedId: 'norwegian-forest',
+    prefix: 'norwegianGame',
+    returnTo: '/breeds/norwegian-forest',
+    babyImg: 'assets/images/norwegian-baby.jpg',
+    matureImg: 'assets/images/norwegian-mature.jpg',
+    stages: [
+      {
+        title: 'norwegianGame.stage1Title',
+        prompt: 'norwegianGame.stage1Prompt',
+        choices: [
+          {
+            label: 'norwegianGame.stage1A',
+            feedback: 'norwegianGame.feedback1A',
+            good: true,
+            effects: { health: 4, hunger: 18, bond: 6, happy: 5 },
+          },
+          {
+            label: 'norwegianGame.stage1B',
+            feedback: 'norwegianGame.feedback1B',
+            good: false,
+            effects: { health: -4, hunger: 0, bond: -18, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'norwegianGame.stage2Title',
+        prompt: 'norwegianGame.stage2Prompt',
+        choices: [
+          {
+            label: 'norwegianGame.stage2A',
+            feedback: 'norwegianGame.feedback2A',
+            good: true,
+            effects: { health: 5, hunger: 3, bond: 8, happy: 6 },
+          },
+          {
+            label: 'norwegianGame.stage2B',
+            feedback: 'norwegianGame.feedback2B',
+            good: false,
+            effects: { health: -15, hunger: -3, bond: -8, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'norwegianGame.stage3Title',
+        prompt: 'norwegianGame.stage3Prompt',
+        choices: [
+          {
+            label: 'norwegianGame.stage3A',
+            feedback: 'norwegianGame.feedback3A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 3, happy: 2 },
+          },
+          {
+            label: 'norwegianGame.stage3B',
+            feedback: 'norwegianGame.feedback3B',
+            good: false,
+            effects: { health: -55, hunger: 0, bond: -5, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'norwegianGame.stage4Title',
+        prompt: 'norwegianGame.stage4Prompt',
+        choices: [
+          {
+            label: 'norwegianGame.stage4A',
+            feedback: 'norwegianGame.feedback4A',
+            good: true,
+            effects: { health: 3, hunger: 16, bond: 5, happy: 3 },
+          },
+          {
+            label: 'norwegianGame.stage4B',
+            feedback: 'norwegianGame.feedback4B',
+            good: false,
+            effects: { health: -12, hunger: -35, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'norwegianGame.stage5Title',
+        prompt: 'norwegianGame.stage5Prompt',
+        choices: [
+          {
+            label: 'norwegianGame.stage5A',
+            feedback: 'norwegianGame.feedback5A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 2, happy: -3 },
+          },
+          {
+            label: 'norwegianGame.stage5B',
+            feedback: 'norwegianGame.feedback5B',
+            good: false,
+            effects: { health: -25, hunger: -45, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'norwegianGame.stage6Title',
+        prompt: 'norwegianGame.stage6Prompt',
+        choices: [
+          {
+            label: 'norwegianGame.stage6A',
+            feedback: 'norwegianGame.feedback6A',
+            good: true,
+            effects: { health: 5, hunger: 8, bond: 20, happy: 14 },
+          },
+          {
+            label: 'norwegianGame.stage6B',
+            feedback: 'norwegianGame.feedback6B',
+            good: false,
+            effects: { health: -5, hunger: -10, bond: -8, happy: -53 },
+          },
+        ],
+      },
+    ],
+  },
+  bengal: {
+    breedId: 'bengal',
+    prefix: 'bengalGame',
+    returnTo: '/breeds/bengal',
+    babyImg: 'assets/images/bengal-baby.jpg',
+    matureImg: 'assets/images/bengal-mature.jpg',
+    stages: [
+      {
+        title: 'bengalGame.stage1Title',
+        prompt: 'bengalGame.stage1Prompt',
+        choices: [
+          {
+            label: 'bengalGame.stage1A',
+            feedback: 'bengalGame.feedback1A',
+            good: true,
+            effects: { health: 4, hunger: 18, bond: 6, happy: 5 },
+          },
+          {
+            label: 'bengalGame.stage1B',
+            feedback: 'bengalGame.feedback1B',
+            good: false,
+            effects: { health: -4, hunger: 0, bond: -18, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'bengalGame.stage2Title',
+        prompt: 'bengalGame.stage2Prompt',
+        choices: [
+          {
+            label: 'bengalGame.stage2A',
+            feedback: 'bengalGame.feedback2A',
+            good: true,
+            effects: { health: 5, hunger: 3, bond: 8, happy: 6 },
+          },
+          {
+            label: 'bengalGame.stage2B',
+            feedback: 'bengalGame.feedback2B',
+            good: false,
+            effects: { health: -15, hunger: -3, bond: -8, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'bengalGame.stage3Title',
+        prompt: 'bengalGame.stage3Prompt',
+        choices: [
+          {
+            label: 'bengalGame.stage3A',
+            feedback: 'bengalGame.feedback3A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 3, happy: 2 },
+          },
+          {
+            label: 'bengalGame.stage3B',
+            feedback: 'bengalGame.feedback3B',
+            good: false,
+            effects: { health: -55, hunger: 0, bond: -5, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'bengalGame.stage4Title',
+        prompt: 'bengalGame.stage4Prompt',
+        choices: [
+          {
+            label: 'bengalGame.stage4A',
+            feedback: 'bengalGame.feedback4A',
+            good: true,
+            effects: { health: 3, hunger: 16, bond: 5, happy: 3 },
+          },
+          {
+            label: 'bengalGame.stage4B',
+            feedback: 'bengalGame.feedback4B',
+            good: false,
+            effects: { health: -12, hunger: -35, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'bengalGame.stage5Title',
+        prompt: 'bengalGame.stage5Prompt',
+        choices: [
+          {
+            label: 'bengalGame.stage5A',
+            feedback: 'bengalGame.feedback5A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 2, happy: -3 },
+          },
+          {
+            label: 'bengalGame.stage5B',
+            feedback: 'bengalGame.feedback5B',
+            good: false,
+            effects: { health: -25, hunger: -45, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'bengalGame.stage6Title',
+        prompt: 'bengalGame.stage6Prompt',
+        choices: [
+          {
+            label: 'bengalGame.stage6A',
+            feedback: 'bengalGame.feedback6A',
+            good: true,
+            effects: { health: 5, hunger: 8, bond: 20, happy: 14 },
+          },
+          {
+            label: 'bengalGame.stage6B',
+            feedback: 'bengalGame.feedback6B',
+            good: false,
+            effects: { health: -5, hunger: -10, bond: -8, happy: -53 },
+          },
+        ],
+      },
+    ],
+  },
+  sphynx: {
+    breedId: 'sphynx',
+    prefix: 'sphynxGame',
+    returnTo: '/breeds/sphynx',
+    babyImg: 'assets/images/sphynx-baby.jpg',
+    matureImg: 'assets/images/sphynx-mature.jpg',
+    stages: [
+      {
+        title: 'sphynxGame.stage1Title',
+        prompt: 'sphynxGame.stage1Prompt',
+        choices: [
+          {
+            label: 'sphynxGame.stage1A',
+            feedback: 'sphynxGame.feedback1A',
+            good: true,
+            effects: { health: 4, hunger: 18, bond: 6, happy: 5 },
+          },
+          {
+            label: 'sphynxGame.stage1B',
+            feedback: 'sphynxGame.feedback1B',
+            good: false,
+            effects: { health: -4, hunger: 0, bond: -18, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'sphynxGame.stage2Title',
+        prompt: 'sphynxGame.stage2Prompt',
+        choices: [
+          {
+            label: 'sphynxGame.stage2A',
+            feedback: 'sphynxGame.feedback2A',
+            good: true,
+            effects: { health: 5, hunger: 3, bond: 8, happy: 6 },
+          },
+          {
+            label: 'sphynxGame.stage2B',
+            feedback: 'sphynxGame.feedback2B',
+            good: false,
+            effects: { health: -15, hunger: -3, bond: -8, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'sphynxGame.stage3Title',
+        prompt: 'sphynxGame.stage3Prompt',
+        choices: [
+          {
+            label: 'sphynxGame.stage3A',
+            feedback: 'sphynxGame.feedback3A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 3, happy: 2 },
+          },
+          {
+            label: 'sphynxGame.stage3B',
+            feedback: 'sphynxGame.feedback3B',
+            good: false,
+            effects: { health: -55, hunger: 0, bond: -5, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'sphynxGame.stage4Title',
+        prompt: 'sphynxGame.stage4Prompt',
+        choices: [
+          {
+            label: 'sphynxGame.stage4A',
+            feedback: 'sphynxGame.feedback4A',
+            good: true,
+            effects: { health: 3, hunger: 16, bond: 5, happy: 3 },
+          },
+          {
+            label: 'sphynxGame.stage4B',
+            feedback: 'sphynxGame.feedback4B',
+            good: false,
+            effects: { health: -12, hunger: -35, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'sphynxGame.stage5Title',
+        prompt: 'sphynxGame.stage5Prompt',
+        choices: [
+          {
+            label: 'sphynxGame.stage5A',
+            feedback: 'sphynxGame.feedback5A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 2, happy: -3 },
+          },
+          {
+            label: 'sphynxGame.stage5B',
+            feedback: 'sphynxGame.feedback5B',
+            good: false,
+            effects: { health: -25, hunger: -45, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'sphynxGame.stage6Title',
+        prompt: 'sphynxGame.stage6Prompt',
+        choices: [
+          {
+            label: 'sphynxGame.stage6A',
+            feedback: 'sphynxGame.feedback6A',
+            good: true,
+            effects: { health: 5, hunger: 8, bond: 20, happy: 14 },
+          },
+          {
+            label: 'sphynxGame.stage6B',
+            feedback: 'sphynxGame.feedback6B',
+            good: false,
+            effects: { health: -5, hunger: -10, bond: -8, happy: -53 },
+          },
+        ],
+      },
+    ],
+  },
+  'selkirk-rex': {
+    breedId: 'selkirk-rex',
+    prefix: 'selkirkRexGame',
+    returnTo: '/breeds/selkirk-rex',
+    babyImg: 'assets/images/selkirk-baby.jpg',
+    matureImg: 'assets/images/selkirk-mature.jpg',
+    stages: [
+      {
+        title: 'selkirkRexGame.stage1Title',
+        prompt: 'selkirkRexGame.stage1Prompt',
+        choices: [
+          {
+            label: 'selkirkRexGame.stage1A',
+            feedback: 'selkirkRexGame.feedback1A',
+            good: true,
+            effects: { health: 4, hunger: 18, bond: 6, happy: 5 },
+          },
+          {
+            label: 'selkirkRexGame.stage1B',
+            feedback: 'selkirkRexGame.feedback1B',
+            good: false,
+            effects: { health: -4, hunger: 0, bond: -18, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'selkirkRexGame.stage2Title',
+        prompt: 'selkirkRexGame.stage2Prompt',
+        choices: [
+          {
+            label: 'selkirkRexGame.stage2A',
+            feedback: 'selkirkRexGame.feedback2A',
+            good: true,
+            effects: { health: 5, hunger: 3, bond: 8, happy: 6 },
+          },
+          {
+            label: 'selkirkRexGame.stage2B',
+            feedback: 'selkirkRexGame.feedback2B',
+            good: false,
+            effects: { health: -15, hunger: -3, bond: -8, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'selkirkRexGame.stage3Title',
+        prompt: 'selkirkRexGame.stage3Prompt',
+        choices: [
+          {
+            label: 'selkirkRexGame.stage3A',
+            feedback: 'selkirkRexGame.feedback3A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 3, happy: 2 },
+          },
+          {
+            label: 'selkirkRexGame.stage3B',
+            feedback: 'selkirkRexGame.feedback3B',
+            good: false,
+            effects: { health: -55, hunger: 0, bond: -5, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'selkirkRexGame.stage4Title',
+        prompt: 'selkirkRexGame.stage4Prompt',
+        choices: [
+          {
+            label: 'selkirkRexGame.stage4A',
+            feedback: 'selkirkRexGame.feedback4A',
+            good: true,
+            effects: { health: 3, hunger: 16, bond: 5, happy: 3 },
+          },
+          {
+            label: 'selkirkRexGame.stage4B',
+            feedback: 'selkirkRexGame.feedback4B',
+            good: false,
+            effects: { health: -12, hunger: -35, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'selkirkRexGame.stage5Title',
+        prompt: 'selkirkRexGame.stage5Prompt',
+        choices: [
+          {
+            label: 'selkirkRexGame.stage5A',
+            feedback: 'selkirkRexGame.feedback5A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 2, happy: -3 },
+          },
+          {
+            label: 'selkirkRexGame.stage5B',
+            feedback: 'selkirkRexGame.feedback5B',
+            good: false,
+            effects: { health: -25, hunger: -45, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'selkirkRexGame.stage6Title',
+        prompt: 'selkirkRexGame.stage6Prompt',
+        choices: [
+          {
+            label: 'selkirkRexGame.stage6A',
+            feedback: 'selkirkRexGame.feedback6A',
+            good: true,
+            effects: { health: 5, hunger: 8, bond: 20, happy: 14 },
+          },
+          {
+            label: 'selkirkRexGame.stage6B',
+            feedback: 'selkirkRexGame.feedback6B',
+            good: false,
+            effects: { health: -5, hunger: -10, bond: -8, happy: -53 },
+          },
+        ],
+      },
+    ],
+  },
+  munchkin: {
+    breedId: 'munchkin',
+    prefix: 'munchkinGame',
+    returnTo: '/breeds/munchkin',
+    babyImg: 'assets/images/munchkin-baby.jpg',
+    matureImg: 'assets/images/munchkin-mature.jpg',
+    stages: [
+      {
+        title: 'munchkinGame.stage1Title',
+        prompt: 'munchkinGame.stage1Prompt',
+        choices: [
+          {
+            label: 'munchkinGame.stage1A',
+            feedback: 'munchkinGame.feedback1A',
+            good: true,
+            effects: { health: 4, hunger: 18, bond: 6, happy: 5 },
+          },
+          {
+            label: 'munchkinGame.stage1B',
+            feedback: 'munchkinGame.feedback1B',
+            good: false,
+            effects: { health: -4, hunger: 0, bond: -18, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'munchkinGame.stage2Title',
+        prompt: 'munchkinGame.stage2Prompt',
+        choices: [
+          {
+            label: 'munchkinGame.stage2A',
+            feedback: 'munchkinGame.feedback2A',
+            good: true,
+            effects: { health: 5, hunger: 3, bond: 8, happy: 6 },
+          },
+          {
+            label: 'munchkinGame.stage2B',
+            feedback: 'munchkinGame.feedback2B',
+            good: false,
+            effects: { health: -15, hunger: -3, bond: -8, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'munchkinGame.stage3Title',
+        prompt: 'munchkinGame.stage3Prompt',
+        choices: [
+          {
+            label: 'munchkinGame.stage3A',
+            feedback: 'munchkinGame.feedback3A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 3, happy: 2 },
+          },
+          {
+            label: 'munchkinGame.stage3B',
+            feedback: 'munchkinGame.feedback3B',
+            good: false,
+            effects: { health: -55, hunger: 0, bond: -5, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'munchkinGame.stage4Title',
+        prompt: 'munchkinGame.stage4Prompt',
+        choices: [
+          {
+            label: 'munchkinGame.stage4A',
+            feedback: 'munchkinGame.feedback4A',
+            good: true,
+            effects: { health: 3, hunger: 16, bond: 5, happy: 3 },
+          },
+          {
+            label: 'munchkinGame.stage4B',
+            feedback: 'munchkinGame.feedback4B',
+            good: false,
+            effects: { health: -12, hunger: -35, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'munchkinGame.stage5Title',
+        prompt: 'munchkinGame.stage5Prompt',
+        choices: [
+          {
+            label: 'munchkinGame.stage5A',
+            feedback: 'munchkinGame.feedback5A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 2, happy: -3 },
+          },
+          {
+            label: 'munchkinGame.stage5B',
+            feedback: 'munchkinGame.feedback5B',
+            good: false,
+            effects: { health: -25, hunger: -45, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'munchkinGame.stage6Title',
+        prompt: 'munchkinGame.stage6Prompt',
+        choices: [
+          {
+            label: 'munchkinGame.stage6A',
+            feedback: 'munchkinGame.feedback6A',
+            good: true,
+            effects: { health: 5, hunger: 8, bond: 20, happy: 14 },
+          },
+          {
+            label: 'munchkinGame.stage6B',
+            feedback: 'munchkinGame.feedback6B',
+            good: false,
+            effects: { health: -5, hunger: -10, bond: -8, happy: -53 },
+          },
+        ],
+      },
+    ],
+  },
+  'scottish-fold': {
+    breedId: 'scottish-fold',
+    prefix: 'scottishFoldGame',
+    returnTo: '/breeds/scottish-fold',
+    babyImg: 'assets/images/scottish-baby.jpg',
+    matureImg: 'assets/images/scottish-mature.jpg',
+    stages: [
+      {
+        title: 'scottishFoldGame.stage1Title',
+        prompt: 'scottishFoldGame.stage1Prompt',
+        choices: [
+          {
+            label: 'scottishFoldGame.stage1A',
+            feedback: 'scottishFoldGame.feedback1A',
+            good: true,
+            effects: { health: 4, hunger: 18, bond: 6, happy: 5 },
+          },
+          {
+            label: 'scottishFoldGame.stage1B',
+            feedback: 'scottishFoldGame.feedback1B',
+            good: false,
+            effects: { health: -4, hunger: 0, bond: -18, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'scottishFoldGame.stage2Title',
+        prompt: 'scottishFoldGame.stage2Prompt',
+        choices: [
+          {
+            label: 'scottishFoldGame.stage2A',
+            feedback: 'scottishFoldGame.feedback2A',
+            good: true,
+            effects: { health: 5, hunger: 3, bond: 8, happy: 6 },
+          },
+          {
+            label: 'scottishFoldGame.stage2B',
+            feedback: 'scottishFoldGame.feedback2B',
+            good: false,
+            effects: { health: -15, hunger: -3, bond: -8, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'scottishFoldGame.stage3Title',
+        prompt: 'scottishFoldGame.stage3Prompt',
+        choices: [
+          {
+            label: 'scottishFoldGame.stage3A',
+            feedback: 'scottishFoldGame.feedback3A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 3, happy: 2 },
+          },
+          {
+            label: 'scottishFoldGame.stage3B',
+            feedback: 'scottishFoldGame.feedback3B',
+            good: false,
+            effects: { health: -55, hunger: 0, bond: -5, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'scottishFoldGame.stage4Title',
+        prompt: 'scottishFoldGame.stage4Prompt',
+        choices: [
+          {
+            label: 'scottishFoldGame.stage4A',
+            feedback: 'scottishFoldGame.feedback4A',
+            good: true,
+            effects: { health: 3, hunger: 16, bond: 5, happy: 3 },
+          },
+          {
+            label: 'scottishFoldGame.stage4B',
+            feedback: 'scottishFoldGame.feedback4B',
+            good: false,
+            effects: { health: -12, hunger: -35, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'scottishFoldGame.stage5Title',
+        prompt: 'scottishFoldGame.stage5Prompt',
+        choices: [
+          {
+            label: 'scottishFoldGame.stage5A',
+            feedback: 'scottishFoldGame.feedback5A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 2, happy: -3 },
+          },
+          {
+            label: 'scottishFoldGame.stage5B',
+            feedback: 'scottishFoldGame.feedback5B',
+            good: false,
+            effects: { health: -25, hunger: -45, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'scottishFoldGame.stage6Title',
+        prompt: 'scottishFoldGame.stage6Prompt',
+        choices: [
+          {
+            label: 'scottishFoldGame.stage6A',
+            feedback: 'scottishFoldGame.feedback6A',
+            good: true,
+            effects: { health: 5, hunger: 8, bond: 20, happy: 14 },
+          },
+          {
+            label: 'scottishFoldGame.stage6B',
+            feedback: 'scottishFoldGame.feedback6B',
+            good: false,
+            effects: { health: -5, hunger: -10, bond: -8, happy: -53 },
+          },
+        ],
+      },
+    ],
+  },
+  'american-shorthair': {
+    breedId: 'american-shorthair',
+    prefix: 'americanShorthairGame',
+    returnTo: '/breeds/american-shorthair',
+    babyImg: 'assets/images/american-baby.jpg',
+    matureImg: 'assets/images/american-mature.jpg',
+    stages: [
+      {
+        title: 'americanShorthairGame.stage1Title',
+        prompt: 'americanShorthairGame.stage1Prompt',
+        choices: [
+          {
+            label: 'americanShorthairGame.stage1A',
+            feedback: 'americanShorthairGame.feedback1A',
+            good: true,
+            effects: { health: 4, hunger: 18, bond: 6, happy: 5 },
+          },
+          {
+            label: 'americanShorthairGame.stage1B',
+            feedback: 'americanShorthairGame.feedback1B',
+            good: false,
+            effects: { health: -4, hunger: 0, bond: -18, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'americanShorthairGame.stage2Title',
+        prompt: 'americanShorthairGame.stage2Prompt',
+        choices: [
+          {
+            label: 'americanShorthairGame.stage2A',
+            feedback: 'americanShorthairGame.feedback2A',
+            good: true,
+            effects: { health: 5, hunger: 3, bond: 8, happy: 6 },
+          },
+          {
+            label: 'americanShorthairGame.stage2B',
+            feedback: 'americanShorthairGame.feedback2B',
+            good: false,
+            effects: { health: -15, hunger: -3, bond: -8, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'americanShorthairGame.stage3Title',
+        prompt: 'americanShorthairGame.stage3Prompt',
+        choices: [
+          {
+            label: 'americanShorthairGame.stage3A',
+            feedback: 'americanShorthairGame.feedback3A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 3, happy: 2 },
+          },
+          {
+            label: 'americanShorthairGame.stage3B',
+            feedback: 'americanShorthairGame.feedback3B',
+            good: false,
+            effects: { health: -55, hunger: 0, bond: -5, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'americanShorthairGame.stage4Title',
+        prompt: 'americanShorthairGame.stage4Prompt',
+        choices: [
+          {
+            label: 'americanShorthairGame.stage4A',
+            feedback: 'americanShorthairGame.feedback4A',
+            good: true,
+            effects: { health: 3, hunger: 16, bond: 5, happy: 3 },
+          },
+          {
+            label: 'americanShorthairGame.stage4B',
+            feedback: 'americanShorthairGame.feedback4B',
+            good: false,
+            effects: { health: -12, hunger: -35, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'americanShorthairGame.stage5Title',
+        prompt: 'americanShorthairGame.stage5Prompt',
+        choices: [
+          {
+            label: 'americanShorthairGame.stage5A',
+            feedback: 'americanShorthairGame.feedback5A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 2, happy: -3 },
+          },
+          {
+            label: 'americanShorthairGame.stage5B',
+            feedback: 'americanShorthairGame.feedback5B',
+            good: false,
+            effects: { health: -25, hunger: -45, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'americanShorthairGame.stage6Title',
+        prompt: 'americanShorthairGame.stage6Prompt',
+        choices: [
+          {
+            label: 'americanShorthairGame.stage6A',
+            feedback: 'americanShorthairGame.feedback6A',
+            good: true,
+            effects: { health: 5, hunger: 8, bond: 20, happy: 14 },
+          },
+          {
+            label: 'americanShorthairGame.stage6B',
+            feedback: 'americanShorthairGame.feedback6B',
+            good: false,
+            effects: { health: -5, hunger: -10, bond: -8, happy: -53 },
+          },
+        ],
+      },
+    ],
+  },
 };
 
 export { STAT_KEYS, getEarlyEnding, getEnding };
