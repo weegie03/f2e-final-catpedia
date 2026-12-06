@@ -1,5 +1,5 @@
 // 線條手繪風圖示：<Icon name="paw" className={styles.icon} />
-// 可用：paw home cat book info user arrow search clear chevronDown chevronLeft chevronRight flip
+// 可用：paw home cat book info user arrow search clear chevronDown chevronLeft chevronRight flip eye eyeOff
 // 圖示都是裝飾用（aria-hidden），按鈕只有圖示時要另外加 aria-label
 const PAW = (
   <>
@@ -26,6 +26,8 @@ const ICONS = {
   chevronDown: { viewBox: '0 0 24 24', props: { ...LINE, strokeWidth: 2.4 }, body: <path d="m6 9.5 6 6 6-6" /> },
   chevronLeft: { viewBox: '0 0 24 24', props: { ...LINE, strokeWidth: 2.6 }, body: <path d="m15 5-7 7 7 7" /> },
   chevronRight: { viewBox: '0 0 24 24', props: { ...LINE, strokeWidth: 2.6 }, body: <path d="m9 5 7 7-7 7" /> },
+  eye: { viewBox: '0 0 24 24', props: LINE, body: <><path d="M2.5 12Q7 5 12 5t9.5 7Q17 19 12 19t-9.5-7Z" /><circle cx="12" cy="12" r="3" /></> },
+  eyeOff: { viewBox: '0 0 24 24', props: LINE, body: <><path d="M2.5 12Q7 5 12 5t9.5 7Q17 19 12 19t-9.5-7Z" /><circle cx="12" cy="12" r="3" /><path d="m4 4 16 16" /></> },
   flip: { viewBox: '0 0 24 24', props: LINE, body: <><path d="M4 12a8 8 0 0 1 14-5.3L20 9" /><path d="M20 4v5h-5" /><path d="M20 12a8 8 0 0 1-14 5.3L4 15" /><path d="M4 20v-5h5" /></> },
 };
 

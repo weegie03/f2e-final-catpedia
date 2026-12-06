@@ -49,10 +49,8 @@ export default function FullBreedView({ breed, breeds, config }) {
     <section className={styles.hero} aria-labelledby="breedHeroTitle">
       <div className="container">
         <nav className="breadcrumb" aria-label={t('breadcrumb')}>
-          <Link to="/">{t('nav.home')}</Link>
-          <span aria-hidden="true">›</span>
-          <Link to="/breeds">{t('nav.breeds')}</Link>
-          <span aria-hidden="true">›</span>
+          <Link to="/">{t('nav.home')}</Link> <span aria-hidden="true">›</span>{' '}
+          <Link to="/breeds">{t('nav.breeds')}</Link> <span aria-hidden="true">›</span>{' '}
           <span aria-current="page">{t(`${prefix}.crumb`)}</span>
         </nav>
 

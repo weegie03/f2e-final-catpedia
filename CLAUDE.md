@@ -198,7 +198,7 @@ import styles from './BreedCard.module.css';
 | 元件 | 用途 |
 |---|---|
 | `<CatArt look={breed.look} />` | 手繪向量貓（取代舊版 `catSVG()`） |
-| `<Icon name="paw" />` | 線條圖示：paw、home、cat、book、info、user、arrow、search、clear、chevronDown、chevronLeft、chevronRight、flip |
+| `<Icon name="paw" />` | 線條圖示：paw、home、cat、book、info、user、arrow、search、clear、chevronDown、chevronLeft、chevronRight、flip、eye、eyeOff |
 | `<CatScene breeds={breeds} />` | 貓咪房間（首頁、品種頁共用） |
 | `<BreedCard breed={b} />` | 品種卡片（含收藏按鈕） |
 | `<BreedFilter … />` | 品種篩選列 |
