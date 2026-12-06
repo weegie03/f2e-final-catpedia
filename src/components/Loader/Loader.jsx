@@ -1,8 +1,10 @@
-// 載入動畫：只有「這個分頁第一次進站」播放 3 秒，Loading… 上方小黑貓來回跳
-// 可以按「跳過」或 Esc 提早結束；偏好減少動態的使用者不播放
+// 載入動畫：只有「這個瀏覽器第一次進站」播放 3 秒，Loading… 上方小黑貓來回跳
+// 可以按「跳過」或 Esc 提早結束；偏好減少動態的使用者不播放（判斷寫在 store/uiSlice.js）
+// 播完會通知 Redux（ui.intro = 'done'），首頁導覽等它播完才出現
 import { useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useI18n } from '../../i18n/useI18n';
-import { session, reduceMotion } from '../../utils/storage';
+import { finishIntro } from '../../store/uiSlice';
 import styles from './Loader.module.css';
 
 const INTRO_MS = 3000;
@@ -29,13 +31,13 @@ function LeapingCat() {
 
 export default function Loader() {
   const { t } = useI18n();
-  const [phase, setPhase] = useState(() =>
-    (!session.get('catpedia-intro-played') && !reduceMotion() ? 'show' : 'gone'));
+  const dispatch = useDispatch();
+  const playing = useSelector((state) => state.ui.intro === 'playing');
+  const [phase, setPhase] = useState(() => (playing ? 'show' : 'gone'));
   const skipRef = useRef(null);
 
   useEffect(() => {
     if (phase !== 'show') return undefined;
-    session.set('catpedia-intro-played', true);
     document.documentElement.classList.add('is-loading'); // 載入中先不能捲動
     skipRef.current?.focus({ preventScroll: true });
 
@@ -56,6 +58,10 @@ export default function Loader() {
     const timer = setTimeout(() => setPhase('gone'), 600);
     return () => clearTimeout(timer);
   }, [phase]);
+
+  useEffect(() => {
+    if (phase === 'gone' && playing) dispatch(finishIntro());
+  }, [phase, playing, dispatch]);
 
   if (phase === 'gone') return null;
 

@@ -1,0 +1,84 @@
+/* 導覽提示框：深色手繪對話框，指向亮起的元件 */
+.bubble {
+  position: absolute;
+  z-index: 2;
+  width: min(300px, calc(100vw - 48px));
+  padding: 16px 18px;
+  color: var(--text-on-accent);
+  text-align: left;
+  background: var(--text-primary);
+  border: var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-accent);
+}
+/* 指向元件的小三角形 */
+.bubble::before {
+  content: "";
+  position: absolute;
+  width: 14px; height: 14px;
+  background: var(--text-primary);
+  transform: rotate(45deg);
+}
+.below { top: calc(100% + 16px); left: 0; }
+.below::before { top: -7px; left: 32px; }
+.above { bottom: calc(100% + 16px); left: 0; }
+.above::before { bottom: -7px; left: 32px; }
+.aboveRight { bottom: calc(100% + 16px); right: 0; }
+.aboveRight::before { bottom: -7px; right: 32px; }
+/* 搜尋區右邊（電腦、平板：房間右半邊比較空）；手機改到下方 */
+.right { top: 24px; left: calc(100% + 16px); }
+.right::before { top: 24px; left: -7px; }
+@media (max-width: 767px) {
+  .right { top: calc(100% + 16px); left: 0; }
+  .right::before { top: -7px; left: 32px; }
+}
+
+.step { color: var(--surface-inset); }
+.text { font-size: var(--fs-sub); line-height: 1.4; }
+.hint { color: var(--surface-inset); }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+.actions :global(.text-btn) { color: var(--text-on-accent); }
+.actions :global(.btn) {
+  color: var(--text-primary);
+  background: var(--surface-paper);
+}
+
+/* 暫停時的「繼續導覽」：左下角（右下角是回頂部按鈕） */
+.resume {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow);
+}
+.resumeBtn,
+.close {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: var(--fs-body);
+  color: var(--text-primary);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-btn);
+  transition: background-color .15s var(--ease);
+}
+.close { padding: 0 10px; border-left: 1.5px dashed var(--rule); border-radius: 0 var(--radius-btn) var(--radius-btn) 0; }
+.close svg { width: 20px; height: 20px; }
+.resumeBtn:hover,
+.close:hover { background: var(--surface-inset); }
+.resumeBtn:active,
+.close:active { background: var(--bg-alt); }

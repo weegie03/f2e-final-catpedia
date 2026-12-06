@@ -1,4 +1,4 @@
-// 毛玻璃浮動導覽列：Logo、主選單、中 / EN 切換、手機漢堡選單
+// 毛玻璃浮動導覽列：Logo、主選單、放大鏡搜尋、中 / EN 切換、手機漢堡選單
 // 登入後「登入」會變成會員名稱，並連到「我的貓窩」
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
@@ -8,6 +8,7 @@ import { useI18n } from '../../i18n/useI18n';
 import { toggleLang } from '../../store/uiSlice';
 import { selectUser } from '../../store/authSlice';
 import { NAV_ITEMS } from './navItems';
+import NavSearch from './NavSearch';
 import styles from './Header.module.css';
 
 export default function Header() {
@@ -77,6 +78,7 @@ export default function Header() {
           </nav>
 
           <div className={styles.tools}>
+            <NavSearch />
             <button
               className={styles.lang}
               type="button"

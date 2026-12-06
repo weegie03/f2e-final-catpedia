@@ -1,18 +1,12 @@
 // 關於 /about（從 legacy/about.html、legacy/css/about.css 移植）
-// 網站介紹、四步驟使用教學、參考內容與設計參考
-import { Link } from 'react-router-dom';
+// 網站介紹與主軸（首頁功能改由首頁的三步驟導覽介紹，這裡可以重新看一次）、參考內容與設計參考
+import { Link, useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 import Reveal from '../../components/Reveal/Reveal';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { Html, useI18n } from '../../i18n/useI18n';
+import { tourRestart } from '../../store/uiSlice';
 import styles from './AboutPage.module.css';
-
-// 使用教學的四個步驟（s1 的說明文字裡有 #eye 標籤，所以用 <Html>）
-const STEPS = [
-  { title: 'about.s1t', text: 'about.s1', html: true },
-  { title: 'about.s2t', text: 'about.s2' },
-  { title: 'about.s3t', text: 'about.s3' },
-  { title: 'about.s4t', text: 'about.s4' },
-];
 
 // 配色色票：只放 CSS 變數，色碼只是滑鼠提示文字
 const SWATCHES = [
@@ -39,6 +33,14 @@ function ExternalLink({ href, children }) {
 export default function AboutPage() {
   usePageTitle('about.pageTitle');
   const { t } = useI18n();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  // 重新看一次首頁的三步驟導覽
+  const replayTour = () => {
+    dispatch(tourRestart());
+    navigate('/');
+  };
 
   return (
     <>
@@ -54,25 +56,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 使用教學 */}
-      <section className="section" aria-labelledby="guideTitle">
+      {/* 網站主軸 */}
+      <section className="section" aria-labelledby="missionTitle">
         <div className="container">
-          <Reveal as="header" className="section-head">
-            <span className="eyebrow">How to use</span>
-            <h2 id="guideTitle">{t('about.guideTitle')}</h2>
-          </Reveal>
-          <ol className={styles.guide}>
-            {STEPS.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 0.08} className={`sketch-card ${styles.step}`}>
-                <span className={styles.num} aria-hidden="true">{i + 1}</span>
-                <h3 className={styles.stepTitle}>{t(s.title)}</h3>
-                {s.html ? <Html as="p" k={s.text} /> : <p>{t(s.text)}</p>}
-              </Reveal>
-            ))}
-          </ol>
-          <Reveal className={styles.cta}>
-            <Link className="btn" to="/">{t('about.ctaSearch')}</Link>
-            <Link className="btn btn--paper" to="/knowledge">{t('about.ctaKn')}</Link>
+          <Reveal className={`sketch-card ${styles.mission}`}>
+            <span className="eyebrow">Our idea</span>
+            <h2 id="missionTitle">{t('about.missionTitle')}</h2>
+            <p className={styles.missionText}>{t('about.mission')}</p>
+            <p className={styles.missionNote}>{t('about.tourNote')}</p>
+            <button type="button" className="btn btn--paper" onClick={replayTour}>{t('about.replayTour')}</button>
           </Reveal>
         </div>
       </section>
