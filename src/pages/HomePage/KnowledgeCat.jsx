@@ -1,66 +1,71 @@
-// 首頁冷知識：一隻側面的手繪貓，四條引線標出眼睛、花紋、毛色、體型，點了進冷知識頁的那個分類
-// 引線畫在 SVG 裡，標籤是真的連結（可以 Tab、Enter），用百分比疊在 SVG 上同一個位置
+// 首頁冷知識：一張側身虎斑貓的去背照片，四條引線標出眼睛、花紋、毛色、體型，點了進冷知識頁的那個分類
+// 照片、引線（SVG）、標籤（真的連結，可以 Tab、Enter）疊在同一個固定比例的框裡，縮放時一起變大變小
 // 滑鼠移到（或 Tab 到）標籤上：標籤放大、那條引線變實線、貓身上的點變大，看得出是指哪裡
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/useI18n';
+import { asset } from '../../utils/storage';
 import { knowledgeUrl } from './searchIndex';
 import styles from './KnowledgeCat.module.css';
 
-// x、y 是 SVG 座標（viewBox 400 × 240）：label 是標籤中心，to 是引線指到的貓身上位置
+// 整個框的座標是 1000 × 760（跟 SVG 的 viewBox 一樣）
+// 照片（1000 × 798）縮成 760 寬，放在 (120, 40)，四周留空間給標籤
+const BOX = { w: 1000, h: 760 };
+// label 是標籤中心，to 是引線指到照片上的位置（換照片時改這裡）
 const PARTS = [
-  { key: 'eye', category: 'eye_features', label: [40, 40], to: [98, 92] },
-  { key: 'pattern', category: 'fur_pattern', label: [250, 24], to: [222, 94] },
-  { key: 'color', category: 'coat_color', label: [95, 214], to: [180, 140] },
-  { key: 'body', category: 'body_shape', label: [330, 214], to: [272, 172] },
+  { key: 'body', category: 'body_shape', label: [100, 170], to: [257, 329] },
+  { key: 'color', category: 'coat_color', label: [520, 90], to: [614, 291] }, // 貓背上方的空白處，不蓋到照片
+  { key: 'eye', category: 'eye_features', label: [950, 340], to: [844, 146] }, // 胸口右邊的空白處，手機上才不會蓋住臉
+  { key: 'pattern', category: 'fur_pattern', label: [440, 715], to: [454, 380] },
 ];
 
-const ink = 'var(--text-primary)';
-const paper = 'var(--surface-paper)';
-
-function SideCat({ active }) {
+function Leads({ active }) {
   return (
-    <svg viewBox="0 0 400 240" className={styles.art} aria-hidden="true">
-      {/* 引線 */}
+    <svg viewBox={`0 0 ${BOX.w} ${BOX.h}`} className={styles.leads} aria-hidden="true">
+      {/* 底下先畫一條米白粗線，虛線疊在深色的毛上才看得清楚 */}
+      <g stroke="var(--surface-paper)" strokeWidth="7" strokeLinecap="round" fill="none" opacity=".85">
+        {PARTS.map((p) => <line key={p.key} x1={p.label[0]} y1={p.label[1]} x2={p.to[0]} y2={p.to[1]} />)}
+      </g>
       <g stroke="var(--accent-primary)" fill="none">
         {PARTS.map((p) => (
           <line key={p.key} className={`${styles.lead} ${active === p.key ? styles.isActive : ''}`} x1={p.label[0]} y1={p.label[1]} x2={p.to[0]} y2={p.to[1]} />
         ))}
       </g>
       {PARTS.map((p) => (
-        <circle key={p.key} className={`${styles.dot} ${active === p.key ? styles.isActive : ''}`} cx={p.to[0]} cy={p.to[1]} r="4" fill="var(--accent-primary)" />
+        <circle
+          key={p.key}
+          className={`${styles.dot} ${active === p.key ? styles.isActive : ''}`}
+          cx={p.to[0]}
+          cy={p.to[1]}
+          r="9"
+          fill="var(--accent-primary)"
+          stroke="var(--surface-paper)"
+          strokeWidth="3"
+        />
       ))}
-
-      <g stroke={ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M296 120 C340 112 348 64 372 54" fill="none" strokeWidth="9" />
-        <path d="M296 120 C340 112 348 64 372 54" fill="none" stroke={paper} strokeWidth="4" />
-        {[142, 166, 250, 272].map((x) => <rect key={x} x={x} y="138" width="17" height="54" rx="7" fill={paper} />)}
-        <ellipse cx="210" cy="122" rx="92" ry="36" fill={paper} />
-        <ellipse cx="200" cy="140" rx="48" ry="12" fill="var(--surface-inset)" stroke="none" />
-        <g stroke="var(--accent-secondary)" strokeWidth="4" fill="none">
-          <path d="M196 90 q7 10 0 20" /><path d="M220 88 q7 10 0 20" /><path d="M244 90 q7 10 0 20" />
-        </g>
-        <path d="M86 78 L82 46 L106 64 Z" fill={paper} />
-        <path d="M120 62 L138 44 L141 76 Z" fill={paper} />
-        <circle cx="112" cy="96" r="34" fill={paper} />
-      </g>
-      <ellipse cx="98" cy="92" rx="4.5" ry="6.5" fill={ink} />
-      <ellipse cx="122" cy="92" rx="4.5" ry="6.5" fill={ink} />
-      <path d="M106 104 l4 4 l4 -4 z" fill="var(--accent-primary)" />
-      <path d="M94 108 l-24 -4 M94 112 l-22 4" stroke={ink} strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
+
+const pct = (v, total) => `${(v / total) * 100}%`;
 
 export default function KnowledgeCat() {
   const { t } = useI18n();
   const [active, setActive] = useState(null);
   return (
     <div className={styles.wrap}>
-      <SideCat active={active} />
+      <img
+        className={styles.photo}
+        src={asset('assets/images/knowledge-cat.webp')}
+        alt={t('home.partsAlt')}
+        width="1000"
+        height="798"
+        loading="lazy"
+      />
+      <Leads active={active} />
       <ul className={styles.labels} aria-label={t('home.partsLabel')}>
         {PARTS.map((p) => (
-          <li key={p.key} style={{ '--x': `${(p.label[0] / 400) * 100}%`, '--y': `${(p.label[1] / 240) * 100}%` }}>
+          <li key={p.key} style={{ '--x': pct(p.label[0], BOX.w), '--y': pct(p.label[1], BOX.h) }}>
             <Link
               className={`tag ${styles.label}`}
               to={knowledgeUrl(p.category)}
@@ -68,7 +73,9 @@ export default function KnowledgeCat() {
               onMouseLeave={() => setActive(null)}
               onFocus={() => setActive(p.key)}
               onBlur={() => setActive(null)}
-            >{t(`home.part.${p.key}`)}</Link>
+            >
+              {t(`home.part.${p.key}`)}
+            </Link>
           </li>
         ))}
       </ul>

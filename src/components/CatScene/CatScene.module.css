@@ -1,8 +1,25 @@
 /* 貓咪房間（從舊版 common.css 的「貓咪房間場景」搬過來） */
-.scene { overflow: hidden; }
+.scene {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size; /* 下面的 @container 用房間框的寬度判斷要不要顯示「左右滑動」 */
+}
 
-/* 底圖固定比例，貓咪用百分比定位，縮放時位置不會跑掉 */
-.stage { position: relative; aspect-ratio: 1376 / 768; }
+/* 房間比畫面寬時可以左右滑（像 360 度環景），捲軸藏起來 */
+.view {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.view::-webkit-scrollbar { display: none; }
+/* 用滑鼠拖曳時不要選到文字、不要觸發貓咪的 hover */
+.view.isDragging { user-select: none; }
+.view.isDragging a { pointer-events: none; }
+
+/* 底圖固定比例，貓咪用百分比定位，縮放時位置不會跑掉
+   房間最少 720px 寬：螢幕再窄也不把房間縮小，改成左右滑動 */
+.stage { position: relative; width: max(100%, 720px); aspect-ratio: 1376 / 768; }
 .stage > img { width: 100%; height: 100%; object-fit: cover; }
 
 .cat {
@@ -102,6 +119,35 @@
 }
 @keyframes tail-wag { 50% { transform: rotate(-12deg); } }
 
-@media (max-width: 767px) {
-  .cat { width: max(var(--w), 48px); }
+/* 「← 左右滑動看看整間房間 →」提示：房間框比房間窄時才出現，使用者滑過一次就淡出 */
+.panHint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 4;
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 12px;
+  color: var(--text-on-accent);
+  background: color-mix(in srgb, var(--text-primary) 85%, transparent);
+  border-radius: var(--radius-btn);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity .3s var(--ease);
+  animation: pan-nudge 1.6s ease-in-out 3;
+}
+.panHint svg { width: 18px; height: 18px; }
+.panHint.isHidden { opacity: 0; animation: none; }
+@container (max-width: 719px) {
+  .panHint { display: inline-flex; }
+}
+@keyframes pan-nudge {
+  0%, 100% { transform: translateX(-50%); }
+  25% { transform: translateX(calc(-50% - 8px)); }
+  75% { transform: translateX(calc(-50% + 8px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panHint { animation: none; }
 }

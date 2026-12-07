@@ -1,16 +1,27 @@
-/* 看圖認識貓：SVG 和標籤疊在同一個固定比例的框裡，縮放時標籤會跟著引線走 */
+/* 看圖認識貓：照片、引線、標籤疊在同一個固定比例（1000 × 760）的框裡，縮放時標籤會跟著引線走 */
 .wrap {
   position: relative;
-  aspect-ratio: 400 / 240;
+  aspect-ratio: 1000 / 760;
   width: 100%;
-  max-width: 780px;
+  max-width: 860px;
   margin-inline: auto;
 }
-.art { width: 100%; height: 100%; }
+/* 照片在框裡的位置：x 120、y 40、寬 760（跟 KnowledgeCat.jsx 的 PARTS 座標對應） */
+.photo {
+  position: absolute;
+  left: 12%;
+  top: calc(40 / 760 * 100%);
+  width: 76%;
+  height: auto;
+  filter: drop-shadow(4px 4px 0 var(--rule)); /* 跟貓咪房間的貓一樣的硬邊陰影 */
+  pointer-events: none;
+  user-select: none;
+}
+.leads { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 .labels li {
   position: absolute;
-  left: var(--x);
+  left: clamp(48px, var(--x), calc(100% - 48px)); /* 窄螢幕時標籤不要超出框 */
   top: var(--y);
   transform: translate(-50%, -50%);
 }
@@ -28,8 +39,8 @@
 .label:focus-visible { transform: scale(1.12); }
 
 /* 引線：平常是虛線；對到的那條變實線、變粗 */
-.lead { stroke-width: 2; stroke-dasharray: 5 5; transition: stroke-width .15s; }
-.lead.isActive { stroke-width: 3.5; stroke-dasharray: none; }
+.lead { stroke-width: 3; stroke-dasharray: 10 8; stroke-linecap: round; transition: stroke-width .15s; }
+.lead.isActive { stroke-width: 5; stroke-dasharray: none; }
 .dot { transform-box: fill-box; transform-origin: center; transition: transform .15s var(--ease); }
 .dot.isActive { transform: scale(2); }
 
