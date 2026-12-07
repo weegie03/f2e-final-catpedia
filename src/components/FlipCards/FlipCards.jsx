@@ -39,17 +39,15 @@ export default function FlipCards({ items, targetId }) {
 
   return (
     <>
-      {!compact && (
-        <div className={styles.toolbar}>
-          <p aria-live="polite">
-            <Html k="kn.progress" vars={{ a: flipped.length, b: items.length }} className={styles.progress} />
-            {allOpen && t('kn.done')}
-          </p>
-          <button type="button" className="btn btn--paper" onClick={flipAll}>
-            {t(allOpen ? 'kn.closeAll' : 'kn.flipAll')}
-          </button>
-        </div>
-      )}
+      <div className={styles.toolbar}>
+        <p aria-live="polite">
+          <Html k="kn.progress" vars={{ a: flipped.length, b: items.length }} className={styles.progress} />
+          {allOpen && t('kn.done')}
+        </p>
+        <button type="button" className="btn btn--paper" onClick={flipAll}>
+          {t(allOpen ? 'kn.closeAll' : 'kn.flipAll')}
+        </button>
+      </div>
 
       <motion.ul
         className={styles.cards}
