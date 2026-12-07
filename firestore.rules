@@ -1,13 +1,41 @@
 rules_version = '2';
-// Firestore 安全規則：每個會員只能讀寫自己的資料
+// Firestore 安全規則
 // 使用方式：Firebase 主控台 → Firestore Database → 規則 → 貼上這份 → 發布
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // 會員自己的資料（收藏、遊戲紀錄）：只能讀寫自己的
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
       match /gameRecords/{recordId} {
         allow read, write: if request.auth != null && request.auth.uid == uid;
       }
+    }
+
+    // 貓咪聊天室：大家都能看；登入才能發文、按肉球；只能刪自己的貼文
+    match /posts/{postId} {
+      allow read: if true;
+
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'breed', 'paws', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 300
+        && (request.resource.data.breed == null
+            || (request.resource.data.breed is string && request.resource.data.breed.size() <= 40))
+        && request.resource.data.paws == []
+        && request.resource.data.createdAt == request.time;
+
+      // 按肉球：只能改 paws，而且只能加上或拿掉自己的 uid
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paws'])
+        && (
+          request.resource.data.paws.toSet().difference(resource.data.paws.toSet()) == [request.auth.uid].toSet()
+          || resource.data.paws.toSet().difference(request.resource.data.paws.toSet()) == [request.auth.uid].toSet()
+        );
+
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
     }
   }
 }

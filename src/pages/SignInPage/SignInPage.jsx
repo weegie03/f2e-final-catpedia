@@ -20,6 +20,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PERKS = [
   { key: 'signin.perkFav', icon: 'paw' },
   { key: 'signin.perkGame', icon: 'cat' },
+  { key: 'signin.perkChat', icon: 'chat' },
   { key: 'signin.perkNest', icon: 'home' },
 ];
 

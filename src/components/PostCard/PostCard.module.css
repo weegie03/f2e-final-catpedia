@@ -1,0 +1,58 @@
+/* 聊天室的貼文卡片 */
+.card {
+  display: grid;
+  gap: 8px;
+  padding: 16px 20px;
+}
+
+.head { display: flex; align-items: center; gap: 12px; }
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: var(--text-primary);
+  background: var(--surface-inset);
+  border-radius: var(--radius-round);
+}
+.avatar svg { width: 26px; height: 26px; }
+.who { display: grid; min-width: 0; line-height: 1.3; }
+.who strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who time { color: var(--text-secondary); }
+.breedTag { margin-left: auto; flex: none; text-decoration: none; }
+
+/* 使用者輸入的內容：保留換行，長網址也要能斷行 */
+.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* 肉球按鈕：按過的變成實心深色 */
+.paw {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--text-primary);
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow);
+  transition: background-color .15s, color .15s, transform .15s var(--ease), box-shadow .15s var(--ease);
+}
+.paw svg { width: 22px; height: 22px; }
+.paw:hover,
+.paw:focus-visible { background: var(--surface-inset); transform: translate(-2px, -2px); box-shadow: var(--shadow-hover); }
+.paw.isOn { color: var(--text-on-accent); background: var(--accent-primary); }
+.paw.isOn:hover,
+.paw.isOn:focus-visible { background: var(--text-primary); }
+
+.confirm { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.danger { font-weight: 700; }
+
+@media (max-width: 767px) {
+  .card { padding: 14px 16px; }
+  .head { flex-wrap: wrap; }
+}

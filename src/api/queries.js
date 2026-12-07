@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { asset } from '../utils/storage';
 import { authService } from './auth';
 import { userData } from './userData';
+import { community } from './community';
 import { setUser, clearUser, selectUser } from '../store/authSlice';
 
 const fetchJSON = async (path) => {
@@ -110,5 +111,64 @@ export const useSaveGameRecord = () => {
   return useMutation({
     mutationFn: (record) => (user ? userData.addGameRecord(user, record) : Promise.resolve(null)),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['gameRecords'] }),
+  });
+};
+
+/* ---------- 貓咪聊天室 ---------- */
+// 最新的貼文（大家都看得到，沒登入也能讀）；要篩品種用 select：
+//   usePosts((posts) => posts.filter((p) => p.breed === 'ragdoll'))
+export const usePosts = (select) => useQuery({
+  queryKey: ['posts'],
+  queryFn: () => community.getPosts(),
+  staleTime: 30 * 1000,
+  select,
+});
+
+// 發文：成功後重新讀一次貼文列表
+//   createPost.mutate({ text, breed })
+export const useCreatePost = () => {
+  const user = useSelector(selectUser);
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (post) => community.addPost(user, post),
+    onSuccess: (saved) => queryClient.setQueryData(['posts'], (old = []) => [saved, ...old]),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['posts'] }),
+  });
+};
+
+// 刪除自己的貼文：先從畫面拿掉（卡片滑走補位），失敗再還原
+export const useDeletePost = () => {
+  const user = useSelector(selectUser);
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id) => community.deletePost(user, id),
+    onMutate: async (id) => {
+      await queryClient.cancelQueries({ queryKey: ['posts'] });
+      const previous = queryClient.getQueryData(['posts']);
+      queryClient.setQueryData(['posts'], (old = []) => old.filter((p) => p.id !== id));
+      return { previous };
+    },
+    onError: (_err, _id, context) => queryClient.setQueryData(['posts'], context?.previous),
+  });
+};
+
+// 按肉球：按下去數字馬上變，失敗再還原
+//   togglePaw.mutate({ id, on: true })
+export const useTogglePaw = () => {
+  const user = useSelector(selectUser);
+  const queryClient = useQueryClient();
+  const me = user?.uid || user?.email;
+  return useMutation({
+    mutationFn: ({ id, on }) => community.setPaw(user, id, on),
+    onMutate: async ({ id, on }) => {
+      await queryClient.cancelQueries({ queryKey: ['posts'] });
+      const previous = queryClient.getQueryData(['posts']);
+      queryClient.setQueryData(['posts'], (old = []) => old.map((p) => (p.id !== id ? p : {
+        ...p,
+        paws: on ? [...new Set([...p.paws, me])] : p.paws.filter((u) => u !== me),
+      })));
+      return { previous };
+    },
+    onError: (_err, _vars, context) => queryClient.setQueryData(['posts'], context?.previous),
   });
 };

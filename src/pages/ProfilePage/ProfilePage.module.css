@@ -66,6 +66,14 @@
 }
 @media (max-width: 767px) {
   .heroInner { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .heroActions { justify-content: center; }
   .grid { grid-template-columns: 1fr; }
   .record { grid-template-columns: 1fr; justify-items: start; gap: 6px; }
 }
+
+/* 會員資訊右邊：進入聊天室＋登出 */
+.heroActions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btnIcon { width: 22px; height: 22px; margin-right: 6px; }
+
+/* ④ 我的貼文 */
+.posts { display: grid; gap: 16px; max-width: 800px; }

@@ -1,6 +1,6 @@
 // 翻牌小測驗：點卡片翻面、全部翻開 / 蓋回、已翻開進度
 // 父元件用 key={分類 id} 放這個元件，換分類時翻牌狀態會自動清空
-// 冷知識頁、首頁共用；首頁用 compact（不顯示工具列、卡片小一點）
+// 冷知識頁的翻牌測驗
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Icon from '../Icon/Icon';
@@ -8,7 +8,7 @@ import { Html, useI18n } from '../../i18n/useI18n';
 import { reduceMotion } from '../../utils/storage';
 import styles from './FlipCards.module.css';
 
-export default function FlipCards({ items, targetId, compact = false }) {
+export default function FlipCards({ items, targetId }) {
   const { t, L } = useI18n();
   // 從搜尋結果跳過來（網址有 card=）時，那張卡一開始就翻開
   const [flipped, setFlipped] = useState(() => (targetId ? [targetId] : []));
@@ -39,20 +39,18 @@ export default function FlipCards({ items, targetId, compact = false }) {
 
   return (
     <>
-      {!compact && (
-        <div className={styles.toolbar}>
-          <p aria-live="polite">
-            <Html k="kn.progress" vars={{ a: flipped.length, b: items.length }} className={styles.progress} />
-            {allOpen && t('kn.done')}
-          </p>
-          <button type="button" className="btn btn--paper" onClick={flipAll}>
-            {t(allOpen ? 'kn.closeAll' : 'kn.flipAll')}
-          </button>
-        </div>
-      )}
+      <div className={styles.toolbar}>
+        <p aria-live="polite">
+          <Html k="kn.progress" vars={{ a: flipped.length, b: items.length }} className={styles.progress} />
+          {allOpen && t('kn.done')}
+        </p>
+        <button type="button" className="btn btn--paper" onClick={flipAll}>
+          {t(allOpen ? 'kn.closeAll' : 'kn.flipAll')}
+        </button>
+      </div>
 
       <motion.ul
-        className={`${styles.cards} ${compact ? styles.compact : ''}`}
+        className={styles.cards}
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: [0.22, 0.9, 0.3, 1] }}

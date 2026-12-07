@@ -3,7 +3,7 @@
   position: relative;
   aspect-ratio: 400 / 240;
   width: 100%;
-  max-width: 520px;
+  max-width: 780px;
   margin-inline: auto;
 }
 .art { width: 100%; height: 100%; }
@@ -15,9 +15,24 @@
   transform: translate(-50%, -50%);
 }
 .label {
-  min-height: 44px;
-  padding-inline: 18px;
+  min-height: 48px;
+  padding-inline: 22px;
+  font-size: var(--fs-sub);
   background: var(--surface-paper);
   text-decoration: none;
   white-space: nowrap;
+}
+.labels li:has(.label:hover),
+.labels li:has(.label:focus-visible) { z-index: 1; }
+.label:hover,
+.label:focus-visible { transform: scale(1.12); }
+
+/* 引線：平常是虛線；對到的那條變實線、變粗 */
+.lead { stroke-width: 2; stroke-dasharray: 5 5; transition: stroke-width .15s; }
+.lead.isActive { stroke-width: 3.5; stroke-dasharray: none; }
+.dot { transform-box: fill-box; transform-origin: center; transition: transform .15s var(--ease); }
+.dot.isActive { transform: scale(2); }
+
+@media (max-width: 767px) {
+  .label { min-height: 44px; padding-inline: 14px; font-size: var(--fs-body); }
 }

@@ -1,5 +1,7 @@
 // 首頁冷知識：一隻側面的手繪貓，四條引線標出眼睛、花紋、毛色、體型，點了進冷知識頁的那個分類
 // 引線畫在 SVG 裡，標籤是真的連結（可以 Tab、Enter），用百分比疊在 SVG 上同一個位置
+// 滑鼠移到（或 Tab 到）標籤上：標籤放大、那條引線變實線、貓身上的點變大，看得出是指哪裡
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/useI18n';
 import { knowledgeUrl } from './searchIndex';
@@ -16,14 +18,18 @@ const PARTS = [
 const ink = 'var(--text-primary)';
 const paper = 'var(--surface-paper)';
 
-function SideCat() {
+function SideCat({ active }) {
   return (
     <svg viewBox="0 0 400 240" className={styles.art} aria-hidden="true">
       {/* 引線 */}
-      <g stroke="var(--accent-primary)" strokeWidth="2" strokeDasharray="5 5" fill="none">
-        {PARTS.map((p) => <line key={p.key} x1={p.label[0]} y1={p.label[1]} x2={p.to[0]} y2={p.to[1]} />)}
+      <g stroke="var(--accent-primary)" fill="none">
+        {PARTS.map((p) => (
+          <line key={p.key} className={`${styles.lead} ${active === p.key ? styles.isActive : ''}`} x1={p.label[0]} y1={p.label[1]} x2={p.to[0]} y2={p.to[1]} />
+        ))}
       </g>
-      {PARTS.map((p) => <circle key={p.key} cx={p.to[0]} cy={p.to[1]} r="4" fill="var(--accent-primary)" />)}
+      {PARTS.map((p) => (
+        <circle key={p.key} className={`${styles.dot} ${active === p.key ? styles.isActive : ''}`} cx={p.to[0]} cy={p.to[1]} r="4" fill="var(--accent-primary)" />
+      ))}
 
       <g stroke={ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M296 120 C340 112 348 64 372 54" fill="none" strokeWidth="9" />
@@ -48,13 +54,21 @@ function SideCat() {
 
 export default function KnowledgeCat() {
   const { t } = useI18n();
+  const [active, setActive] = useState(null);
   return (
     <div className={styles.wrap}>
-      <SideCat />
+      <SideCat active={active} />
       <ul className={styles.labels} aria-label={t('home.partsLabel')}>
         {PARTS.map((p) => (
           <li key={p.key} style={{ '--x': `${(p.label[0] / 400) * 100}%`, '--y': `${(p.label[1] / 240) * 100}%` }}>
-            <Link className={`tag ${styles.label}`} to={knowledgeUrl(p.category)}>{t(`home.part.${p.key}`)}</Link>
+            <Link
+              className={`tag ${styles.label}`}
+              to={knowledgeUrl(p.category)}
+              onMouseEnter={() => setActive(p.key)}
+              onMouseLeave={() => setActive(null)}
+              onFocus={() => setActive(p.key)}
+              onBlur={() => setActive(null)}
+            >{t(`home.part.${p.key}`)}</Link>
           </li>
         ))}
       </ul>

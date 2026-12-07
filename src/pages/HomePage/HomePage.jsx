@@ -1,9 +1,8 @@
 // 首頁 /：給還不認識貓的人一間可以逛的貓咪房間
 // ① 貓咪房間主視覺（搜尋、標籤、逛逛貓咪房間、了解更多；第一次進站有三步驟導覽）
-// ② 貓咪冷知識（看圖認識貓＋三張翻牌題）③ 貓咪品種輪播；區塊之間用 InkGap 引導線連起來
-import { useCallback, useMemo, useRef } from 'react';
+// ② 貓咪冷知識（看圖認識貓：點部位進冷知識頁）③ 貓咪品種輪播；區塊之間用 InkGap 引導線連起來
+import { useCallback, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import FlipCards from '../../components/FlipCards/FlipCards';
 import InkGap from '../../components/InkGap/InkGap';
 import Reveal from '../../components/Reveal/Reveal';
 import { useBreeds, useKnowledge } from '../../api/queries';
@@ -14,9 +13,6 @@ import HeroRoom from './HeroRoom';
 import KnowledgeCat from './KnowledgeCat';
 import RoomCarousel from './RoomCarousel';
 import styles from './HomePage.module.css';
-
-// 首頁的三張翻牌題：毛色、花紋、眼睛各抽第一題
-const QUIZ_CATEGORIES = ['coat_color', 'fur_pattern', 'eye_features'];
 
 export default function HomePage() {
   usePageTitle('home.title');
@@ -30,10 +26,6 @@ export default function HomePage() {
   const knowledge = knowledgeQuery.data;
   const ready = breeds.length > 0 && Boolean(knowledge);
   const failed = breedsQuery.isError || knowledgeQuery.isError;
-
-  const quizItems = useMemo(() => (knowledge
-    ? QUIZ_CATEGORIES.map((c) => knowledge.items.find((it) => it.category === c)).filter(Boolean)
-    : []), [knowledge]);
 
   // HashRouter 的網址 # 是路由用的，所以「了解更多」用按鈕捲動，不用 href="#knowledge"
   const scrollToKnowledge = useCallback(() => {
@@ -63,15 +55,10 @@ export default function HomePage() {
             <Html as="h2" id="featureTitle" k="feature.title" />
             <p>{t('feature.desc')}</p>
           </Reveal>
-          {knowledge ? (
-            <div className={styles.knGrid}>
-              <Reveal><KnowledgeCat /></Reveal>
-              <Reveal delay={0.1} className={styles.quiz}>
-                <FlipCards items={quizItems} compact />
-                <Link className={`text-btn ${styles.quizMore}`} to="/knowledge">{t('home.flipMore')}</Link>
-              </Reveal>
-            </div>
-          ) : stateMsg}
+          <Reveal className={styles.knBody}>
+            <KnowledgeCat />
+            <Link className={`text-btn ${styles.knMore}`} to="/knowledge">{t('home.knMore')}</Link>
+          </Reveal>
         </div>
       </section>
       <InkGap />
