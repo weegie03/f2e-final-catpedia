@@ -1,0 +1,15 @@
+/* 品種介紹頁底部的「貓奴們在聊」 */
+.wrap :global(.container) { display: grid; gap: 16px; }
+.wrap :global(.container) > * { width: 100%; max-width: 800px; margin-inline: auto; }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+.list { display: grid; gap: 16px; }
+.list:empty { display: none; }
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  padding: 20px;
+  background: var(--bg-alt);
+}

@@ -77,8 +77,9 @@
   left: 50%; bottom: calc(100% - 8px);
   z-index: 5;
   width: max-content;
-  max-width: 200px;
-  padding: 4px 12px;
+  padding: 0 12px;
+  line-height: 1.6;
+  white-space: nowrap; /* 長品種名不換行，名牌才不會長高、被上方切掉 */
   color: var(--text-on-accent);
   background: var(--text-primary);
   border-radius: var(--radius-btn);

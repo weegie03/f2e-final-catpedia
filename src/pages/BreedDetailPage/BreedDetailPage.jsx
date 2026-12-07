@@ -1,7 +1,9 @@
 // 品種介紹頁 /breeds/:breedId
 // ▶ 有完整介紹頁的品種（breedDetailConfigs.js 有設定）→ 用 FullBreedView 顯示完整介紹
 // ▶ 還沒有的品種 → 用 breeds.json 的資料產生基本介紹
+// ▶ 兩種頁面最下面都接「○○的貓奴們在聊」（聊天室裡標了這個品種的貼文）
 import { Link, useParams } from 'react-router-dom';
+import BreedPosts from '../../components/BreedPosts/BreedPosts';
 import CatArt from '../../components/CatArt/CatArt';
 import FavoriteButton from '../../components/FavoriteButton/FavoriteButton';
 import { useI18n } from '../../i18n/useI18n';
@@ -82,9 +84,12 @@ export default function BreedDetailPage() {
   }
 
   const fullConfig = BREED_DETAIL_CONFIGS[breedId];
-  if (fullConfig) {
-    return <FullBreedView breed={breed} breeds={breeds} config={fullConfig} />;
-  }
-
-  return <BasicBreedPage breed={breed} />;
+  return (
+    <>
+      {fullConfig
+        ? <FullBreedView breed={breed} breeds={breeds} config={fullConfig} />
+        : <BasicBreedPage breed={breed} />}
+      <BreedPosts breed={breed} breeds={breeds} />
+    </>
+  );
 }

@@ -9,6 +9,7 @@
 //   /about            關於            組員 A
 //   /signin           登入 / 註冊      組員 A
 //   /profile          我的貓窩（要登入）
+//   /community        貓咪聊天室（大家都能看，登入才能發文）
 import { lazy, Suspense } from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
@@ -20,6 +21,7 @@ import BreedDetailPage from './pages/BreedDetailPage/BreedDetailPage';
 import KnowledgePage from './pages/KnowledgePage/KnowledgePage';
 import AboutPage from './pages/AboutPage/AboutPage';
 import SignInPage from './pages/SignInPage/SignInPage';
+import CommunityPage from './pages/CommunityPage/CommunityPage';
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
 
 // 比較大、不是每個人都會用到的頁面，等到要看的時候才下載
@@ -40,6 +42,7 @@ export default function App() {
               <Route path="knowledge" element={<KnowledgePage />} />
               <Route path="about" element={<AboutPage />} />
               <Route path="signin" element={<SignInPage />} />
+              <Route path="community" element={<CommunityPage />} />
               <Route
                 path="profile"
                 element={<RequireAuth><ProfilePage /></RequireAuth>}

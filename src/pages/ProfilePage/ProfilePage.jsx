@@ -1,5 +1,5 @@
 // 我的貓窩 /profile（登入後才看得到的個人化頁面）
-// ① 會員資訊 ② 我收藏的品種 ③ 養成遊戲紀錄
+// ① 會員資訊（含進入聊天室）② 我收藏的品種 ③ 養成遊戲紀錄 ④ 我在聊天室的貼文
 // 收藏和紀錄都是後端資料（Firestore / 示範模式的 localStorage），用 react-query 讀取
 import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -7,11 +7,13 @@ import { useSelector } from 'react-redux';
 import { AnimatePresence, motion } from 'framer-motion';
 import BreedCard from '../../components/BreedCard/BreedCard';
 import CatArt from '../../components/CatArt/CatArt';
+import Icon from '../../components/Icon/Icon';
+import PostCard from '../../components/PostCard/PostCard';
 import Reveal from '../../components/Reveal/Reveal';
 import { useToast } from '../../components/Toast/ToastProvider';
 import { useI18n } from '../../i18n/useI18n';
 import { usePageTitle } from '../../hooks/usePageTitle';
-import { useBreeds, useFavorites, useGameRecords, useSignOut } from '../../api/queries';
+import { useBreeds, useFavorites, useGameRecords, usePosts, useSignOut } from '../../api/queries';
 import { isDemoMode } from '../../api/firebase';
 import { selectUser } from '../../store/authSlice';
 import { BREED_DETAIL_CONFIGS } from '../BreedDetailPage/breedDetailConfigs';
@@ -59,6 +61,36 @@ function GameRecords() {
   );
 }
 
+// ④ 我在聊天室發過的貼文（刪除時其他卡片滑動補位）
+function MyPosts({ user, breeds }) {
+  const { t } = useI18n();
+  const me = user?.uid || user?.email;
+  const { data: posts = [], isPending, isError } = usePosts();
+  const mine = posts.filter((p) => p.uid === me);
+
+  if (isPending) return <p className="state-msg">{t('profile.loading')}</p>;
+  if (isError) return <p className="state-msg" role="alert">{t('community.loadError')}</p>;
+  if (!mine.length) {
+    return (
+      <div className={`sketch-card ${styles.empty}`}>
+        <p>{t('profile.postEmpty')}</p>
+        <Link className="btn btn--paper" to="/community">{t('profile.goChat')}</Link>
+      </div>
+    );
+  }
+  return (
+    <ul className={styles.posts}>
+      <AnimatePresence mode="popLayout">
+        {mine.map((post) => (
+          <motion.li key={post.id} layout exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.18 } }}>
+            <PostCard post={post} breeds={breeds} />
+          </motion.li>
+        ))}
+      </AnimatePresence>
+    </ul>
+  );
+}
+
 export default function ProfilePage() {
   const { t } = useI18n();
   usePageTitle('profile.pageTitle');
@@ -98,9 +130,15 @@ export default function ProfilePage() {
             <p>{t('profile.desc')}</p>
             {isDemoMode && <p className={styles.muted}>{t('profile.demo')}</p>}
           </div>
-          <button type="button" className={`btn btn--paper ${signOut.isPending ? 'is-loading' : ''}`} onClick={logout}>
-            {t('profile.logout')}
-          </button>
+          <div className={styles.heroActions}>
+            <Link className="btn" to="/community">
+              <Icon name="chat" className={styles.btnIcon} />
+              {t('profile.goChat')}
+            </Link>
+            <button type="button" className={`btn btn--paper ${signOut.isPending ? 'is-loading' : ''}`} onClick={logout}>
+              {t('profile.logout')}
+            </button>
+          </div>
         </div>
       </section>
 
@@ -147,6 +185,17 @@ export default function ProfilePage() {
             <h2 id="gameTitle">{t('profile.gameTitle')}</h2>
           </header>
           <GameRecords />
+        </div>
+      </section>
+
+      {/* ④ 我的貼文 */}
+      <section className="section" aria-labelledby="postTitle">
+        <div className="container">
+          <header className={styles.head}>
+            <h2 id="postTitle">{t('profile.postTitle')}</h2>
+            <Link className="text-btn" to="/community">{t('profile.goChat')}</Link>
+          </header>
+          <MyPosts user={user} breeds={breeds} />
         </div>
       </section>
     </>
