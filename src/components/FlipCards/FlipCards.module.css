@@ -94,15 +94,3 @@
   .cards { grid-template-columns: 1fr; }
   .inner { min-height: 220px; }
 }
-
-/* 首頁用的小尺寸：三張一排、留白小一點 */
-.compact { gap: 16px; }
-.compact .inner { min-height: 220px; }
-.compact .face { gap: 8px; padding: 16px; }
-@media (max-width: 1023px) {
-  .compact { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-}
-@media (max-width: 767px) {
-  .compact { grid-template-columns: 1fr; }
-  .compact .inner { min-height: 180px; }
-}

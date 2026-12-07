@@ -1,10 +1,11 @@
 // 首頁主視覺：貓咪房間大圖，上面疊著搜尋框＋品種標籤（左上）、「逛逛貓咪房間」（左下）、「了解更多」（右下）
 // 搜尋或勾選標籤時，符合的貓在房間裡亮起來，房間下方同時列出結果（手機、螢幕閱讀器、還沒進房間的貓都看得到）
 // 第一次進站時，三個區塊依序亮起做導覽（HomeTour.jsx）
+// 搜尋區可以收成左上角的放大鏡，讓整間房間露出來，滑鼠移到貓身上看名字
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import CatArt from '../../components/CatArt/CatArt';
 import CatScene from '../../components/CatScene/CatScene';
 import Icon from '../../components/Icon/Icon';
@@ -32,6 +33,21 @@ export default function HeroRoom({ breeds, knowledge, initialQuery, onClearQuery
   const [resetKey, setResetKey] = useState(0);
   const lit = combine(searchIds, filterIds);
   const litBreeds = lit ? breeds.filter((b) => lit.includes(b.id)) : [];
+
+  // 搜尋區收起來（放大鏡）；導覽第 1 步、從 Nav 搜尋過來時一定展開
+  const [collapsed, setCollapsed] = useState(false);
+  const open = !collapsed || step === 0;
+  const toggleRef = useRef(null);
+  const inputRef = useRef(null);
+  const userToggled = useRef(false);
+  useEffect(() => { if (initialQuery) setCollapsed(false); }, [initialQuery]);
+  // 使用者按了收起／展開之後，焦點移到另一顆按鈕或搜尋框，鍵盤使用者才不會迷路
+  useEffect(() => {
+    if (!userToggled.current) return;
+    userToggled.current = false;
+    (open ? inputRef : toggleRef).current?.focus();
+  }, [open]);
+  const toggle = (next) => { userToggled.current = true; setCollapsed(next); };
 
   const searchRef = useRef(null);
   const roomBtnRef = useRef(null);
@@ -66,11 +82,61 @@ export default function HeroRoom({ breeds, knowledge, initialQuery, onClearQuery
           <CatScene breeds={breeds} highlight={lit} />
 
           <div className={`${styles.searchArea} ${step === 0 ? styles.areaSpot : ''}`}>
-            <div ref={searchRef} className={`${styles.panel} ${spot(0)}`} onFocusCapture={pauseOnSearch} onPointerDown={pauseOnSearch}>
+            {/* 收起時：左上角一顆放大鏡（有亮起的貓時顯示數字） */}
+            <AnimatePresence>
+              {!open && (
+                <motion.div
+                  key="lens"
+                  className={styles.lensRow}
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.1 } }}
+                >
+                  <button
+                    ref={toggleRef}
+                    type="button"
+                    className={styles.lens}
+                    aria-expanded="false"
+                    aria-controls="heroSearch"
+                    aria-label={t('home.searchOpen')}
+                    onClick={() => toggle(false)}
+                  >
+                    <Icon name="search" />
+                    {lit && <span className={styles.lensBadge}>{litBreeds.length}</span>}
+                  </button>
+                  <span className={styles.lensHint}>{t('home.roomHint')}</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* 展開時：霧面搜尋區。收起時只是藏起來不拆掉，輸入的字和勾的標籤都還在 */}
+            <motion.div
+              id="heroSearch"
+              ref={searchRef}
+              className={`${styles.panel} ${spot(0)}`}
+              onFocusCapture={pauseOnSearch}
+              onPointerDown={pauseOnSearch}
+              initial={false}
+              animate={open
+                ? { display: 'block', opacity: 1, scale: 1 }
+                : { opacity: 0, scale: 0.4, transitionEnd: { display: 'none' } }}
+              transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
+            >
+              <button
+                type="button"
+                className={styles.collapse}
+                aria-expanded="true"
+                aria-controls="heroSearch"
+                aria-label={t('home.searchClose')}
+                title={t('home.searchClose')}
+                onClick={() => toggle(true)}
+              >
+                <Icon name="chevronLeft" />
+              </button>
               <Html as="h1" id="heroTitle" k="search.title" className={styles.title} />
-              <SearchBox key={`s-${initialQuery}-${resetKey}`} breeds={breeds} knowledge={knowledge} initialQuery={initialQuery} onMatch={setSearchIds} />
+              <SearchBox key={`s-${initialQuery}-${resetKey}`} breeds={breeds} knowledge={knowledge} initialQuery={initialQuery} onMatch={setSearchIds} inputRef={inputRef} />
               <SuggestFilters key={`f-${resetKey}`} breeds={breeds} onMatch={setFilterIds} />
-            </div>
+            </motion.div>
             {step === 0 && <TourBubble step={0} placement="right" />}
           </div>
 

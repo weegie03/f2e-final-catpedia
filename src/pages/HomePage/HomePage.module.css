@@ -2,19 +2,9 @@
    主視覺的樣式在 HeroRoom.module.css */
 .loading { padding-top: clamp(40px, 8vw, 88px); }
 
-/* ② 冷知識：左邊看圖認識貓、右邊三張翻牌題 */
+/* ② 冷知識：一張大大的看圖認識貓，下面一個連到冷知識頁 */
 .knowledge { scroll-margin-top: var(--header-h); }
-.knGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  align-items: center;
-  gap: 32px;
-}
-.quiz { display: grid; gap: 8px; }
-.quizMore { justify-self: end; }
+.knBody { display: grid; justify-items: center; gap: 8px; }
 
 .catRoom { padding-top: 0; }
 
-@media (max-width: 1023px) {
-  .knGrid { grid-template-columns: 1fr; }
-}
