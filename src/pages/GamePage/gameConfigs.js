@@ -992,6 +992,357 @@ export const GAME_CONFIGS = {
       },
     ],
   },
+  siamese: {
+    breedId: 'siamese',
+    prefix: 'siameseGame',
+    returnTo: '/breeds/siamese',
+    babyImg: 'assets/images/siamese-baby.jpg',
+    matureImg: 'assets/images/siamese-mature.jpg',
+    stages: [
+      {
+        title: 'siameseGame.stage1Title',
+        prompt: 'siameseGame.stage1Prompt',
+        choices: [
+          {
+            label: 'siameseGame.stage1A',
+            feedback: 'siameseGame.feedback1A',
+            good: true,
+            effects: { health: 4, hunger: 18, bond: 6, happy: 5 },
+          },
+          {
+            label: 'siameseGame.stage1B',
+            feedback: 'siameseGame.feedback1B',
+            good: false,
+            effects: { health: -4, hunger: 0, bond: -18, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'siameseGame.stage2Title',
+        prompt: 'siameseGame.stage2Prompt',
+        choices: [
+          {
+            label: 'siameseGame.stage2A',
+            feedback: 'siameseGame.feedback2A',
+            good: true,
+            effects: { health: 5, hunger: 3, bond: 8, happy: 6 },
+          },
+          {
+            label: 'siameseGame.stage2B',
+            feedback: 'siameseGame.feedback2B',
+            good: false,
+            effects: { health: -15, hunger: -3, bond: -8, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'siameseGame.stage3Title',
+        prompt: 'siameseGame.stage3Prompt',
+        choices: [
+          {
+            label: 'siameseGame.stage3A',
+            feedback: 'siameseGame.feedback3A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 3, happy: 2 },
+          },
+          {
+            label: 'siameseGame.stage3B',
+            feedback: 'siameseGame.feedback3B',
+            good: false,
+            effects: { health: -55, hunger: 0, bond: -5, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'siameseGame.stage4Title',
+        prompt: 'siameseGame.stage4Prompt',
+        choices: [
+          {
+            label: 'siameseGame.stage4A',
+            feedback: 'siameseGame.feedback4A',
+            good: true,
+            effects: { health: 3, hunger: 16, bond: 5, happy: 3 },
+          },
+          {
+            label: 'siameseGame.stage4B',
+            feedback: 'siameseGame.feedback4B',
+            good: false,
+            effects: { health: -12, hunger: -35, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'siameseGame.stage5Title',
+        prompt: 'siameseGame.stage5Prompt',
+        choices: [
+          {
+            label: 'siameseGame.stage5A',
+            feedback: 'siameseGame.feedback5A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 2, happy: -3 },
+          },
+          {
+            label: 'siameseGame.stage5B',
+            feedback: 'siameseGame.feedback5B',
+            good: false,
+            effects: { health: -25, hunger: -45, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'siameseGame.stage6Title',
+        prompt: 'siameseGame.stage6Prompt',
+        choices: [
+          {
+            label: 'siameseGame.stage6A',
+            feedback: 'siameseGame.feedback6A',
+            good: true,
+            effects: { health: 5, hunger: 8, bond: 20, happy: 14 },
+          },
+          {
+            label: 'siameseGame.stage6B',
+            feedback: 'siameseGame.feedback6B',
+            good: false,
+            effects: { health: -5, hunger: -10, bond: -8, happy: -53 },
+          },
+        ],
+      },
+    ],
+  },
+  'russian-blue': {
+    breedId: 'russian-blue',
+    prefix: 'russianBlueGame',
+    returnTo: '/breeds/russian-blue',
+    babyImg: 'assets/images/russian-baby.jpg',
+    matureImg: 'assets/images/russian-mature.jpg',
+    stages: [
+      {
+        title: 'russianBlueGame.stage1Title',
+        prompt: 'russianBlueGame.stage1Prompt',
+        choices: [
+          {
+            label: 'russianBlueGame.stage1A',
+            feedback: 'russianBlueGame.feedback1A',
+            good: true,
+            effects: { health: 4, hunger: 18, bond: 6, happy: 5 },
+          },
+          {
+            label: 'russianBlueGame.stage1B',
+            feedback: 'russianBlueGame.feedback1B',
+            good: false,
+            effects: { health: -4, hunger: 0, bond: -18, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'russianBlueGame.stage2Title',
+        prompt: 'russianBlueGame.stage2Prompt',
+        choices: [
+          {
+            label: 'russianBlueGame.stage2A',
+            feedback: 'russianBlueGame.feedback2A',
+            good: true,
+            effects: { health: 5, hunger: 3, bond: 8, happy: 6 },
+          },
+          {
+            label: 'russianBlueGame.stage2B',
+            feedback: 'russianBlueGame.feedback2B',
+            good: false,
+            effects: { health: -15, hunger: -3, bond: -8, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'russianBlueGame.stage3Title',
+        prompt: 'russianBlueGame.stage3Prompt',
+        choices: [
+          {
+            label: 'russianBlueGame.stage3A',
+            feedback: 'russianBlueGame.feedback3A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 3, happy: 2 },
+          },
+          {
+            label: 'russianBlueGame.stage3B',
+            feedback: 'russianBlueGame.feedback3B',
+            good: false,
+            effects: { health: -55, hunger: 0, bond: -5, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'russianBlueGame.stage4Title',
+        prompt: 'russianBlueGame.stage4Prompt',
+        choices: [
+          {
+            label: 'russianBlueGame.stage4A',
+            feedback: 'russianBlueGame.feedback4A',
+            good: true,
+            effects: { health: 3, hunger: 16, bond: 5, happy: 3 },
+          },
+          {
+            label: 'russianBlueGame.stage4B',
+            feedback: 'russianBlueGame.feedback4B',
+            good: false,
+            effects: { health: -12, hunger: -35, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'russianBlueGame.stage5Title',
+        prompt: 'russianBlueGame.stage5Prompt',
+        choices: [
+          {
+            label: 'russianBlueGame.stage5A',
+            feedback: 'russianBlueGame.feedback5A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 2, happy: -3 },
+          },
+          {
+            label: 'russianBlueGame.stage5B',
+            feedback: 'russianBlueGame.feedback5B',
+            good: false,
+            effects: { health: -25, hunger: -45, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'russianBlueGame.stage6Title',
+        prompt: 'russianBlueGame.stage6Prompt',
+        choices: [
+          {
+            label: 'russianBlueGame.stage6A',
+            feedback: 'russianBlueGame.feedback6A',
+            good: true,
+            effects: { health: 5, hunger: 8, bond: 20, happy: 14 },
+          },
+          {
+            label: 'russianBlueGame.stage6B',
+            feedback: 'russianBlueGame.feedback6B',
+            good: false,
+            effects: { health: -5, hunger: -10, bond: -8, happy: -53 },
+          },
+        ],
+      },
+    ],
+  },
+  'turkish-angora': {
+    breedId: 'turkish-angora',
+    prefix: 'turkishAngoraGame',
+    returnTo: '/breeds/turkish-angora',
+    babyImg: 'assets/images/turkish-baby.jpg',
+    matureImg: 'assets/images/turkish-mature.jpg',
+    stages: [
+      {
+        title: 'turkishAngoraGame.stage1Title',
+        prompt: 'turkishAngoraGame.stage1Prompt',
+        choices: [
+          {
+            label: 'turkishAngoraGame.stage1A',
+            feedback: 'turkishAngoraGame.feedback1A',
+            good: true,
+            effects: { health: 4, hunger: 18, bond: 6, happy: 5 },
+          },
+          {
+            label: 'turkishAngoraGame.stage1B',
+            feedback: 'turkishAngoraGame.feedback1B',
+            good: false,
+            effects: { health: -4, hunger: 0, bond: -18, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'turkishAngoraGame.stage2Title',
+        prompt: 'turkishAngoraGame.stage2Prompt',
+        choices: [
+          {
+            label: 'turkishAngoraGame.stage2A',
+            feedback: 'turkishAngoraGame.feedback2A',
+            good: true,
+            effects: { health: 5, hunger: 3, bond: 8, happy: 6 },
+          },
+          {
+            label: 'turkishAngoraGame.stage2B',
+            feedback: 'turkishAngoraGame.feedback2B',
+            good: false,
+            effects: { health: -15, hunger: -3, bond: -8, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'turkishAngoraGame.stage3Title',
+        prompt: 'turkishAngoraGame.stage3Prompt',
+        choices: [
+          {
+            label: 'turkishAngoraGame.stage3A',
+            feedback: 'turkishAngoraGame.feedback3A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 3, happy: 2 },
+          },
+          {
+            label: 'turkishAngoraGame.stage3B',
+            feedback: 'turkishAngoraGame.feedback3B',
+            good: false,
+            effects: { health: -55, hunger: 0, bond: -5, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'turkishAngoraGame.stage4Title',
+        prompt: 'turkishAngoraGame.stage4Prompt',
+        choices: [
+          {
+            label: 'turkishAngoraGame.stage4A',
+            feedback: 'turkishAngoraGame.feedback4A',
+            good: true,
+            effects: { health: 3, hunger: 16, bond: 5, happy: 3 },
+          },
+          {
+            label: 'turkishAngoraGame.stage4B',
+            feedback: 'turkishAngoraGame.feedback4B',
+            good: false,
+            effects: { health: -12, hunger: -35, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'turkishAngoraGame.stage5Title',
+        prompt: 'turkishAngoraGame.stage5Prompt',
+        choices: [
+          {
+            label: 'turkishAngoraGame.stage5A',
+            feedback: 'turkishAngoraGame.feedback5A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 2, happy: -3 },
+          },
+          {
+            label: 'turkishAngoraGame.stage5B',
+            feedback: 'turkishAngoraGame.feedback5B',
+            good: false,
+            effects: { health: -25, hunger: -45, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'turkishAngoraGame.stage6Title',
+        prompt: 'turkishAngoraGame.stage6Prompt',
+        choices: [
+          {
+            label: 'turkishAngoraGame.stage6A',
+            feedback: 'turkishAngoraGame.feedback6A',
+            good: true,
+            effects: { health: 5, hunger: 8, bond: 20, happy: 14 },
+          },
+          {
+            label: 'turkishAngoraGame.stage6B',
+            feedback: 'turkishAngoraGame.feedback6B',
+            good: false,
+            effects: { health: -5, hunger: -10, bond: -8, happy: -53 },
+          },
+        ],
+      },
+    ],
+  },
 };
 
 export { STAT_KEYS, getEarlyEnding, getEnding };
