@@ -79,8 +79,12 @@ legacy/                    舊版網站（移植參考用，不要修改）
 | `/` | `pages/HomePage` | 組員 A | `legacy/index.html`、`home.css`、`home.js` | ✅ 完成（搜尋、建議標籤篩選、貓房間輪播、冷知識卡片） |
 | `/breeds` | `pages/BreedsPage` | 組員 A | `legacy/breeds.html` | ✅ 完成（篩選＋收藏＋layout 動畫） |
 | `/breeds/:breedId` | `pages/BreedDetailPage` | 組員 A | — | ✅ 完成（沒有完整頁的品種自動產生基本頁） |
-| `/breeds/ragdoll`、`british-shorthair`、`maine-coon` | `pages/BreedDetailPage/FullBreedView`（設定在 `breedDetailConfigs.js`） | 組員 B | `legacy/ragdoll.html`、`ragdoll.css`、`ragdoll.js` | ✅ 完成（毛色切換、部位介紹、分頁、迷思視窗、收藏、相似品種推薦）。待補：緬因貓照片 |
-| `/game/:breedId`（ragdoll、british-shorthair、maine-coon） | `pages/GamePage`（設定在 `gameConfigs.js`） | 組員 B | `legacy/ragdoll_game.html`、`.css`、`.js` | ✅ 完成（6 關選擇、四項數值、多種結局，結束時存紀錄到我的貓窩） |
+| `/breeds/品種id`（10 個品種有完整頁，見下方） | `pages/BreedDetailPage/FullBreedView`（設定在 `breedDetailConfigs.js`） | 組員 B | `legacy/ragdoll.html`、`ragdoll.css`、`ragdoll.js` | ✅ 完成（毛色切換、部位介紹、分頁、迷思視窗、收藏、相似品種推薦） |
+| `/game/品種id`（同樣 10 個品種） | `pages/GamePage`（設定在 `gameConfigs.js`） | 組員 B | `legacy/ragdoll_game.html`、`.css`、`.js` | ✅ 完成（6 關選擇、四項數值、多種結局，結束時存紀錄到我的貓窩） |
+
+- **有完整介紹頁＋養成遊戲的品種（10）**：`ragdoll` 布偶貓、`british-shorthair` 英國短毛貓、`maine-coon` 緬因貓、`norwegian-forest` 挪威森林貓、`bengal` 孟加拉貓、`sphynx` 無毛貓、`selkirk-rex` 塞爾凱克捲毛貓、`munchkin` 曼赤肯貓、`scottish-fold` 蘇格蘭摺耳貓、`american-shorthair` 美國短毛貓。
+- **還沒有完整頁（3，自動顯示基本頁）**：`siamese` 暹羅貓、`russian-blue` 俄羅斯藍貓、`turkish-angora` 土耳其安哥拉貓。
+- 待補：緬因貓、孟加拉貓、無毛貓的「相似品種推薦」指到網站沒有的品種（`siberian`、`abyssinian`），目前只會顯示 2 張，要換成上面清單裡有的品種 id；照片要確認來源與授權。
 | `/knowledge` | `pages/KnowledgePage` | 組員 A | `legacy/knowledge.html` | ✅ 完成（分類頁籤、文章、表格、翻牌測驗；網址記住分類） |
 | `/about` | `pages/AboutPage` | 組員 A | `legacy/about.html` | ✅ 完成 |
 | `/signin` | `pages/SignInPage` | 組員 A | `legacy/signin.html` | ✅ 功能完成，版面可再美化 |
@@ -241,6 +245,8 @@ import styles from './BreedCard.module.css';
 - 可以自由**新增**欄位；**不要刪除或改名**既有欄位。
 - 每個品種的網址固定是 `/breeds/品種id`。
 - 做好完整介紹頁時，在 `src/pages/BreedDetailPage/breedDetailConfigs.js` 加一段設定（照抄 `ragdoll` 那段改 key 和圖片），字典加上同樣前綴的文字，品種卡片會自動標成「有完整介紹」。要有養成遊戲就在 `src/pages/GamePage/gameConfigs.js` 加一段，網址是 `/game/品種id`。
+- 「相似品種推薦」（`recommendations`）的 `id` 只能用 `breeds.json` 裡有的品種，不然那張卡片不會出現。
+- 品種照片放 `public/assets/images/`，檔名用 `品種-毛色.jpg`、`品種-baby.jpg`、`品種-mature.jpg`，單張盡量 300 KB 以下；要用可以免費使用的圖（例如 Unsplash、Pexels），並記下來源。
 - 想讓牠出現在貓咪房間：加上 `"scene": { "x": 36, "y": 84, "w": 11, "image": "" }`（x、y 是貓腳底位置百分比，w 是寬度百分比，image 是 `public` 裡的圖片路徑，留空用向量貓）。
 
 ### `knowledge.json`
