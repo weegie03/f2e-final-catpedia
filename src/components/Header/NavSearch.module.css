@@ -1,0 +1,74 @@
+/* 導覽列放大鏡搜尋：輸入框平常寬度 0，hover / focus / 點開時往左展開 */
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--surface-paper);
+  border: var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-press);
+  transition: box-shadow .18s var(--ease);
+}
+.search:hover,
+.search:focus-within { box-shadow: var(--shadow); }
+
+.input {
+  width: 0;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  font-size: var(--fs-body);
+  background: transparent;
+  border: 0;
+  outline: none;
+  opacity: 0;
+  transition: width .2s var(--ease), padding .2s var(--ease), opacity .15s;
+}
+.input::placeholder { color: var(--accent-primary); opacity: 1; }
+.input::-webkit-search-cancel-button { display: none; }
+
+@media (hover: hover) {
+  .search:hover .input { width: 170px; padding-left: 14px; opacity: 1; }
+}
+.search:focus-within .input,
+.isOpen .input { width: 170px; padding-left: 14px; opacity: 1; }
+
+.btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--text-primary);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  transition: color .12s, transform .15s var(--ease);
+}
+.btn svg { width: 22px; height: 22px; }
+.btn:hover { color: var(--accent-primary); transform: rotate(-8deg); }
+.btn:active { transform: scale(.9); }
+.btn:focus-visible { outline-offset: -2px; }
+
+/* 手機：導覽列太窄，輸入框改成出現在導覽列下方的一整條 */
+@media (max-width: 767px) {
+  .search { position: static; }
+  .input,
+  .search:focus-within .input,
+  .isOpen .input {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(320px, calc(100vw - 24px));
+    height: 48px;
+    padding: 0 16px;
+    background: var(--surface-paper);
+    border: var(--line);
+    border-radius: var(--radius-btn);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+  }
+  .search:focus-within .input,
+  .isOpen .input { opacity: 1; visibility: visible; }
+}

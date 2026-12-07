@@ -1,68 +1,20 @@
-/* 首頁版面（從舊版 home.css 搬過來）
-   各區塊之間由引導線 InkGap 負責間距，所以區塊本身不加上下留白 */
-.searchHero {
-  padding-top: clamp(40px, 8vw, 88px);
-  text-align: center;
-}
-.title { margin-bottom: 16px; }
+/* 首頁版面：各區塊之間由引導線 InkGap 負責間距，所以區塊本身不加上下留白
+   主視覺的樣式在 HeroRoom.module.css */
+.loading { padding-top: clamp(40px, 8vw, 88px); }
 
-/* 了解更多：滑鼠移上去時箭頭從左邊滑出來 */
-.seeMore {
-  display: inline-flex;
+/* ② 冷知識：左邊看圖認識貓、右邊三張翻牌題 */
+.knowledge { scroll-margin-top: var(--header-h); }
+.knGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   align-items: center;
-  min-height: 44px;
-  margin-bottom: 24px;
-  padding: 4px 20px;
-  font-size: var(--fs-body);
-  color: var(--text-primary);
-  background: var(--surface-paper);
-  border: var(--line);
-  border-radius: var(--radius-btn);
-  box-shadow: var(--shadow-press);
-  transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s;
+  gap: 32px;
 }
-.seeMoreArrow {
-  display: inline-flex;
-  width: 0;
-  overflow: hidden;
-  opacity: 0;
-  transform: translateX(-10px);
-  transition: width .2s var(--ease), margin .2s var(--ease), opacity .2s, transform .2s var(--ease);
-}
-.seeMoreArrow svg { flex: none; width: 22px; height: 22px; }
-.seeMore:hover,
-.seeMore:focus-visible {
-  background: var(--surface-inset);
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow);
-}
-.seeMore:hover .seeMoreArrow,
-.seeMore:focus-visible .seeMoreArrow {
-  width: 22px;
-  margin-left: 8px;
-  opacity: 1;
-  transform: none;
-}
-.seeMore:active { transform: translate(1px, 1px); box-shadow: none; }
+.quiz { display: grid; gap: 8px; }
+.quizMore { justify-self: end; }
 
-/* ② 主視覺：外層是一張卡片，裡面的 CatScene 拿掉自己的框線和陰影，標題列接在下面 */
-.heroVisual { scroll-margin-top: 96px; }
-.heroRoom { overflow: hidden; }
-.heroRoom > :first-child { border: 0; border-radius: 0; box-shadow: none; }
-.caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
-  padding: 14px 24px;
-  background: var(--surface-paper);
-  border-top: var(--line);
-}
-.hint { color: var(--text-secondary); }
+.catRoom { padding-top: 0; }
 
-.features { padding-top: 0; }
-
-@media (max-width: 767px) {
-  .caption { padding: 10px 16px; }
+@media (max-width: 1023px) {
+  .knGrid { grid-template-columns: 1fr; }
 }

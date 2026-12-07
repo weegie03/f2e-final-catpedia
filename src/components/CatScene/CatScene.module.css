@@ -61,6 +61,35 @@
 }
 .cat:hover::after { animation: none; opacity: 0; }
 
+/* 首頁搜尋：符合的貓浮起來、名牌一直顯示、背後一圈螢光筆光圈；其他貓變淡 */
+.cat { transition: opacity .25s var(--ease), filter .25s var(--ease); }
+.isDim { opacity: .35; filter: grayscale(.6); }
+.isDim::after { animation: none; opacity: 0; }
+.isLit { z-index: 3; }
+.isLit .art { transform: translateY(-10px) scale(1.06); }
+.isLit .tip { opacity: 1; transform: translate(-50%, -10px); }
+.isLit::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  z-index: -1;
+  width: 130%;
+  aspect-ratio: 1;
+  background: var(--surface-inset);
+  border: 2px dashed var(--accent-primary);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: lit-in .35s var(--ease-bounce) both;
+}
+.isLit::after { animation-duration: 1.4s; }
+
+@keyframes lit-in { from { opacity: 0; transform: translate(-50%, -50%) scale(.4); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .isLit .art { transform: none; }
+  .isLit::before { animation: none; }
+}
+
 @keyframes scene-ping {
   0% { opacity: .9; transform: translateX(-50%) scale(.7); }
   100% { opacity: 0; transform: translateX(-50%) scale(1.5); }

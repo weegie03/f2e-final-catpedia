@@ -10,6 +10,20 @@
 .cat { width: 110px; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
+/* 登入後可以做的事：三行小清單，左邊手繪圖示 */
+.perks {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  text-align: left;
+  background: var(--bg-alt);
+  border: 1.5px dashed var(--rule);
+  border-radius: var(--radius-card);
+}
+.perk { display: flex; align-items: center; gap: 12px; line-height: 1.4; }
+.perk svg { flex: none; width: 26px; height: 26px; color: var(--accent-primary); }
+
 .form { display: grid; gap: 12px; width: 100%; margin-top: 8px; text-align: left; }
 .field { display: grid; gap: 4px; }
 .input {

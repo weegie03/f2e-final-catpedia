@@ -9,7 +9,7 @@ import { Html, useI18n } from '../../i18n/useI18n';
 import { reduceMotion } from '../../utils/storage';
 import KnowledgeTabs from './KnowledgeTabs';
 import CategoryArticle from './CategoryArticle';
-import FlipCards from './FlipCards';
+import FlipCards from '../../components/FlipCards/FlipCards';
 import styles from './KnowledgePage.module.css';
 
 export default function KnowledgePage() {

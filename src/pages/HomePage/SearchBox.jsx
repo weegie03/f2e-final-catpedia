@@ -26,15 +26,18 @@ function Highlight({ text = '', keyword }) {
   return parts;
 }
 
-export default function SearchBox({ breeds, knowledge }) {
+// initialQuery：從 Nav 搜尋帶過來的關鍵字（網址 ?q=）
+// onMatch(ids | null)：目前符合的品種 id，讓首頁把房間裡的貓點亮；沒在搜尋時回傳 null
+export default function SearchBox({ breeds, knowledge, initialQuery = '', onMatch, inputRef: outerRef }) {
   const { t, lang } = useI18n();
   const toast = useToast();
   const navigate = useNavigate();
   const formRef = useRef(null);
-  const inputRef = useRef(null);
+  const ownRef = useRef(null);
+  const inputRef = outerRef ?? ownRef;
   const listRef = useRef(null);
 
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   // 打字很快時，先更新輸入框，結果晚一點再算（取代舊版的 setTimeout 延遲）
@@ -47,6 +50,12 @@ export default function SearchBox({ breeds, knowledge }) {
 
   // 結果變了就取消選取
   useEffect(() => { setActive(-1); }, [deferred]);
+
+  // 把符合的品種告訴首頁（房間裡的貓會亮起來）
+  useEffect(() => {
+    if (!onMatch) return;
+    onMatch(deferred.trim() ? items.filter((it) => it.type === 'breed').map((it) => it.raw.id) : null);
+  }, [items, deferred, onMatch]);
 
   // 點搜尋框外面就關閉結果
   useEffect(() => {

@@ -16,6 +16,13 @@ import styles from './SignInPage.module.css';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// 登入後可以做的事（表單上方的說明）
+const PERKS = [
+  { key: 'signin.perkFav', icon: 'paw' },
+  { key: 'signin.perkGame', icon: 'cat' },
+  { key: 'signin.perkNest', icon: 'home' },
+];
+
 // 表單檢查：回傳 { 欄位: 字典 key 與變數 }，沒錯誤就是空物件
 const validate = (mode, form) => {
   const errors = {};
@@ -107,6 +114,14 @@ export default function SignInPage() {
           <CatArt look={{ color: 'var(--accent-primary)', pattern: 'tabby' }} className={styles.cat} />
           <h1>{t(mode === 'login' ? 'signin.welcome' : 'signin.signupTitle')}</h1>
           <p>{t('signin.intro')}</p>
+          <ul className={styles.perks}>
+            {PERKS.map((p) => (
+              <li key={p.key} className={styles.perk}>
+                <Icon name={p.icon} />
+                <span>{t(p.key)}</span>
+              </li>
+            ))}
+          </ul>
 
           <form className={styles.form} onSubmit={onSubmit} noValidate>
             {mode === 'signup' && (

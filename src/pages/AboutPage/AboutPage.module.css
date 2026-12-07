@@ -2,39 +2,18 @@
 .hero { padding-block: clamp(32px, 6vw, 64px) 0; text-align: center; }
 .lead { max-width: 640px; margin: 16px auto 0; }
 
-/* ---------- 使用教學 ---------- */
-.guide {
+/* ---------- 網站主軸 ---------- */
+.mission {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  justify-items: center;
+  gap: 12px;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 44px);
+  text-align: center;
 }
-.step { position: relative; padding: 36px 20px 24px; }
-.num {
-  position: absolute;
-  top: -20px; left: 16px;
-  display: grid;
-  place-items: center;
-  width: 48px; height: 48px;
-  font-size: var(--fs-sub);
-  color: var(--text-on-accent);
-  background: var(--accent-primary);
-  border: var(--line);
-  border-radius: var(--radius-round);
-  box-shadow: var(--shadow-press);
-  transition: transform .2s var(--ease);
-}
-.step:hover .num { transform: rotate(-12deg) scale(1.1); }
-.stepTitle { margin-bottom: 8px; }
-/* 說明文字裡的 #eye 標籤只是示意，不用浮起陰影 */
-.step :global(.tag) { padding: 0 8px; box-shadow: none; }
-
-.cta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 40px;
-}
+.missionText { font-size: var(--fs-sub); line-height: 1.6; }
+.missionNote { color: var(--text-secondary); }
 
 /* ---------- 參考資料 ---------- */
 .refGrid {
