@@ -78,7 +78,7 @@ export const BREED_DETAIL_CONFIGS = {
     recommendations: [
       { id: 'norwegian-forest', reasonKey: 'maineCoon.similarNorwegianForest' },
       { id: 'ragdoll', reasonKey: 'maineCoon.similarRagdoll' },
-      { id: 'siberian', reasonKey: 'maineCoon.similarSiberian' },
+      { id: 'turkish-angora', reasonKey: 'maineCoon.similarTurkishAngora' },
     ],
   },
   'norwegian-forest': {
@@ -206,7 +206,7 @@ export const BREED_DETAIL_CONFIGS = {
       { key: 'legs', titleKey: 'bengal.partLegsTitle', textKey: 'bengal.partLegsText' },
     ],
     recommendations: [
-      { id: 'abyssinian', reasonKey: 'bengal.similarAbyssinian' },
+      { id: 'russian-blue', reasonKey: 'bengal.similarRussianBlue' },
       { id: 'siamese', reasonKey: 'bengal.similarSiamese' },
       { id: 'american-shorthair', reasonKey: 'bengal.similarAmericanShorthair' },
     ],
@@ -272,7 +272,7 @@ export const BREED_DETAIL_CONFIGS = {
     ],
     recommendations: [
       { id: 'siamese', reasonKey: 'sphynx.similarSiamese' },
-      { id: 'abyssinian', reasonKey: 'sphynx.similarAbyssinian' },
+      { id: 'bengal', reasonKey: 'sphynx.similarBengal' },
       { id: 'russian-blue', reasonKey: 'sphynx.similarRussianBlue' },
     ],
   },
@@ -534,6 +534,201 @@ export const BREED_DETAIL_CONFIGS = {
       { id: 'british-shorthair', reasonKey: 'americanShorthair.similarBritishShorthair' },
       { id: 'bengal', reasonKey: 'americanShorthair.similarBengal' },
       { id: 'munchkin', reasonKey: 'americanShorthair.similarMunchkin' },
+    ],
+  },
+  siamese: {
+    prefix: 'siamese',
+    gameTo: '/game/siamese?new=1',
+    coats: [
+      {
+        id: 'seal',
+        nameKey: 'siamese.sealName',
+        visualKey: 'siamese.sealVisual',
+        img: 'assets/images/siamese-seal.jpg',
+        pos: '42',
+      },
+      {
+        id: 'blue',
+        nameKey: 'siamese.blueName',
+        visualKey: 'siamese.blueVisual',
+        img: 'assets/images/siamese-blue.jpg',
+        pos: '42',
+      },
+      {
+        id: 'chocolate',
+        nameKey: 'siamese.chocolateName',
+        visualKey: 'siamese.chocolateVisual',
+        img: 'assets/images/siamese-chocolate.jpg',
+        pos: '42',
+      },
+    ],
+    tabs: [
+      {
+        id: 'overview',
+        labelKey: 'siamese.tabOverview',
+        titleKey: 'siamese.overviewTitle',
+        itemsKey: 'siamese.overviewItems',
+      },
+      {
+        id: 'personality',
+        labelKey: 'siamese.tabPersonality',
+        titleKey: 'siamese.personalityTitle',
+        itemsKey: 'siamese.personalityItems',
+      },
+      {
+        id: 'health',
+        labelKey: 'siamese.tabHealth',
+        titleKey: 'siamese.healthTitle',
+        itemsKey: 'siamese.healthItems',
+      },
+      {
+        id: 'diet',
+        labelKey: 'siamese.tabDiet',
+        titleKey: 'siamese.dietTitle',
+        itemsKey: 'siamese.dietItems',
+      },
+    ],
+    parts: [
+      { key: 'ears', titleKey: 'siamese.partEarsTitle', textKey: 'siamese.partEarsText' },
+      { key: 'eyes', titleKey: 'siamese.partEyesTitle', textKey: 'siamese.partEyesText' },
+      { key: 'body', titleKey: 'siamese.partBodyTitle', textKey: 'siamese.partBodyText' },
+      { key: 'tail', titleKey: 'siamese.partTailTitle', textKey: 'siamese.partTailText' },
+      { key: 'legs', titleKey: 'siamese.partLegsTitle', textKey: 'siamese.partLegsText' },
+    ],
+    recommendations: [
+      { id: 'ragdoll', reasonKey: 'siamese.similarRagdoll' },
+      { id: 'bengal', reasonKey: 'siamese.similarBengal' },
+      { id: 'russian-blue', reasonKey: 'siamese.similarRussianBlue' },
+    ],
+  },
+  'russian-blue': {
+    prefix: 'russianBlue',
+    gameTo: '/game/russian-blue?new=1',
+    coats: [
+      {
+        id: 'blue',
+        nameKey: 'russianBlue.blueName',
+        visualKey: 'russianBlue.blueVisual',
+        img: 'assets/images/russian-blue.jpg',
+        pos: '42',
+      },
+      {
+        id: 'silver',
+        nameKey: 'russianBlue.silverName',
+        visualKey: 'russianBlue.silverVisual',
+        img: 'assets/images/russian-silver.jpg',
+        pos: '42',
+      },
+      {
+        id: 'charcoal',
+        nameKey: 'russianBlue.charcoalName',
+        visualKey: 'russianBlue.charcoalVisual',
+        img: 'assets/images/russian-charcoal.jpg',
+        pos: '42',
+      },
+    ],
+    tabs: [
+      {
+        id: 'overview',
+        labelKey: 'russianBlue.tabOverview',
+        titleKey: 'russianBlue.overviewTitle',
+        itemsKey: 'russianBlue.overviewItems',
+      },
+      {
+        id: 'personality',
+        labelKey: 'russianBlue.tabPersonality',
+        titleKey: 'russianBlue.personalityTitle',
+        itemsKey: 'russianBlue.personalityItems',
+      },
+      {
+        id: 'health',
+        labelKey: 'russianBlue.tabHealth',
+        titleKey: 'russianBlue.healthTitle',
+        itemsKey: 'russianBlue.healthItems',
+      },
+      {
+        id: 'diet',
+        labelKey: 'russianBlue.tabDiet',
+        titleKey: 'russianBlue.dietTitle',
+        itemsKey: 'russianBlue.dietItems',
+      },
+    ],
+    parts: [
+      { key: 'ears', titleKey: 'russianBlue.partEarsTitle', textKey: 'russianBlue.partEarsText' },
+      { key: 'eyes', titleKey: 'russianBlue.partEyesTitle', textKey: 'russianBlue.partEyesText' },
+      { key: 'body', titleKey: 'russianBlue.partBodyTitle', textKey: 'russianBlue.partBodyText' },
+      { key: 'tail', titleKey: 'russianBlue.partTailTitle', textKey: 'russianBlue.partTailText' },
+      { key: 'legs', titleKey: 'russianBlue.partLegsTitle', textKey: 'russianBlue.partLegsText' },
+    ],
+    recommendations: [
+      { id: 'british-shorthair', reasonKey: 'russianBlue.similarBritishShorthair' },
+      { id: 'siamese', reasonKey: 'russianBlue.similarSiamese' },
+      { id: 'bengal', reasonKey: 'russianBlue.similarBengal' },
+    ],
+  },
+  'turkish-angora': {
+    prefix: 'turkishAngora',
+    gameTo: '/game/turkish-angora?new=1',
+    coats: [
+      {
+        id: 'white',
+        nameKey: 'turkishAngora.whiteName',
+        visualKey: 'turkishAngora.whiteVisual',
+        img: 'assets/images/turkish-white.jpg',
+        pos: '42',
+      },
+      {
+        id: 'calico',
+        nameKey: 'turkishAngora.calicoName',
+        visualKey: 'turkishAngora.calicoVisual',
+        img: 'assets/images/turkish-calico.jpg',
+        pos: '42',
+      },
+      {
+        id: 'tabby',
+        nameKey: 'turkishAngora.tabbyName',
+        visualKey: 'turkishAngora.tabbyVisual',
+        img: 'assets/images/turkish-tabby.jpg',
+        pos: '35',
+      },
+    ],
+    tabs: [
+      {
+        id: 'overview',
+        labelKey: 'turkishAngora.tabOverview',
+        titleKey: 'turkishAngora.overviewTitle',
+        itemsKey: 'turkishAngora.overviewItems',
+      },
+      {
+        id: 'personality',
+        labelKey: 'turkishAngora.tabPersonality',
+        titleKey: 'turkishAngora.personalityTitle',
+        itemsKey: 'turkishAngora.personalityItems',
+      },
+      {
+        id: 'health',
+        labelKey: 'turkishAngora.tabHealth',
+        titleKey: 'turkishAngora.healthTitle',
+        itemsKey: 'turkishAngora.healthItems',
+      },
+      {
+        id: 'diet',
+        labelKey: 'turkishAngora.tabDiet',
+        titleKey: 'turkishAngora.dietTitle',
+        itemsKey: 'turkishAngora.dietItems',
+      },
+    ],
+    parts: [
+      { key: 'ears', titleKey: 'turkishAngora.partEarsTitle', textKey: 'turkishAngora.partEarsText' },
+      { key: 'eyes', titleKey: 'turkishAngora.partEyesTitle', textKey: 'turkishAngora.partEyesText' },
+      { key: 'body', titleKey: 'turkishAngora.partBodyTitle', textKey: 'turkishAngora.partBodyText' },
+      { key: 'tail', titleKey: 'turkishAngora.partTailTitle', textKey: 'turkishAngora.partTailText' },
+      { key: 'legs', titleKey: 'turkishAngora.partLegsTitle', textKey: 'turkishAngora.partLegsText' },
+    ],
+    recommendations: [
+      { id: 'norwegian-forest', reasonKey: 'turkishAngora.similarNorwegianForest' },
+      { id: 'maine-coon', reasonKey: 'turkishAngora.similarMaineCoon' },
+      { id: 'ragdoll', reasonKey: 'turkishAngora.similarRagdoll' },
     ],
   },
 };
