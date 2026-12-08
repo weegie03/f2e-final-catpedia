@@ -8,6 +8,8 @@
 
 /* 吸貓金句 */
 .quote {
+  position: relative;
+  overflow: hidden; /* 腳印走出框外就切掉 */
   display: flex;
   align-items: center;
   gap: 16px;
@@ -21,18 +23,7 @@
   border-radius: var(--radius-card);
   box-shadow: var(--shadow);
 }
-.quotePaw {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 44px; height: 44px;
-  color: var(--text-on-accent);
-  background: var(--accent-primary);
-  border: var(--line);
-  border-radius: var(--radius-round);
-}
-.quotePaw svg { width: 26px; height: 26px; }
-.quoteText { flex: 1; transition: opacity .5s ease; }
+.quoteText { position: relative; flex: 1; transition: opacity .5s ease; }
 .quoteText.isFading { opacity: 0; }
 
 .main {
