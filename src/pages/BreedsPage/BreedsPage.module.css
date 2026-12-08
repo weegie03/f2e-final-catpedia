@@ -17,3 +17,13 @@
 @media (max-width: 767px) {
   .grid { grid-template-columns: 1fr; }
 }
+
+/* 從介紹頁回來的那張卡片：外圍虛線框閃兩下再消失 */
+.cameBack > article { animation: cameBack 1.8s var(--ease) .3s both; }
+@keyframes cameBack {
+  0%, 50%, 100% { outline: 3px dashed transparent; outline-offset: 8px; }
+  25%, 75% { outline: 3px dashed var(--accent-primary); outline-offset: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cameBack > article { animation: none; }
+}
