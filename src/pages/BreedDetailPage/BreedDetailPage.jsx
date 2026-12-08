@@ -3,6 +3,7 @@
 // ▶ 還沒有的品種 → 用 breeds.json 的資料產生基本介紹
 // ▶ 兩種頁面最下面都接「○○的貓奴們在聊」（聊天室裡標了這個品種的貼文）
 import { Link, useParams } from 'react-router-dom';
+import BackToBreeds from '../../components/BackToBreeds/BackToBreeds';
 import BreedPosts from '../../components/BreedPosts/BreedPosts';
 import CatArt from '../../components/CatArt/CatArt';
 import FavoriteButton from '../../components/FavoriteButton/FavoriteButton';
@@ -28,6 +29,7 @@ function BasicBreedPage({ breed }) {
           <Link to="/breeds">{t('breeds.crumb')}</Link> <span aria-hidden="true">›</span>{' '}
           <span aria-current="page">{name}</span>
         </nav>
+        <BackToBreeds breed={breed} />
 
         <article className={`sketch-card ${styles.card}`}>
           <div className={styles.art}><CatArt look={breed.look} /></div>
@@ -55,7 +57,6 @@ function BasicBreedPage({ breed }) {
               <strong>{t('breedDetail.soonTitle', { name })}</strong><br />
               {t('breedDetail.soonDesc')}
             </p>
-            <Link className="btn btn--paper" to="/breeds">{t('breedDetail.back')}</Link>
           </div>
         </article>
       </div>
@@ -90,6 +91,9 @@ export default function BreedDetailPage() {
         ? <FullBreedView breed={breed} breeds={breeds} config={fullConfig} />
         : <BasicBreedPage breed={breed} />}
       <BreedPosts breed={breed} breeds={breeds} />
+      <div className="container">
+        <BackToBreeds breed={breed} placement="bottom" />
+      </div>
     </>
   );
 }

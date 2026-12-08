@@ -79,17 +79,21 @@ legacy/                    舊版網站（移植參考用，不要修改）
 | `/` | `pages/HomePage` | 組員 A | `legacy/index.html`、`home.css`、`home.js` | ✅ 完成（搜尋、建議標籤篩選、貓房間輪播、冷知識卡片） |
 | `/breeds` | `pages/BreedsPage` | 組員 A | `legacy/breeds.html` | ✅ 完成（篩選＋收藏＋layout 動畫） |
 | `/breeds/:breedId` | `pages/BreedDetailPage` | 組員 A | — | ✅ 完成（沒有完整頁的品種自動產生基本頁） |
-| `/breeds/品種id`（10 個品種有完整頁，見下方） | `pages/BreedDetailPage/FullBreedView`（設定在 `breedDetailConfigs.js`） | 組員 B | `legacy/ragdoll.html`、`ragdoll.css`、`ragdoll.js` | ✅ 完成（毛色切換、部位介紹、分頁、迷思視窗、收藏、相似品種推薦） |
-| `/game/品種id`（同樣 10 個品種） | `pages/GamePage`（設定在 `gameConfigs.js`） | 組員 B | `legacy/ragdoll_game.html`、`.css`、`.js` | ✅ 完成（6 關選擇、四項數值、多種結局，結束時存紀錄到我的貓窩） |
-
-- **有完整介紹頁＋養成遊戲的品種（10）**：`ragdoll` 布偶貓、`british-shorthair` 英國短毛貓、`maine-coon` 緬因貓、`norwegian-forest` 挪威森林貓、`bengal` 孟加拉貓、`sphynx` 無毛貓、`selkirk-rex` 塞爾凱克捲毛貓、`munchkin` 曼赤肯貓、`scottish-fold` 蘇格蘭摺耳貓、`american-shorthair` 美國短毛貓。
-- **還沒有完整頁（3，自動顯示基本頁）**：`siamese` 暹羅貓、`russian-blue` 俄羅斯藍貓、`turkish-angora` 土耳其安哥拉貓。
-- 待補：緬因貓、孟加拉貓、無毛貓的「相似品種推薦」指到網站沒有的品種（`siberian`、`abyssinian`），目前只會顯示 2 張，要換成上面清單裡有的品種 id；照片要確認來源與授權。
+| `/breeds/品種id`（15 個品種都有完整頁，見下方） | `pages/BreedDetailPage/FullBreedView`（設定在 `breedDetailConfigs.js`） | 組員 B | `legacy/ragdoll.html`、`ragdoll.css`、`ragdoll.js` | ✅ 13 隻完成（毛色切換、部位介紹、分頁、迷思視窗、收藏、相似品種推薦）；2 隻內容待補 |
+| `/game/品種id`（13 個品種） | `pages/GamePage`（設定在 `gameConfigs.js`） | 組員 B | `legacy/ragdoll_game.html`、`.css`、`.js` | ✅ 完成（6 關選擇、四項數值、多種結局，結束時存紀錄到我的貓窩） |
 | `/knowledge` | `pages/KnowledgePage` | 組員 A | `legacy/knowledge.html` | ✅ 完成（分類頁籤、文章、表格、翻牌測驗；網址記住分類） |
 | `/about` | `pages/AboutPage` | 組員 A | `legacy/about.html` | ✅ 完成 |
 | `/signin` | `pages/SignInPage` | 組員 A | `legacy/signin.html` | ✅ 功能完成，版面可再美化 |
 | `/profile` | `pages/ProfilePage` | 組員 A | — | ✅ 完成（要登入） |
 | 其他 | `pages/NotFoundPage` | — | — | ✅ |
+
+**品種清單（共 15 個，定案）**
+- **完整介紹頁＋養成遊戲（13）**：`ragdoll` 布偶貓、`british-shorthair` 英國短毛貓、`maine-coon` 緬因貓、`norwegian-forest` 挪威森林貓、`bengal` 孟加拉貓、`sphynx` 無毛貓、`selkirk-rex` 塞爾凱克捲毛貓、`munchkin` 曼赤肯貓、`scottish-fold` 蘇格蘭摺耳貓、`american-shorthair` 美國短毛貓、`siamese` 暹羅貓、`russian-blue` 俄羅斯藍貓、`turkish-angora` 土耳其安哥拉貓。
+- **完整頁骨架已建好、內容待補（2）**：`asian` 亞洲貓、`javanese` 爪哇貓（又稱東方長毛貓，早期曾被稱為「安哥拉貓」，和土耳其安哥拉貓是不同品種）。
+  - 字典裡 `asian.*`、`javanese.*` 標「（待補）」/「(To be added)」的文字要換成正式介紹。
+  - 照片：放進 `public/assets/images/` 後，在 `breedDetailConfigs.js` 填上 `img`（`img` 留空時大圖位置會顯示向量貓）。
+  - 遊戲：在 `gameConfigs.js` 加設定後，再到 `breedDetailConfigs.js` 補上 `gameTo`（沒有 `gameTo` 時不顯示遊戲按鈕）。
+- 待補：照片要確認來源與授權；俄羅斯藍貓有 3 張照片超過 1 MB，要壓到 300 KB 以下。
 
 | 共用檔案 | 修改規則 |
 |---|---|

@@ -731,4 +731,59 @@ export const BREED_DETAIL_CONFIGS = {
       { id: 'ragdoll', reasonKey: 'turkishAngora.similarRagdoll' },
     ],
   },
+  // ▼ 亞洲貓、爪哇貓：先建好頁面骨架，文字在字典裡標「待補」，由組員補介紹
+  //   照片：放進 public/assets/images/ 後把 img 填上（例如 'assets/images/asian-burmilla.jpg'）；img 留空會先顯示向量貓
+  //   遊戲：做好 gameConfigs.js 後加上 gameTo: '/game/asian?new=1'；沒有 gameTo 時不顯示遊戲按鈕
+  asian: {
+    prefix: 'asian',
+    coats: [
+      { id: 'burmilla', nameKey: 'asian.burmillaName', visualKey: 'asian.burmillaVisual', img: '', pos: '42' },
+      { id: 'smoke', nameKey: 'asian.smokeName', visualKey: 'asian.smokeVisual', img: '', pos: '42' },
+      { id: 'tabby', nameKey: 'asian.tabbyName', visualKey: 'asian.tabbyVisual', img: '', pos: '42' },
+    ],
+    tabs: [
+      { id: 'overview', labelKey: 'asian.tabOverview', titleKey: 'asian.overviewTitle', itemsKey: 'asian.overviewItems' },
+      { id: 'personality', labelKey: 'asian.tabPersonality', titleKey: 'asian.personalityTitle', itemsKey: 'asian.personalityItems' },
+      { id: 'health', labelKey: 'asian.tabHealth', titleKey: 'asian.healthTitle', itemsKey: 'asian.healthItems' },
+      { id: 'diet', labelKey: 'asian.tabDiet', titleKey: 'asian.dietTitle', itemsKey: 'asian.dietItems' },
+    ],
+    parts: [
+      { key: 'ears', titleKey: 'asian.partEarsTitle', textKey: 'asian.partEarsText' },
+      { key: 'eyes', titleKey: 'asian.partEyesTitle', textKey: 'asian.partEyesText' },
+      { key: 'body', titleKey: 'asian.partBodyTitle', textKey: 'asian.partBodyText' },
+      { key: 'tail', titleKey: 'asian.partTailTitle', textKey: 'asian.partTailText' },
+      { key: 'legs', titleKey: 'asian.partLegsTitle', textKey: 'asian.partLegsText' },
+    ],
+    recommendations: [
+      { id: 'siamese', reasonKey: 'asian.similarSiamese' },
+      { id: 'british-shorthair', reasonKey: 'asian.similarBritishShorthair' },
+      { id: 'russian-blue', reasonKey: 'asian.similarRussianBlue' },
+    ],
+  },
+  javanese: {
+    prefix: 'javanese',
+    coats: [
+      { id: 'ebony', nameKey: 'javanese.ebonyName', visualKey: 'javanese.ebonyVisual', img: '', pos: '42' },
+      { id: 'white', nameKey: 'javanese.whiteName', visualKey: 'javanese.whiteVisual', img: '', pos: '42' },
+      { id: 'cinnamon', nameKey: 'javanese.cinnamonName', visualKey: 'javanese.cinnamonVisual', img: '', pos: '42' },
+    ],
+    tabs: [
+      { id: 'overview', labelKey: 'javanese.tabOverview', titleKey: 'javanese.overviewTitle', itemsKey: 'javanese.overviewItems' },
+      { id: 'personality', labelKey: 'javanese.tabPersonality', titleKey: 'javanese.personalityTitle', itemsKey: 'javanese.personalityItems' },
+      { id: 'health', labelKey: 'javanese.tabHealth', titleKey: 'javanese.healthTitle', itemsKey: 'javanese.healthItems' },
+      { id: 'diet', labelKey: 'javanese.tabDiet', titleKey: 'javanese.dietTitle', itemsKey: 'javanese.dietItems' },
+    ],
+    parts: [
+      { key: 'ears', titleKey: 'javanese.partEarsTitle', textKey: 'javanese.partEarsText' },
+      { key: 'eyes', titleKey: 'javanese.partEyesTitle', textKey: 'javanese.partEyesText' },
+      { key: 'body', titleKey: 'javanese.partBodyTitle', textKey: 'javanese.partBodyText' },
+      { key: 'tail', titleKey: 'javanese.partTailTitle', textKey: 'javanese.partTailText' },
+      { key: 'legs', titleKey: 'javanese.partLegsTitle', textKey: 'javanese.partLegsText' },
+    ],
+    recommendations: [
+      { id: 'siamese', reasonKey: 'javanese.similarSiamese' },
+      { id: 'turkish-angora', reasonKey: 'javanese.similarTurkishAngora' },
+      { id: 'ragdoll', reasonKey: 'javanese.similarRagdoll' },
+    ],
+  },
 };

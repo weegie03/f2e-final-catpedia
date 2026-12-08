@@ -17,7 +17,7 @@ import styles from './Layout.module.css';
 
 export default function Layout() {
   const { t, lang } = useI18n();
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
   const dispatch = useDispatch();
   const toast = useToast();
   const online = useOnlineStatus();
@@ -30,10 +30,11 @@ export default function Layout() {
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant-TW';
   }, [lang]);
 
-  // 換頁時回到頂端
+  // 換頁時回到頂端；要回到某張品種卡片時（state.focusBreed）不捲，交給品種頁自己捲到卡片
+  const keepScroll = Boolean(state?.focusBreed);
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [pathname]);
+    if (!keepScroll) window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname, keepScroll]);
 
   // Firebase 模式：登入狀態有變化（例如在別的分頁登出）就同步到 Redux
   useEffect(() => authService.watch((user) => dispatch(setUser(user))), [dispatch]);

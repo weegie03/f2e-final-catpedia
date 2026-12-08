@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/useI18n';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { asset } from '../../utils/storage';
+import BackToBreeds from '../../components/BackToBreeds/BackToBreeds';
+import CatArt from '../../components/CatArt/CatArt';
 import FavoriteButton from '../../components/FavoriteButton/FavoriteButton';
 import SimilarBreeds from '../../components/SimilarBreeds/SimilarBreeds';
 import AnatomyModal from './AnatomyModal';
@@ -53,6 +55,7 @@ export default function FullBreedView({ breed, breeds, config }) {
           <Link to="/breeds">{t('nav.breeds')}</Link> <span aria-hidden="true">›</span>{' '}
           <span aria-current="page">{t(`${prefix}.crumb`)}</span>
         </nav>
+        {breed && <BackToBreeds breed={breed} />}
 
         <h1 id="breedHeroTitle" className={styles.heroTitle}>{t(`${prefix}.title`)}</h1>
 
@@ -71,7 +74,10 @@ export default function FullBreedView({ breed, breeds, config }) {
                 data-pos={currentCoat.pos || '42'}
                 aria-label={t(currentCoat.visualKey)}
               >
-                <img className={styles.photoImage} src={asset(currentCoat.img)} alt="" />
+                {/* 還沒有照片的品種（img 留空）先顯示向量貓 */}
+                {currentCoat.img
+                  ? <img className={styles.photoImage} src={asset(currentCoat.img)} alt="" />
+                  : <CatArt look={breed?.look} className={styles.photoArt} />}
               </span>
               <span className={`tag ${styles.photoHint}`} aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false">
@@ -181,9 +187,11 @@ export default function FullBreedView({ breed, breeds, config }) {
             <button className="btn" type="button" onClick={() => setMythsOpen(true)}>
               {t(`${prefix}.mythButton`)}
             </button>
-            <Link className="btn" to={gameTo}>
-              {t(`${prefix}.gameButton`)}
-            </Link>
+            {gameTo && (
+              <Link className="btn" to={gameTo}>
+                {t(`${prefix}.gameButton`)}
+              </Link>
+            )}
           </div>
         </section>
 

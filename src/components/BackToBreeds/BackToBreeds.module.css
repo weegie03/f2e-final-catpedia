@@ -1,0 +1,30 @@
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.nav svg { width: 1em; height: 1em; flex: none; }
+
+/* 上方：麵包屑下面一排小字連結，顏色跟麵包屑一樣（平常深咖啡、hover 變棕色） */
+.top { gap: 4px 20px; margin-bottom: 8px; }
+.top a { color: var(--text-primary); white-space: nowrap; }
+.top a:hover { color: var(--accent-primary); }
+.card { display: inline-flex; align-items: center; gap: 4px; }
+
+/* 底部：貓奴在聊下面，置中的兩顆按鈕 */
+.bottom {
+  justify-content: center;
+  gap: 16px;
+  padding-bottom: 48px;
+}
+.bottom :global(.btn) { gap: 6px; }
+
+@media (max-width: 767px) {
+  /* 上方只留「回到卡片」：正上方麵包屑的「品種」已經能回列表，兩個擠在一起會換行 */
+  .top .list { display: none; }
+
+  /* 底部兩顆按鈕上下排滿版；拿掉箭頭讓品種名有空間，萬一還是太長就平均分兩行、置中 */
+  .bottom { flex-direction: column; align-items: stretch; padding-inline: 16px; }
+  .bottom :global(.btn) { justify-content: center; text-align: center; text-wrap: balance; }
+  .bottom svg { display: none; }
+}

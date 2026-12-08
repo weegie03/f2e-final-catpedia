@@ -1,0 +1,33 @@
+/* 腳印走的路線：鋪滿金句框，用 --rot 斜一點、--dir 決定往右或往左走 */
+.trail {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--y);
+  height: 0;
+  pointer-events: none;
+  transform: rotate(var(--rot)) scaleX(var(--dir));
+}
+
+.paw {
+  position: absolute;
+  left: calc(3% + var(--i) * 14%);
+  width: 18px;
+  height: 18px;
+  fill: var(--accent-primary);
+  opacity: 0;
+  /* 腳趾朝前進方向；每一步前面先停 0.8 秒，再一隻接一隻出現 */
+  animation: pawStep 2.6s var(--ease) calc(.8s + var(--i) * .35s) both;
+}
+.left { top: -16px; transform: rotate(90deg); }
+.right { top: 2px; transform: rotate(90deg); }
+
+@keyframes pawStep {
+  0%   { opacity: 0; scale: .6; }
+  12%  { opacity: .22; scale: 1; }
+  65%  { opacity: .22; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paw { animation: none; opacity: .14; }
+}

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useInView } from 'framer-motion';
 import Icon from '../Icon/Icon';
+import PawTrail from './PawTrail';
 import { useI18n } from '../../i18n/useI18n';
 import { useBreeds } from '../../api/queries';
 import { reduceMotion } from '../../utils/storage';
@@ -34,7 +35,7 @@ function QuoteBox() {
 
   return (
     <figure className={styles.quote} aria-label={t('footer.quoteLabel')}>
-      <span className={styles.quotePaw}><Icon name="paw" /></span>
+      <PawTrail />
       <blockquote className={`${styles.quoteText} ${fading ? styles.isFading : ''}`} aria-live="polite">
         {quotes[index % quotes.length]}
       </blockquote>
