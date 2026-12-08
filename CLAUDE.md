@@ -258,8 +258,10 @@ import styles from './BreedCard.module.css';
 
 ## 10. Firebase、示範模式與 PWA
 
-- 沒有設定 Firebase 時自動是**示範模式**：帳號、收藏、遊戲紀錄存在瀏覽器 localStorage，示範帳號 `demo@catpedia.tw` / `meow1234`。
-- 啟用 Firebase：複製 `.env.example` 成 `.env.local` 填入設定值（**不要 commit**），步驟寫在 `src/api/firebase.js` 開頭；Firestore 規則用根目錄的 `firestore.rules`。部署用的值設定在 GitHub repo 的 Actions Variables。
+- **已接上 Firebase**（專案 `nyanikore-catpedia`）：正式站的帳號、收藏、遊戲紀錄、聊天室貼文都存在 Firestore，GitHub Actions Variables 已設好。
+- **示範帳號** `demo@catpedia.tw` / `meow1234`：Firebase 模式也能用（登入頁「一鍵填入示範帳號」），是 Firebase 上的真實帳號，給老師和展示用，**不要改它的密碼**。
+- 組員本機要連 Firebase：複製 `.env.example` 成 `.env.local`，向組長私下拿設定值填入（**不要 commit、不要貼在公開的地方**），改完要重開 `npm run dev`。沒有 `.env.local` 時本機自動是**示範模式**：資料只存在瀏覽器 localStorage，示範帳號一樣能用。
+- Firestore 規則以根目錄 `firestore.rules` 為準，修改後要到 Firebase 主控台 → Firestore → 規則 貼上並發布。Actions Variables 改了之後要重新部署（Actions → Deploy to GitHub Pages → Run workflow）才會生效。
 - 資料位置：`users/{uid}`（`favorites` 陣列）、`users/{uid}/gameRecords`（遊戲紀錄）。
 - PWA：`vite-plugin-pwa` 已設定好，程式、樣式、JSON 會預先快取；圖片看過一次才快取。離線時畫面上方會出現提示。測試離線要用 `npm run build` + `npm run preview`，再到 DevTools → Application → Service Workers 勾 Offline。
 
