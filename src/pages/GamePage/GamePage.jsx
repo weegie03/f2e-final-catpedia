@@ -68,7 +68,7 @@ export default function GamePage() {
     return <Navigate to="/breeds" replace />;
   }
 
- const { prefix, returnTo, babyImg, matureImg, babyPos, maturePos, stages } = config;
+  const { prefix, returnTo, babyImg, matureImg, babyPos, maturePos, stages } = config;
 
   const handleChoose = (choice) => {
     if (finished || feedbackKey) return;
@@ -139,11 +139,11 @@ export default function GamePage() {
                   role="img"
                   aria-label={t(isKitten ? `${prefix}.kittenAlt` : `${prefix}.adultAlt`)}
                 >
-                <img
-                  className={styles.gamePetPhoto}
-                  src={asset(isKitten ? babyImg : matureImg)}
-                  alt=""
-                  style={{ objectPosition: isKitten ? babyPos : maturePos }}
+                  <img
+                    className={styles.gamePetPhoto}
+                    src={asset(isKitten ? babyImg : matureImg)}
+                    alt=""
+                    style={{ '--pos': isKitten ? babyPos : maturePos }}
                   />
                 </div>
               </div>

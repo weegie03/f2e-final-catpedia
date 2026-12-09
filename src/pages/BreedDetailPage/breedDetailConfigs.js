@@ -828,9 +828,9 @@ export const BREED_DETAIL_CONFIGS = {
       { id: 'tail', titleKey: 'japaneseBobtail.partTailTitle', textKey: 'japaneseBobtail.partTailText', top: '56%', left: '80%' },
     ],
     recommendations: [
-      { id: 'american-shorthair', descKey: 'japaneseBobtail.similarAmericanShorthair' },
-      { id: 'siamese', descKey: 'japaneseBobtail.similarSiamese' },
-      { id: 'turkish-angora', descKey: 'japaneseBobtail.similarTurkishAngora' },
+      { id: 'american-shorthair', reasonKey: 'japaneseBobtail.similarAmericanShorthair' },
+      { id: 'siamese', reasonKey: 'japaneseBobtail.similarSiamese' },
+      { id: 'turkish-angora', reasonKey: 'japaneseBobtail.similarTurkishAngora' },
     ],
   },
 };

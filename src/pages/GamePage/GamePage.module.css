@@ -139,7 +139,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 38%;
+  object-position: var(--pos, center 38%); /* 沒設定 babyPos／maturePos 時用 center 38% */
 }
 .gameStory { padding: 16px 4px 0; text-align: center; }
 .gameStageCount { color: var(--accent-primary); }
