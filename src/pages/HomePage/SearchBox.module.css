@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 6px 8px 6px 24px;
+  padding: 4px 6px 4px 20px;
   background: var(--surface-paper);
   border: var(--line);
   border-radius: var(--radius-blob);
@@ -25,7 +25,7 @@
 .input {
   flex: 1;
   min-width: 0;
-  height: 48px;
+  height: 44px;
   padding: 0;
   font-size: var(--fs-body);
   background: transparent;

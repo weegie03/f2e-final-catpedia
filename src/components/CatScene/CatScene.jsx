@@ -108,7 +108,7 @@ export default function CatScene({ breeds = [], highlight = null }) {
                 to={`/breeds/${b.id}`}
                 data-breed={b.id}
                 className={`${styles.cat} ${state}`}
-                style={{ '--x': `${Number(x)}%`, '--y': `${Number(y)}%`, '--w': `${Number(w)}%` }}
+                style={{ '--x': `${Number(x)}%`, '--y': `${Number(y)}%`, '--w': `${Number(w)}%`, '--wq': `${Number(w)}cqw` }}
                 aria-label={t('room.aria', { name, size: L(b, 'size'), coat: L(b, 'coat') })}
               >
                 <span className={styles.tip} aria-hidden="true">{name} · {L(b, 'size')}</span>
