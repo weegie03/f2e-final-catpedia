@@ -19,7 +19,7 @@
 
 /* 底圖固定比例，貓咪用百分比定位，縮放時位置不會跑掉
    房間最少 720px 寬：螢幕再窄也不把房間縮小，改成左右滑動 */
-.stage { position: relative; width: max(100%, 720px); aspect-ratio: 1376 / 768; }
+.stage { position: relative; width: max(100%, 720px); aspect-ratio: 1376 / 768; container-type: inline-size; }
 .stage > img { width: 100%; height: 100%; object-fit: cover; }
 
 .cat {
@@ -27,12 +27,15 @@
   left: var(--x);
   top: var(--y);
   z-index: 2;
-  width: max(var(--w), 56px);
+  /* 可以點的範圍至少 44px 寬（手機也點得到）；貓的圖另外照房間寬度算，不會被撐大 */
+  width: max(var(--w), 44px);
   transform: translate(-50%, -100%); /* 定位點是貓咪腳底的中心 */
   text-decoration: none;
 }
 .art {
-  width: 100%;
+  display: block;
+  width: var(--wq); /* 房間寬度的 w%（cqw = 房間寬度的 1%），所有貓跟著房間等比例縮放 */
+  margin-inline: auto;
   transform-origin: 50% 100%;
   filter: drop-shadow(3px 3px 0 var(--rule));
   transition: transform .3s var(--ease);

@@ -1,0 +1,22 @@
+/* ④ 首頁最下面：聊天室最新 3 篇貼文＋前往聊天室／登入的按鈕 */
+.chat { padding-top: 0; }
+
+/* 電腦 3 欄、平板 2 欄、手機 1 欄；同一排的卡片一樣高 */
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.list:empty { display: none; }
+.list > * { display: grid; }
+.card { height: 100%; align-content: start; }
+
+.cta { display: flex; justify-content: center; margin-top: 28px; }
+
+@media (max-width: 1023px) {
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .list { grid-template-columns: minmax(0, 1fr); }
+}
