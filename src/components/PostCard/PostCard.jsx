@@ -1,7 +1,7 @@
 // 聊天室的一篇貼文：作者、時間、品種標籤、內文、肉球、回覆、刪除（只有自己的貼文有）
 //   <PostCard post={post} breeds={breeds} />
 // 聊天室、品種介紹頁的「貓奴們在聊」、我的貓窩都用這張卡片
-// 按「回覆」展開回覆區（PostReplies），展開時才去讀回覆
+// 按「回覆」展開回覆區（PostReplies），展開時才去讀回覆；點品種標籤跳到品種總覽頁的那張卡片
 import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
@@ -51,7 +51,15 @@ export default function PostCard({ post, breeds = [], className = '' }) {
           <time dateTime={new Date(post.createdAt).toISOString()}>{timeAgo(post.createdAt, lang)}</time>
         </div>
         {breed && (
-          <Link className={`tag ${styles.breedTag}`} to={`/community?breed=${breed.id}`}>#{L(breed, 'name')}</Link>
+          // 點品種標籤 → 到品種總覽頁，捲到這隻貓的卡片並閃一下（BreedsPage 讀 state.focusBreed）
+          <Link
+            className={`tag ${styles.breedTag}`}
+            to="/breeds"
+            state={{ focusBreed: breed.id }}
+            aria-label={t('community.breedTagLabel', { name: L(breed, 'name') })}
+          >
+            #{L(breed, 'name')}
+          </Link>
         )}
       </header>
 
