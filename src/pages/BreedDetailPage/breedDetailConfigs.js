@@ -169,7 +169,7 @@ export const BREED_DETAIL_CONFIGS = {
         nameKey: 'bengal.silverName',
         visualKey: 'bengal.silverVisual',
         img: 'assets/images/bengal-silver.jpg',
-        pos: '42',
+        pos: '50',
       },
     ],
     tabs: [
@@ -545,7 +545,7 @@ export const BREED_DETAIL_CONFIGS = {
         nameKey: 'siamese.sealName',
         visualKey: 'siamese.sealVisual',
         img: 'assets/images/siamese-seal.jpg',
-        pos: '42',
+        pos: '20',
       },
       {
         id: 'blue',
@@ -610,14 +610,14 @@ export const BREED_DETAIL_CONFIGS = {
         nameKey: 'russianBlue.blueName',
         visualKey: 'russianBlue.blueVisual',
         img: 'assets/images/russian-blue.jpg',
-        pos: '42',
+        pos: '75',
       },
       {
         id: 'silver',
         nameKey: 'russianBlue.silverName',
         visualKey: 'russianBlue.silverVisual',
         img: 'assets/images/russian-silver.jpg',
-        pos: '42',
+        pos: '20',
       },
       {
         id: 'charcoal',
@@ -682,7 +682,7 @@ export const BREED_DETAIL_CONFIGS = {
         nameKey: 'turkishAngora.calicoName',
         visualKey: 'turkishAngora.calicoVisual',
         img: 'assets/images/turkish-calico.jpg',
-        pos: '42',
+        pos: '75',
       },
       {
         id: 'tabby',
@@ -736,10 +736,11 @@ export const BREED_DETAIL_CONFIGS = {
   //   遊戲：做好 gameConfigs.js 後加上 gameTo: '/game/asian?new=1'；沒有 gameTo 時不顯示遊戲按鈕
   asian: {
     prefix: 'asian',
+    gameTo: '/game/asian?new=1',
     coats: [
-      { id: 'burmilla', nameKey: 'asian.burmillaName', visualKey: 'asian.burmillaVisual', img: '', pos: '42' },
-      { id: 'smoke', nameKey: 'asian.smokeName', visualKey: 'asian.smokeVisual', img: '', pos: '42' },
-      { id: 'tabby', nameKey: 'asian.tabbyName', visualKey: 'asian.tabbyVisual', img: '', pos: '42' },
+      { id: 'burmilla', nameKey: 'asian.burmillaName', visualKey: 'asian.burmillaVisual', img: 'assets/images/asian-burmilla.jpg', pos: '42' },
+      { id: 'smoke', nameKey: 'asian.smokeName', visualKey: 'asian.smokeVisual', img: 'assets/images/asian-smoke.jpg', pos: '42' },
+      { id: 'tabby', nameKey: 'asian.tabbyName', visualKey: 'asian.tabbyVisual', img: 'assets/images/asian-tabby.jpg', pos: '42' },
     ],
     tabs: [
       { id: 'overview', labelKey: 'asian.tabOverview', titleKey: 'asian.overviewTitle', itemsKey: 'asian.overviewItems' },
@@ -762,10 +763,11 @@ export const BREED_DETAIL_CONFIGS = {
   },
   javanese: {
     prefix: 'javanese',
+    gameTo: '/game/javanese?new=1',
     coats: [
-      { id: 'ebony', nameKey: 'javanese.ebonyName', visualKey: 'javanese.ebonyVisual', img: '', pos: '42' },
-      { id: 'white', nameKey: 'javanese.whiteName', visualKey: 'javanese.whiteVisual', img: '', pos: '42' },
-      { id: 'cinnamon', nameKey: 'javanese.cinnamonName', visualKey: 'javanese.cinnamonVisual', img: '', pos: '42' },
+      { id: 'ebony', nameKey: 'javanese.ebonyName', visualKey: 'javanese.ebonyVisual', img: 'assets/images/javanese-ebony.jpg', pos: '42' },
+      { id: 'white', nameKey: 'javanese.whiteName', visualKey: 'javanese.whiteVisual', img: 'assets/images/javanese-white.jpg', pos: '42' },
+      { id: 'cinnamon', nameKey: 'javanese.cinnamonName', visualKey: 'javanese.cinnamonVisual', img: 'assets/images/javanese-cinnamon.jpg', pos: '42' },
     ],
     tabs: [
       { id: 'overview', labelKey: 'javanese.tabOverview', titleKey: 'javanese.overviewTitle', itemsKey: 'javanese.overviewItems' },
@@ -784,6 +786,51 @@ export const BREED_DETAIL_CONFIGS = {
       { id: 'siamese', reasonKey: 'javanese.similarSiamese' },
       { id: 'turkish-angora', reasonKey: 'javanese.similarTurkishAngora' },
       { id: 'ragdoll', reasonKey: 'javanese.similarRagdoll' },
+    ],
+  },
+  'japanese-bobtail': {
+    prefix: 'japaneseBobtail',
+    gameTo: '/game/japanese-bobtail?new=1',
+    coats: [
+      {
+        id: 'mi-ke',
+        nameKey: 'japaneseBobtail.miKeName',
+        visualKey: 'japaneseBobtail.miKeVisual',
+        img: 'assets/images/japanese-bobtail-mi-ke.jpg',
+        pos: '42',
+      },
+      {
+        id: 'red-white',
+        nameKey: 'japaneseBobtail.redWhiteName',
+        visualKey: 'japaneseBobtail.redWhiteVisual',
+        img: 'assets/images/japanese-bobtail-red-white.jpg',
+        pos: '42',
+      },
+      {
+        id: 'black',
+        nameKey: 'japaneseBobtail.blackName',
+        visualKey: 'japaneseBobtail.blackVisual',
+        img: 'assets/images/japanese-bobtail-black.jpg',
+        pos: '42',
+      },
+    ],
+    tabs: [
+      { id: 'overview', labelKey: 'japaneseBobtail.tabOverview', titleKey: 'japaneseBobtail.overviewTitle', itemsKey: 'japaneseBobtail.overviewItems' },
+      { id: 'personality', labelKey: 'japaneseBobtail.tabPersonality', titleKey: 'japaneseBobtail.personalityTitle', itemsKey: 'japaneseBobtail.personalityItems' },
+      { id: 'health', labelKey: 'japaneseBobtail.tabHealth', titleKey: 'japaneseBobtail.healthTitle', itemsKey: 'japaneseBobtail.healthItems' },
+      { id: 'diet', labelKey: 'japaneseBobtail.tabDiet', titleKey: 'japaneseBobtail.dietTitle', itemsKey: 'japaneseBobtail.dietItems' },
+    ],
+    parts: [
+      { id: 'ears', titleKey: 'japaneseBobtail.partEarsTitle', textKey: 'japaneseBobtail.partEarsText', top: '18%', left: '36%' },
+      { id: 'eyes', titleKey: 'japaneseBobtail.partEyesTitle', textKey: 'japaneseBobtail.partEyesText', top: '32%', left: '42%' },
+      { id: 'body', titleKey: 'japaneseBobtail.partBodyTitle', textKey: 'japaneseBobtail.partBodyText', top: '52%', left: '54%' },
+      { id: 'legs', titleKey: 'japaneseBobtail.partLegsTitle', textKey: 'japaneseBobtail.partLegsText', top: '76%', left: '48%' },
+      { id: 'tail', titleKey: 'japaneseBobtail.partTailTitle', textKey: 'japaneseBobtail.partTailText', top: '56%', left: '80%' },
+    ],
+    recommendations: [
+      { id: 'american-shorthair', reasonKey: 'japaneseBobtail.similarAmericanShorthair' },
+      { id: 'siamese', reasonKey: 'japaneseBobtail.similarSiamese' },
+      { id: 'turkish-angora', reasonKey: 'japaneseBobtail.similarTurkishAngora' },
     ],
   },
 };

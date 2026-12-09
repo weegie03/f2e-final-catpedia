@@ -88,9 +88,11 @@
   width: min(240px, 70%);
   height: auto;
 }
+.photoVisual[data-pos="20"] .photoImage { object-position: center 20%; }
 .photoVisual[data-pos="38"] .photoImage { object-position: center 38%; }
 .photoVisual[data-pos="40"] .photoImage { object-position: center 40%; }
 .photoVisual[data-pos="42"] .photoImage { object-position: center 42%; }
+.photoVisual[data-pos="50"] .photoImage { object-position: center 50%; }
 .photoVisual[data-pos="75"] .photoImage { object-position: center 75%; }
 
 .photoTrigger:hover .photoVisual {
