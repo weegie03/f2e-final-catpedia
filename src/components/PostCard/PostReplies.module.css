@@ -1,0 +1,66 @@
+/* 貼文底下的回覆區（PostReplies、ReplyItem 共用） */
+
+/* 展開動畫會改高度，超出的部分先藏起來 */
+.wrap { overflow: hidden; }
+/* 上下留一點空間，按鈕的陰影和焦點框才不會被切掉 */
+.inner {
+  display: grid;
+  gap: 12px;
+  padding: 14px 4px 6px;
+  margin-top: 4px;
+  border-top: 1.5px dashed var(--rule);
+}
+.msg { padding: 8px 0; }
+
+/* ---- 回覆列表：一則一塊淺色底，往右縮一點看得出是回覆 ---- */
+.list { display: grid; gap: 10px; }
+.reply {
+  display: grid;
+  gap: 4px;
+  margin-left: 24px;
+  padding: 10px 14px;
+  background: var(--bg-alt);
+  border-radius: var(--radius-card);
+}
+.head { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
+.head strong { overflow-wrap: anywhere; }
+.head time { color: var(--text-secondary); }
+/* 使用者輸入的內容：保留換行，長網址也要能斷行 */
+.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* ---- 回覆框 ---- */
+.form { display: flex; align-items: flex-end; gap: 10px; margin-left: 24px; }
+.textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  line-height: 1.7;
+  color: var(--text-primary);
+  background: var(--bg-main);
+  border: var(--line);
+  border-radius: var(--radius-card);
+  resize: vertical;
+}
+.textarea::placeholder { color: var(--text-secondary); }
+.form :global(.btn) { flex: none; }
+
+.guest {
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  margin-left: 24px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 767px) {
+  .reply,
+  .form,
+  .guest { margin-left: 12px; }
+  .reply { padding: 10px 12px; }
+  .form { flex-direction: column; align-items: stretch; }
+  .form :global(.btn) { align-self: flex-end; }
+}
