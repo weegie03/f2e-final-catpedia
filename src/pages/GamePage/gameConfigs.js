@@ -121,6 +121,7 @@ export const GAME_CONFIGS = {
     prefix: 'maineCoonGame',
     returnTo: '/breeds/maine-coon',
     babyImg: 'assets/images/maine-coon-baby.jpg',
+    babyPos: 'center 45%',
     matureImg: 'assets/images/maine-coon-mature.jpg',
     stages: [
       {
@@ -295,6 +296,7 @@ export const GAME_CONFIGS = {
     prefix: 'bengalGame',
     returnTo: '/breeds/bengal',
     babyImg: 'assets/images/bengal-baby.jpg',
+    babyPos: 'center 50%',
     matureImg: 'assets/images/bengal-mature.jpg',
     stages: [
       {
@@ -412,7 +414,9 @@ export const GAME_CONFIGS = {
     prefix: 'sphynxGame',
     returnTo: '/breeds/sphynx',
     babyImg: 'assets/images/sphynx-baby.jpg',
+    babyPos: 'center 55%',
     matureImg: 'assets/images/sphynx-mature.jpg',
+    maturePos: 'center 50%',
     stages: [
       {
         title: 'sphynxGame.stage1Title',
@@ -764,6 +768,7 @@ export const GAME_CONFIGS = {
     returnTo: '/breeds/scottish-fold',
     babyImg: 'assets/images/scottish-baby.jpg',
     matureImg: 'assets/images/scottish-mature.jpg',
+    maturePos: 'center 60%',
     stages: [
       {
         title: 'scottishFoldGame.stage1Title',
@@ -881,6 +886,7 @@ export const GAME_CONFIGS = {
     returnTo: '/breeds/american-shorthair',
     babyImg: 'assets/images/american-baby.jpg',
     matureImg: 'assets/images/american-mature.jpg',
+    maturePos: 'center 30%',
     stages: [
       {
         title: 'americanShorthairGame.stage1Title',
@@ -1231,7 +1237,9 @@ export const GAME_CONFIGS = {
     prefix: 'turkishAngoraGame',
     returnTo: '/breeds/turkish-angora',
     babyImg: 'assets/images/turkish-baby.jpg',
+    babyPos: 'center 60%',
     matureImg: 'assets/images/turkish-mature.jpg',
+    maturePos: 'center 55%',
     stages: [
       {
         title: 'turkishAngoraGame.stage1Title',
@@ -1336,6 +1344,359 @@ export const GAME_CONFIGS = {
           {
             label: 'turkishAngoraGame.stage6B',
             feedback: 'turkishAngoraGame.feedback6B',
+            good: false,
+            effects: { health: -5, hunger: -10, bond: -8, happy: -53 },
+          },
+        ],
+      },
+    ],
+  },
+  asian: {
+    breedId: 'asian',
+    prefix: 'asianGame',
+    returnTo: '/breeds/asian',
+    babyImg: 'assets/images/asian-baby.jpg',
+    matureImg: 'assets/images/asian-mature.jpg',
+    maturePos: 'center 55%',
+    stages: [
+      {
+        title: 'asianGame.stage1Title',
+        prompt: 'asianGame.stage1Prompt',
+        choices: [
+          {
+            label: 'asianGame.stage1A',
+            feedback: 'asianGame.feedback1A',
+            good: true,
+            effects: { health: 4, hunger: 18, bond: 6, happy: 5 },
+          },
+          {
+            label: 'asianGame.stage1B',
+            feedback: 'asianGame.feedback1B',
+            good: false,
+            effects: { health: -4, hunger: 0, bond: -18, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'asianGame.stage2Title',
+        prompt: 'asianGame.stage2Prompt',
+        choices: [
+          {
+            label: 'asianGame.stage2A',
+            feedback: 'asianGame.feedback2A',
+            good: true,
+            effects: { health: 5, hunger: 3, bond: 8, happy: 6 },
+          },
+          {
+            label: 'asianGame.stage2B',
+            feedback: 'asianGame.feedback2B',
+            good: false,
+            effects: { health: -15, hunger: -3, bond: -8, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'asianGame.stage3Title',
+        prompt: 'asianGame.stage3Prompt',
+        choices: [
+          {
+            label: 'asianGame.stage3A',
+            feedback: 'asianGame.feedback3A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 3, happy: 2 },
+          },
+          {
+            label: 'asianGame.stage3B',
+            feedback: 'asianGame.feedback3B',
+            good: false,
+            effects: { health: -55, hunger: 0, bond: -5, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'asianGame.stage4Title',
+        prompt: 'asianGame.stage4Prompt',
+        choices: [
+          {
+            label: 'asianGame.stage4A',
+            feedback: 'asianGame.feedback4A',
+            good: true,
+            effects: { health: 3, hunger: 16, bond: 5, happy: 3 },
+          },
+          {
+            label: 'asianGame.stage4B',
+            feedback: 'asianGame.feedback4B',
+            good: false,
+            effects: { health: -12, hunger: -35, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'asianGame.stage5Title',
+        prompt: 'asianGame.stage5Prompt',
+        choices: [
+          {
+            label: 'asianGame.stage5A',
+            feedback: 'asianGame.feedback5A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 2, happy: -3 },
+          },
+          {
+            label: 'asianGame.stage5B',
+            feedback: 'asianGame.feedback5B',
+            good: false,
+            effects: { health: -25, hunger: -45, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'asianGame.stage6Title',
+        prompt: 'asianGame.stage6Prompt',
+        choices: [
+          {
+            label: 'asianGame.stage6A',
+            feedback: 'asianGame.feedback6A',
+            good: true,
+            effects: { health: 5, hunger: 8, bond: 20, happy: 14 },
+          },
+          {
+            label: 'asianGame.stage6B',
+            feedback: 'asianGame.feedback6B',
+            good: false,
+            effects: { health: -5, hunger: -10, bond: -8, happy: -53 },
+          },
+        ],
+      },
+    ],
+  },
+  javanese: {
+    breedId: 'javanese',
+    prefix: 'javaneseGame',
+    returnTo: '/breeds/javanese',
+    babyImg: 'assets/images/javanese-baby.jpg',
+    matureImg: 'assets/images/javanese-mature.jpg',
+    stages: [
+      {
+        title: 'javaneseGame.stage1Title',
+        prompt: 'javaneseGame.stage1Prompt',
+        choices: [
+          {
+            label: 'javaneseGame.stage1A',
+            feedback: 'javaneseGame.feedback1A',
+            good: true,
+            effects: { health: 4, hunger: 18, bond: 6, happy: 5 },
+          },
+          {
+            label: 'javaneseGame.stage1B',
+            feedback: 'javaneseGame.feedback1B',
+            good: false,
+            effects: { health: -4, hunger: 0, bond: -18, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'javaneseGame.stage2Title',
+        prompt: 'javaneseGame.stage2Prompt',
+        choices: [
+          {
+            label: 'javaneseGame.stage2A',
+            feedback: 'javaneseGame.feedback2A',
+            good: true,
+            effects: { health: 5, hunger: 3, bond: 8, happy: 6 },
+          },
+          {
+            label: 'javaneseGame.stage2B',
+            feedback: 'javaneseGame.feedback2B',
+            good: false,
+            effects: { health: -15, hunger: -3, bond: -8, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'javaneseGame.stage3Title',
+        prompt: 'javaneseGame.stage3Prompt',
+        choices: [
+          {
+            label: 'javaneseGame.stage3A',
+            feedback: 'javaneseGame.feedback3A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 3, happy: 2 },
+          },
+          {
+            label: 'javaneseGame.stage3B',
+            feedback: 'javaneseGame.feedback3B',
+            good: false,
+            effects: { health: -55, hunger: 0, bond: -5, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'javaneseGame.stage4Title',
+        prompt: 'javaneseGame.stage4Prompt',
+        choices: [
+          {
+            label: 'javaneseGame.stage4A',
+            feedback: 'javaneseGame.feedback4A',
+            good: true,
+            effects: { health: 3, hunger: 16, bond: 5, happy: 3 },
+          },
+          {
+            label: 'javaneseGame.stage4B',
+            feedback: 'javaneseGame.feedback4B',
+            good: false,
+            effects: { health: -12, hunger: -35, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'javaneseGame.stage5Title',
+        prompt: 'javaneseGame.stage5Prompt',
+        choices: [
+          {
+            label: 'javaneseGame.stage5A',
+            feedback: 'javaneseGame.feedback5A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 2, happy: -3 },
+          },
+          {
+            label: 'javaneseGame.stage5B',
+            feedback: 'javaneseGame.feedback5B',
+            good: false,
+            effects: { health: -25, hunger: -45, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'javaneseGame.stage6Title',
+        prompt: 'javaneseGame.stage6Prompt',
+        choices: [
+          {
+            label: 'javaneseGame.stage6A',
+            feedback: 'javaneseGame.feedback6A',
+            good: true,
+            effects: { health: 5, hunger: 8, bond: 20, happy: 14 },
+          },
+          {
+            label: 'javaneseGame.stage6B',
+            feedback: 'javaneseGame.feedback6B',
+            good: false,
+            effects: { health: -5, hunger: -10, bond: -8, happy: -53 },
+          },
+        ],
+      },
+    ],
+  },
+  'japanese-bobtail': {
+    breedId: 'japanese-bobtail',
+    prefix: 'japaneseBobtailGame',
+    returnTo: '/breeds/japanese-bobtail',
+    babyImg: 'assets/images/japanese-bobtail-baby.jpg',
+    matureImg: 'assets/images/japanese-bobtail-mature.jpg',
+    maturePos: 'center 20%',
+    stages: [
+      {
+        title: 'japaneseBobtailGame.stage1Title',
+        prompt: 'japaneseBobtailGame.stage1Prompt',
+        choices: [
+          {
+            label: 'japaneseBobtailGame.stage1A',
+            feedback: 'japaneseBobtailGame.feedback1A',
+            good: true,
+            effects: { health: 4, hunger: 18, bond: 6, happy: 5 },
+          },
+          {
+            label: 'japaneseBobtailGame.stage1B',
+            feedback: 'japaneseBobtailGame.feedback1B',
+            good: false,
+            effects: { health: -4, hunger: 0, bond: -18, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'japaneseBobtailGame.stage2Title',
+        prompt: 'japaneseBobtailGame.stage2Prompt',
+        choices: [
+          {
+            label: 'japaneseBobtailGame.stage2A',
+            feedback: 'japaneseBobtailGame.feedback2A',
+            good: true,
+            effects: { health: 5, hunger: 3, bond: 8, happy: 6 },
+          },
+          {
+            label: 'japaneseBobtailGame.stage2B',
+            feedback: 'japaneseBobtailGame.feedback2B',
+            good: false,
+            effects: { health: -15, hunger: -3, bond: -8, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'japaneseBobtailGame.stage3Title',
+        prompt: 'japaneseBobtailGame.stage3Prompt',
+        choices: [
+          {
+            label: 'japaneseBobtailGame.stage3A',
+            feedback: 'japaneseBobtailGame.feedback3A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 3, happy: 2 },
+          },
+          {
+            label: 'japaneseBobtailGame.stage3B',
+            feedback: 'japaneseBobtailGame.feedback3B',
+            good: false,
+            effects: { health: -55, hunger: 0, bond: -5, happy: -10 },
+          },
+        ],
+      },
+      {
+        title: 'japaneseBobtailGame.stage4Title',
+        prompt: 'japaneseBobtailGame.stage4Prompt',
+        choices: [
+          {
+            label: 'japaneseBobtailGame.stage4A',
+            feedback: 'japaneseBobtailGame.feedback4A',
+            good: true,
+            effects: { health: 3, hunger: 16, bond: 5, happy: 3 },
+          },
+          {
+            label: 'japaneseBobtailGame.stage4B',
+            feedback: 'japaneseBobtailGame.feedback4B',
+            good: false,
+            effects: { health: -12, hunger: -35, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'japaneseBobtailGame.stage5Title',
+        prompt: 'japaneseBobtailGame.stage5Prompt',
+        choices: [
+          {
+            label: 'japaneseBobtailGame.stage5A',
+            feedback: 'japaneseBobtailGame.feedback5A',
+            good: true,
+            effects: { health: 14, hunger: 0, bond: 2, happy: -3 },
+          },
+          {
+            label: 'japaneseBobtailGame.stage5B',
+            feedback: 'japaneseBobtailGame.feedback5B',
+            good: false,
+            effects: { health: -25, hunger: -45, bond: -10, happy: -8 },
+          },
+        ],
+      },
+      {
+        title: 'japaneseBobtailGame.stage6Title',
+        prompt: 'japaneseBobtailGame.stage6Prompt',
+        choices: [
+          {
+            label: 'japaneseBobtailGame.stage6A',
+            feedback: 'japaneseBobtailGame.feedback6A',
+            good: true,
+            effects: { health: 5, hunger: 8, bond: 20, happy: 14 },
+          },
+          {
+            label: 'japaneseBobtailGame.stage6B',
+            feedback: 'japaneseBobtailGame.feedback6B',
             good: false,
             effects: { health: -5, hunger: -10, bond: -8, happy: -53 },
           },
