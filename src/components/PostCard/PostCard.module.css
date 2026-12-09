@@ -26,9 +26,10 @@
 .text { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.actions { display: flex; align-items: center; gap: 8px; }
 
-/* 肉球按鈕：按過的變成實心深色 */
-.paw {
+/* 肉球、回覆按鈕（圓角小膠囊）：肉球按過的變實心；回覆展開時變淺底 */
+.pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -42,12 +43,14 @@
   box-shadow: var(--shadow);
   transition: background-color .15s, color .15s, transform .15s var(--ease), box-shadow .15s var(--ease);
 }
-.paw svg { width: 22px; height: 22px; }
-.paw:hover,
-.paw:focus-visible { background: var(--surface-inset); transform: translate(-2px, -2px); box-shadow: var(--shadow-hover); }
-.paw.isOn { color: var(--text-on-accent); background: var(--accent-primary); }
-.paw.isOn:hover,
-.paw.isOn:focus-visible { background: var(--text-primary); }
+.pill svg { width: 22px; height: 22px; }
+.pill:hover,
+.pill:focus-visible { background: var(--surface-inset); transform: translate(-2px, -2px); box-shadow: var(--shadow-hover); }
+.pill.isOn { color: var(--text-on-accent); background: var(--accent-primary); }
+.pill.isOn:hover,
+.pill.isOn:focus-visible { background: var(--text-primary); }
+.pill.isOpen { background: var(--surface-inset); }
+.pill:active { transform: translate(1px, 1px); box-shadow: var(--shadow-press); }
 
 .confirm { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .danger { font-weight: 700; }

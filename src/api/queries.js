@@ -149,6 +149,7 @@ export const useDeletePost = () => {
       return { previous };
     },
     onError: (_err, _id, context) => queryClient.setQueryData(['posts'], context?.previous),
+    onSuccess: (_data, id) => queryClient.removeQueries({ queryKey: ['replies', id] }),
   });
 };
 
@@ -170,5 +171,78 @@ export const useTogglePaw = () => {
       return { previous };
     },
     onError: (_err, _vars, context) => queryClient.setQueryData(['posts'], context?.previous),
+  });
+};
+
+/* ---------- 聊天室的回覆（只有一層，不能回覆回覆） ---------- */
+// 一篇貼文的回覆，舊的在上面；open = false 時先不讀（展開回覆區才讀）
+//   const { data: replies = [] } = useReplies(post.id, open);
+export const useReplies = (postId, enabled = true) => useQuery({
+  queryKey: ['replies', postId],
+  queryFn: () => community.getReplies(postId),
+  staleTime: 30 * 1000,
+  enabled,
+});
+
+// 貼文卡片上的回覆數 +n（貼文列表有讀過才改）
+const bumpReplyCount = (queryClient, postId, n) => queryClient.setQueryData(['posts'], (old) => old?.map((p) => (
+  p.id !== postId ? p : { ...p, replyCount: Math.max(0, (p.replyCount || 0) + n) }
+)));
+
+// 回覆一篇貼文：成功後接在最後面，貼文的回覆數 +1
+//   const addReply = useAddReply(post.id);
+//   addReply.mutate(text)
+export const useAddReply = (postId) => {
+  const user = useSelector(selectUser);
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (text) => community.addReply(user, postId, text),
+    onSuccess: (saved) => {
+      queryClient.setQueryData(['replies', postId], (old = []) => [...old, saved]);
+      bumpReplyCount(queryClient, postId, 1);
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['replies', postId] }),
+  });
+};
+
+// 刪除自己的回覆：先從畫面拿掉、回覆數 -1，失敗再還原
+//   deleteReply.mutate(reply.id)
+export const useDeleteReply = (postId) => {
+  const user = useSelector(selectUser);
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (replyId) => community.deleteReply(user, postId, replyId),
+    onMutate: async (replyId) => {
+      await queryClient.cancelQueries({ queryKey: ['replies', postId] });
+      const previous = queryClient.getQueryData(['replies', postId]);
+      queryClient.setQueryData(['replies', postId], (old = []) => old.filter((r) => r.id !== replyId));
+      bumpReplyCount(queryClient, postId, -1);
+      return { previous };
+    },
+    onError: (_err, _id, context) => {
+      queryClient.setQueryData(['replies', postId], context?.previous);
+      bumpReplyCount(queryClient, postId, 1);
+    },
+  });
+};
+
+// 幫回覆按肉球：按下去數字馬上變，失敗再還原
+//   toggleReplyPaw.mutate({ id: reply.id, on: true })
+export const useToggleReplyPaw = (postId) => {
+  const user = useSelector(selectUser);
+  const queryClient = useQueryClient();
+  const me = user?.uid || user?.email;
+  return useMutation({
+    mutationFn: ({ id, on }) => community.setReplyPaw(user, postId, id, on),
+    onMutate: async ({ id, on }) => {
+      await queryClient.cancelQueries({ queryKey: ['replies', postId] });
+      const previous = queryClient.getQueryData(['replies', postId]);
+      queryClient.setQueryData(['replies', postId], (old = []) => old.map((r) => (r.id !== id ? r : {
+        ...r,
+        paws: on ? [...new Set([...r.paws, me])] : r.paws.filter((u) => u !== me),
+      })));
+      return { previous };
+    },
+    onError: (_err, _vars, context) => queryClient.setQueryData(['replies', postId], context?.previous),
   });
 };
