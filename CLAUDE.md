@@ -76,7 +76,7 @@ legacy/                    舊版網站（移植參考用，不要修改）
 
 | 網址 | 頁面元件 | 負責 | 舊版參考 | 狀態 |
 |---|---|---|---|---|
-| `/` | `pages/HomePage` | 組員 A | `legacy/index.html`、`home.css`、`home.js` | ✅ 完成（搜尋、建議標籤篩選、貓房間輪播、冷知識卡片） |
+| `/` | `pages/HomePage` | 組員 A | `legacy/index.html`、`home.css`、`home.js` | ✅ 完成（搜尋、建議標籤篩選、貓咪房間、冷知識卡片、聊天室最新貼文） |
 | `/breeds` | `pages/BreedsPage` | 組員 A | `legacy/breeds.html` | ✅ 完成（篩選＋收藏＋layout 動畫） |
 | `/breeds/:breedId` | `pages/BreedDetailPage` | 組員 A | — | ✅ 完成（沒有完整頁的品種自動產生基本頁） |
 | `/breeds/品種id`（16 個品種都有完整頁，見下方） | `pages/BreedDetailPage/FullBreedView`（設定在 `breedDetailConfigs.js`） | 組員 B | `legacy/ragdoll.html`、`ragdoll.css`、`ragdoll.js` | ✅ 16 隻完成（毛色切換、部位介紹、分頁、迷思視窗、收藏、相似品種推薦） |
@@ -90,7 +90,7 @@ legacy/                    舊版網站（移植參考用，不要修改）
 **品種清單（共 16 個；另外在考慮要做到 18 隻，或拿掉還沒有手繪圖的塞爾凱克、挪威森林、俄羅斯藍貓）**
 - **完整介紹頁＋養成遊戲（16）**：`ragdoll` 布偶貓、`british-shorthair` 英國短毛貓、`maine-coon` 緬因貓、`norwegian-forest` 挪威森林貓、`bengal` 孟加拉貓、`sphynx` 無毛貓、`selkirk-rex` 塞爾凱克捲毛貓、`munchkin` 曼赤肯貓、`scottish-fold` 蘇格蘭摺耳貓、`american-shorthair` 美國短毛貓、`siamese` 暹羅貓、`russian-blue` 俄羅斯藍貓、`turkish-angora` 土耳其安哥拉貓、`asian` 亞洲貓、`javanese` 爪哇貓（又稱東方長毛貓，早期曾被稱為「安哥拉貓」，和土耳其安哥拉貓是不同品種）、`japanese-bobtail` 日本短尾貓（2026-12 新增）。
 - 新增品種的步驟：`breeds.json` 加一筆 → 字典加上同前綴的文字 → `breedDetailConfigs.js` 加設定（照片放 `public/assets/images/`，`img` 留空會顯示向量貓）→ 要遊戲就在 `gameConfigs.js` 加設定，再到 `breedDetailConfigs.js` 補 `gameTo`。相似品種推薦用 `reasonKey`。
-- **貓咪房間手繪圖**：放在 `public/assets/images/scene/品種id.png`（去背、裁掉透明邊、長邊 400px），位置寫在 `breeds.json` 的 `scene`。目前還沒有手繪圖、先用向量貓的：塞爾凱克捲毛貓、挪威森林貓、俄羅斯藍貓。
+- **貓咪房間手繪圖**：放在 `public/assets/images/scene/品種id.png`（去背、裁掉透明邊、長邊 400px），位置寫在 `breeds.json` 的 `scene`；同一張圖也會放在品種卡片左邊。目前還沒有手繪圖、先用向量貓的：塞爾凱克捲毛貓、挪威森林貓、俄羅斯藍貓。
 - 待補：照片要確認來源與授權；俄羅斯藍貓有 3 張照片超過 1 MB，要壓到 300 KB 以下。
 
 | 共用檔案 | 修改規則 |
@@ -249,7 +249,7 @@ import styles from './BreedCard.module.css';
 - 做好完整介紹頁時，在 `src/pages/BreedDetailPage/breedDetailConfigs.js` 加一段設定（照抄 `ragdoll` 那段改 key 和圖片），字典加上同樣前綴的文字，品種卡片會自動標成「有完整介紹」。要有養成遊戲就在 `src/pages/GamePage/gameConfigs.js` 加一段，網址是 `/game/品種id`。
 - 「相似品種推薦」（`recommendations`）的 `id` 只能用 `breeds.json` 裡有的品種，不然那張卡片不會出現。
 - 品種照片放 `public/assets/images/`，檔名用 `品種-毛色.jpg`、`品種-baby.jpg`、`品種-mature.jpg`，單張盡量 300 KB 以下；要用可以免費使用的圖（例如 Unsplash、Pexels），並記下來源。
-- 想讓牠出現在貓咪房間：加上 `"scene": { "x": 36, "y": 84, "w": 11, "image": "" }`（x、y 是貓腳底位置百分比，w 是寬度百分比，image 是 `public` 裡的圖片路徑，留空用向量貓）。
+- 想讓牠出現在貓咪房間：加上 `"scene": { "x": 36, "y": 84, "w": 11, "image": "" }`（x、y 是貓腳底位置百分比，w 是寬度百分比，image 是 `public` 裡的圖片路徑，留空用向量貓）。趴姿這種很寬的圖，再加 `"cardPos": "100% 0%"`：品種卡片會裁成方形頭像、保留這一側（臉在右邊用 `100% 0%`、在左邊用 `0% 0%`）；沒寫就整隻貓縮放放進去。想讓臉在正中間又放大，改寫 `"cardFocus": "9% 23%", "cardHeight": 210`（臉在原圖的位置、圖要顯示幾 px 高，例如暹羅貓）。
 
 ### `knowledge.json`
 - `categories`（分類）和 `items`（題目），英文版一樣加 `_en`。
