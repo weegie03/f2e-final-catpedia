@@ -1,6 +1,6 @@
 // 首頁 /：給還不認識貓的人一間可以逛的貓咪房間
 // ① 貓咪房間主視覺（搜尋、標籤、逛逛貓咪房間、了解更多；第一次進站有三步驟導覽）
-// ② 貓咪冷知識（看圖認識貓：點部位進冷知識頁）③ 貓咪品種輪播 ④ 貓咪聊天室最新貼文
+// ② 貓咪冷知識（看圖認識貓：點部位進冷知識頁）③ 貓咪聊天室最新貼文
 // 區塊之間用 InkGap 引導線連起來
 import { useCallback, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -13,7 +13,6 @@ import { reduceMotion } from '../../utils/storage';
 import HeroRoom from './HeroRoom';
 import HomeChat from './HomeChat';
 import KnowledgeCat from './KnowledgeCat';
-import RoomCarousel from './RoomCarousel';
 import styles from './HomePage.module.css';
 
 export default function HomePage() {
@@ -65,20 +64,7 @@ export default function HomePage() {
       </section>
       <InkGap />
 
-      {/* ③ 貓咪品種輪播 */}
-      <section className={`section ${styles.catRoom}`} aria-labelledby="roomTitle">
-        <div className="container">
-          <Reveal as="header" className="section-head">
-            <span className="eyebrow">Cat Room</span>
-            <Html as="h2" id="roomTitle" k="room.title" vars={{ n: breeds.length || 13 }} />
-            <p>{t('room.desc')}</p>
-          </Reveal>
-          <Reveal>{breeds.length ? <RoomCarousel breeds={breeds} /> : stateMsg}</Reveal>
-        </div>
-      </section>
-      <InkGap />
-
-      {/* ④ 貓咪聊天室最新貼文 */}
+      {/* ③ 貓咪聊天室最新貼文 */}
       <HomeChat />
     </>
   );
