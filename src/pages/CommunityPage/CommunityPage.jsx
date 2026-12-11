@@ -2,7 +2,7 @@
 // 發文時可以標一個品種 → 那篇也會出現在那個品種介紹頁的「貓奴們在聊」
 // 網址 ?breed=ragdoll 記住目前篩選的品種（從品種頁點「看更多」會帶過來）
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import PostCard from '../../components/PostCard/PostCard';
 import Reveal from '../../components/Reveal/Reveal';
@@ -49,6 +49,10 @@ export default function CommunityPage() {
     <>
       <section className={styles.hero}>
         <div className="container">
+          <nav className="breadcrumb" aria-label={t('breadcrumb')}>
+            <Link to="/">{t('nav.home')}</Link> <span aria-hidden="true">›</span>{' '}
+            <span aria-current="page">{t('community.crumb')}</span>
+          </nav>
           <span className="eyebrow">Community</span>
           <Html as="h1" k="community.title" />
           <p>{t('community.desc')}</p>

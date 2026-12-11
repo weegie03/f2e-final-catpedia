@@ -1,5 +1,5 @@
 /* 關於本站（從舊版 about.css 搬過來） */
-.hero { padding-block: clamp(32px, 6vw, 64px) 0; text-align: center; }
+.hero { padding-block: 32px 0; text-align: center; }
 .lead { max-width: 640px; margin: 16px auto 0; }
 
 /* ---------- 網站主軸 ---------- */

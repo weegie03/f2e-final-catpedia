@@ -7,51 +7,8 @@
   padding: 16px;
 }
 
-/* 左邊的圖框：手繪貓（還沒畫的品種用向量貓） */
-.cover {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 112px;
-  overflow: hidden;
-  background: var(--bg-alt);
-  border: 1.5px dashed var(--accent-primary);
-  border-radius: var(--radius-card);
-}
-.cover img,
-.cover svg { transition: transform .3s var(--ease); }
-/* 坐著、站著的貓：整隻放進去 */
-.cover img {
-  display: block;
-  width: 100%;
-  max-height: 170px;
-  padding: 0 8px;
-  object-fit: contain;
-}
-/* 趴著的貓（很寬）：裁成一塊方形頭像，依 --pos 保留臉那一側 */
-.isCrop img {
-  height: 130px;
-  max-height: none;
-  padding: 0;
-  object-fit: cover;
-  object-position: var(--pos, center top);
-}
-/* 指定臉的位置：圖放大到 --h 高，臉（--fx --fy）對準圖框中間偏上 */
-.isFocus { position: relative; }
-.isFocus img {
-  position: absolute;
-  top: calc(50% - 34px);
-  left: 50%;
-  width: auto;
-  max-width: none;
-  height: var(--h);
-  max-height: none;
-  padding: 0;
-  translate: calc(var(--fx) * -1) calc(var(--fy) * -1);
-}
-.cover svg { width: 76px; }
-.card:hover .cover img { transform: scale(1.06); }
-.card:hover .cover svg { transform: rotate(-8deg) scale(1.08); }
+/* 左邊的圖框（BreedThumb）：撐滿卡片高度 */
+.cover { align-self: stretch; }
 
 .body { display: flex; flex-direction: column; min-width: 0; padding-right: 40px; }
 

@@ -1,3 +1,6 @@
+/* 跟其他頁一樣：麵包屑緊貼導覽列下方 */
+.page { padding-block: 32px clamp(48px, 8vw, 96px); }
+
 /* === 尚未建置完整頁的品種基本介紹卡 === */
 .card {
   display: grid;

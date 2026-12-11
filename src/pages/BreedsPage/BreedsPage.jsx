@@ -1,4 +1,4 @@
-// 品種總覽頁 /breeds：① 貓咪房間 ② 篩選 ③ 全部品種卡片
+// 品種總覽頁 /breeds：標題、篩選、全部品種卡片
 // 篩選時卡片用 Framer Motion 的 layout 動畫：留下來的卡片滑到新位置，被篩掉的縮小淡出
 // 從品種介紹頁「回到卡片」或按瀏覽器上一頁回來時（location.state.focusBreed），捲到那張卡片並閃一下
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -63,27 +63,17 @@ export default function BreedsPage() {
 
   return (
     <>
-      {/* ① 貓咪房間 */}
-      <section className={styles.hero} aria-labelledby="breedsTitle">
+      {/* 標題 + 篩選 + 全部品種（貓咪房間只放在首頁，這頁專心找品種） */}
+      <section className={styles.page} aria-labelledby="breedsTitle">
         <div className="container">
           <nav className="breadcrumb" aria-label={t('breadcrumb')}>
             <Link to="/">{t('nav.home')}</Link> <span aria-hidden="true">›</span>{' '}
             <span aria-current="page">{t('breeds.crumb')}</span>
           </nav>
-          <span className="eyebrow">Breeds</span>
-          <Html as="h1" id="breedsTitle" k="breeds.title" />
-          <p className={styles.desc}>{t('breeds.desc')}</p>
-          <div className={styles.scene}><CatScene breeds={breeds} /></div>
-        </div>
-      </section>
-
-      {/* ② ③ 篩選 + 全部品種 */}
-      <section className="section" aria-labelledby="breedsListTitle">
-        <div className="container">
           <header className="section-head">
-            <span className="eyebrow">All breeds</span>
-            <h2 id="breedsListTitle">{t('breeds.listTitle')}</h2>
-            <p>{t('breeds.listDesc', { n: breeds.length })}</p>
+            <span className="eyebrow">Breeds</span>
+            <Html as="h1" id="breedsTitle" k="breeds.title" />
+            <p>{t('breeds.desc', { n: breeds.length || 16 })}</p>
           </header>
 
           <BreedFilter

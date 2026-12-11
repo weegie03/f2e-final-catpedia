@@ -1,9 +1,7 @@
-/* ① 貓咪房間 */
-.hero { padding-top: clamp(32px, 6vw, 64px); text-align: center; }
-.desc { margin-top: 8px; }
-.scene { margin-top: 32px; }
+/* 標題區：麵包屑下面就是標題，上方留白跟其他頁一樣 */
+.page { padding-block: 32px clamp(48px, 8vw, 96px); }
 
-/* ③ 全部品種：電腦 3 欄、平板 2 欄、手機 1 欄 */
+/* 全部品種：電腦 3 欄、平板 2 欄、手機 1 欄 */
 .count { margin-bottom: 16px; color: var(--text-secondary); }
 .grid {
   display: grid;

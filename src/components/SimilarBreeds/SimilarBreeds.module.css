@@ -17,18 +17,8 @@
   text-decoration: none;
 }
 
-.art {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 88px;
-  height: 88px;
-  background: var(--bg-alt);
-  border: 1.5px dashed var(--accent-primary);
-  border-radius: var(--radius-card);
-}
-
-.art svg { width: 76px; }
+/* 手繪貓小圖（BreedThumb），跟品種卡片同一套裁切 */
+.art { height: 140px; }
 
 .details {
   display: grid;

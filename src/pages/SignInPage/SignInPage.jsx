@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import CatArt from '../../components/CatArt/CatArt';
+import RandomCat from './RandomCat';
 import Icon from '../../components/Icon/Icon';
 import { useToast } from '../../components/Toast/ToastProvider';
 import { useI18n } from '../../i18n/useI18n';
@@ -86,10 +86,14 @@ export default function SignInPage() {
   /* ---------- 已登入 ---------- */
   if (user) {
     return (
-      <section className="section">
+      <section className={styles.page}>
         <div className={`container ${styles.wrap}`}>
+          <nav className="breadcrumb" aria-label={t('breadcrumb')}>
+            <Link to="/">{t('nav.home')}</Link> <span aria-hidden="true">›</span>{' '}
+            <span aria-current="page">{t('nav.signin')}</span>
+          </nav>
           <div className={`sketch-card ${styles.card}`}>
-            <CatArt look={{ color: 'var(--accent-secondary)', pattern: 'bicolor' }} className={styles.cat} />
+            <RandomCat fallbackLook={{ color: 'var(--accent-secondary)', pattern: 'bicolor' }} />
             <h1>{t('signin.hi', { name: user.name })}</h1>
             <div className={styles.actions}>
               <Link className="btn" to="/profile">{t('signin.toProfile')}</Link>
@@ -109,76 +113,90 @@ export default function SignInPage() {
 
   /* ---------- 登入 / 註冊表單 ---------- */
   return (
-    <section className="section">
+    <section className={styles.page}>
       <div className={`container ${styles.wrap}`}>
-        <div className={`sketch-card ${styles.card}`}>
-          <CatArt look={{ color: 'var(--accent-primary)', pattern: 'tabby' }} className={styles.cat} />
-          <h1>{t(mode === 'login' ? 'signin.welcome' : 'signin.signupTitle')}</h1>
-          <p>{t('signin.intro')}</p>
-          <ul className={styles.perks}>
-            {PERKS.map((p) => (
-              <li key={p.key} className={styles.perk}>
-                <Icon name={p.icon} />
-                <span>{t(p.key)}</span>
-              </li>
-            ))}
-          </ul>
+        <nav className="breadcrumb" aria-label={t('breadcrumb')}>
+          <Link to="/">{t('nav.home')}</Link> <span aria-hidden="true">›</span>{' '}
+          <span aria-current="page">{t('nav.signin')}</span>
+        </nav>
+        {/* 電腦：左邊貓＋標題＋說明、右邊表單；手機：貓＋標題 → 表單 → 說明。一進來就看得到 email、密碼 */}
+        <div className={`sketch-card ${styles.card} ${styles.split}`}>
+          <div className={styles.head}>
+            <RandomCat fallbackLook={{ color: 'var(--accent-primary)', pattern: 'tabby' }} />
+            <h1>{t(mode === 'login' ? 'signin.welcome' : 'signin.signupTitle')}</h1>
+          </div>
 
-          <form className={styles.form} onSubmit={onSubmit} noValidate>
-            {mode === 'signup' && (
+          <div className={styles.about}>
+            <p>{t('signin.intro')}</p>
+            <ul className={styles.perks}>
+              {PERKS.map((p) => (
+                <li key={p.key} className={styles.perk}>
+                  <Icon name={p.icon} />
+                  <span>{t(p.key)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.note}>{t('signin.noRealEmail')}</p>
+          </div>
+
+          <div className={styles.main}>
+            <form className={styles.form} onSubmit={onSubmit} noValidate>
+              {mode === 'signup' && (
+                <div className={styles.field}>
+                  <label htmlFor="name">{t('signin.name')}</label>
+                  <input id="name" className={styles.input} value={form.name} onChange={update('name')}
+                    autoComplete="nickname" aria-invalid={Boolean(errors.name)} aria-describedby="nameErr" />
+                  <p id="nameErr" className={styles.error}>{errorText('name')}</p>
+                </div>
+              )}
               <div className={styles.field}>
-                <label htmlFor="name">{t('signin.name')}</label>
-                <input id="name" className={styles.input} value={form.name} onChange={update('name')}
-                  autoComplete="nickname" aria-invalid={Boolean(errors.name)} aria-describedby="nameErr" />
-                <p id="nameErr" className={styles.error}>{errorText('name')}</p>
+                <label htmlFor="email">{t('signin.email')}</label>
+                <input id="email" type="email" className={styles.input} value={form.email} onChange={update('email')}
+                  autoComplete="email" aria-invalid={Boolean(errors.email)} aria-describedby="emailErr emailHint" />
+                {mode === 'signup' && <p id="emailHint" className={styles.hint}>{t('signin.emailHint')}</p>}
+                <p id="emailErr" className={styles.error}>{errorText('email')}</p>
               </div>
-            )}
-            <div className={styles.field}>
-              <label htmlFor="email">{t('signin.email')}</label>
-              <input id="email" type="email" className={styles.input} value={form.email} onChange={update('email')}
-                autoComplete="email" aria-invalid={Boolean(errors.email)} aria-describedby="emailErr" />
-              <p id="emailErr" className={styles.error}>{errorText('email')}</p>
-            </div>
-            <div className={styles.field}>
-              <label htmlFor="password">{t('signin.password')}</label>
-              <div className={styles.pwRow}>
-                <input id="password" type={showPw ? 'text' : 'password'} className={styles.input} value={form.password}
-                  onChange={update('password')} autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                  aria-invalid={Boolean(errors.password)} aria-describedby="pwErr pwHint" />
-                {/* 眼睛圖示：密碼隱藏時是睜開的眼睛（按下顯示），顯示時是劃掉的眼睛（按下隱藏） */}
-                <button type="button" className={`tag ${styles.pwToggle}`} aria-pressed={showPw}
-                  aria-label={t(showPw ? 'signin.hidePw' : 'signin.showPw')} title={t(showPw ? 'signin.hidePw' : 'signin.showPw')}
-                  onClick={() => setShowPw((v) => !v)}>
-                  <Icon name={showPw ? 'eyeOff' : 'eye'} />
+              <div className={styles.field}>
+                <label htmlFor="password">{t('signin.password')}</label>
+                <div className={styles.pwRow}>
+                  <input id="password" type={showPw ? 'text' : 'password'} className={styles.input} value={form.password}
+                    onChange={update('password')} autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                    aria-invalid={Boolean(errors.password)} aria-describedby="pwErr pwHint" />
+                  {/* 眼睛圖示：密碼隱藏時是睜開的眼睛（按下顯示），顯示時是劃掉的眼睛（按下隱藏） */}
+                  <button type="button" className={`tag ${styles.pwToggle}`} aria-pressed={showPw}
+                    aria-label={t(showPw ? 'signin.hidePw' : 'signin.showPw')} title={t(showPw ? 'signin.hidePw' : 'signin.showPw')}
+                    onClick={() => setShowPw((v) => !v)}>
+                    <Icon name={showPw ? 'eyeOff' : 'eye'} />
+                  </button>
+                </div>
+                <p id="pwHint" className={styles.hint}>{t('signin.pwHint')}</p>
+                <p id="pwErr" className={styles.error}>{errorText('password')}</p>
+              </div>
+
+              <button type="submit" className={`btn ${busy ? 'is-loading' : ''}`} disabled={busy}>
+                {busy
+                  ? t(mode === 'login' ? 'signin.loadingLogin' : 'signin.loadingSignup')
+                  : t(mode === 'login' ? 'signin.submitLogin' : 'signin.submitSignup')}
+              </button>
+            </form>
+
+            <p>
+              {mode === 'login' ? (
+                <button type="button" className="text-btn" onClick={() => { setMode('signup'); setErrors({}); }}>
+                  {t('signin.signup')}
                 </button>
-              </div>
-              <p id="pwHint" className={styles.hint}>{t('signin.pwHint')}</p>
-              <p id="pwErr" className={styles.error}>{errorText('password')}</p>
-            </div>
-
-            <button type="submit" className={`btn ${busy ? 'is-loading' : ''}`} disabled={busy}>
-              {busy
-                ? t(mode === 'login' ? 'signin.loadingLogin' : 'signin.loadingSignup')
-                : t(mode === 'login' ? 'signin.submitLogin' : 'signin.submitSignup')}
-            </button>
-          </form>
-
-          <p>
-            {mode === 'login' ? (
-              <button type="button" className="text-btn" onClick={() => { setMode('signup'); setErrors({}); }}>
-                {t('signin.signup')}
-              </button>
-            ) : (
-              <button type="button" className="text-btn" onClick={() => { setMode('login'); setErrors({}); }}>
-                {t('signin.login')}
-              </button>
-            )}
-            {' · '}
-            <button type="button" className="text-btn" onClick={fillDemo}>{t('signin.fillDemo')}</button>
-          </p>
-          <p className={styles.hint}>
-            {t(isDemoMode ? 'signin.demoMode' : 'signin.demoAccount', { email: DEMO_ACCOUNT.email, pw: DEMO_ACCOUNT.password })}
-          </p>
+              ) : (
+                <button type="button" className="text-btn" onClick={() => { setMode('login'); setErrors({}); }}>
+                  {t('signin.login')}
+                </button>
+              )}
+              {' · '}
+              <button type="button" className="text-btn" onClick={fillDemo}>{t('signin.fillDemo')}</button>
+            </p>
+            <p className={styles.hint}>
+              {t(isDemoMode ? 'signin.demoMode' : 'signin.demoAccount', { email: DEMO_ACCOUNT.email, pw: DEMO_ACCOUNT.password })}
+            </p>
+          </div>
         </div>
       </div>
     </section>

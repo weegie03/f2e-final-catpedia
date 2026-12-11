@@ -122,6 +122,12 @@ export default function ProfilePage() {
     <>
       {/* ① 會員資訊 */}
       <section className={styles.hero}>
+        <div className="container">
+          <nav className="breadcrumb" aria-label={t('breadcrumb')}>
+            <Link to="/">{t('nav.home')}</Link> <span aria-hidden="true">›</span>{' '}
+            <span aria-current="page">{t('nav.profile')}</span>
+          </nav>
+        </div>
         <div className={`container ${styles.heroInner}`}>
           <CatArt look={{ color: 'var(--surface-paper)', pattern: 'point', fluffy: true }} className={styles.avatar} />
           <div className={styles.heroText}>
@@ -148,6 +154,13 @@ export default function ProfilePage() {
           <header className={styles.head}>
             <h2 id="favTitle">{t('profile.favTitle')}</h2>
             <span className={styles.muted}>{t('profile.favCount', { n: favBreeds.length })}</span>
+            {/* 已經有收藏時，標題旁放一顆回品種頁的按鈕（沒收藏時下面的空狀態已經有按鈕） */}
+            {favBreeds.length > 0 && (
+              <Link className={`btn btn--paper ${styles.headBtn}`} to="/breeds">
+                <Icon name="cat" className={styles.btnIcon} />
+                {t('profile.moreBreeds')}
+              </Link>
+            )}
           </header>
 
           {favLoading && <p className="state-msg">{t('profile.loading')}</p>}

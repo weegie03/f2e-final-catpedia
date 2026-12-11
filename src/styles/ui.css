@@ -82,7 +82,8 @@
 }
 
 /* 麵包屑（目前位置） */
-.breadcrumb { margin-bottom: 16px; color: var(--accent-primary); }
+/* 麵包屑：全站統一放在內容區左上角（標題置中的頁面也一樣靠左），頁面上方留白 32px 由各頁的第一個區塊負責 */
+.breadcrumb { margin-bottom: 16px; color: var(--accent-primary); text-align: left; }
 .breadcrumb a { color: var(--text-primary); }
 .breadcrumb a:hover { color: var(--accent-primary); }
 

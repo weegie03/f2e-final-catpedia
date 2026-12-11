@@ -77,20 +77,20 @@ legacy/                    舊版網站（移植參考用，不要修改）
 | 網址 | 頁面元件 | 負責 | 舊版參考 | 狀態 |
 |---|---|---|---|---|
 | `/` | `pages/HomePage` | 組員 A | `legacy/index.html`、`home.css`、`home.js` | ✅ 完成（搜尋、建議標籤篩選、貓咪房間、冷知識卡片、聊天室最新貼文） |
-| `/breeds` | `pages/BreedsPage` | 組員 A | `legacy/breeds.html` | ✅ 完成（篩選＋收藏＋layout 動畫） |
+| `/breeds` | `pages/BreedsPage` | 組員 A | `legacy/breeds.html` | ✅ 完成（篩選＋收藏＋layout 動畫；貓咪房間只放首頁） |
 | `/breeds/:breedId` | `pages/BreedDetailPage` | 組員 A | — | ✅ 完成（沒有完整頁的品種自動產生基本頁） |
 | `/breeds/品種id`（16 個品種都有完整頁，見下方） | `pages/BreedDetailPage/FullBreedView`（設定在 `breedDetailConfigs.js`） | 組員 B | `legacy/ragdoll.html`、`ragdoll.css`、`ragdoll.js` | ✅ 16 隻完成（毛色切換、部位介紹、分頁、迷思視窗、收藏、相似品種推薦） |
 | `/game/品種id`（16 個品種） | `pages/GamePage`（設定在 `gameConfigs.js`） | 組員 B | `legacy/ragdoll_game.html`、`.css`、`.js` | ✅ 完成（6 關選擇、四項數值、多種結局，結束時存紀錄到我的貓窩） |
 | `/knowledge` | `pages/KnowledgePage` | 組員 A | `legacy/knowledge.html` | ✅ 完成（分類頁籤、文章、表格、翻牌測驗；網址記住分類） |
 | `/about` | `pages/AboutPage` | 組員 A | `legacy/about.html` | ✅ 完成 |
-| `/signin` | `pages/SignInPage` | 組員 A | `legacy/signin.html` | ✅ 功能完成，版面可再美化 |
+| `/signin` | `pages/SignInPage` | 組員 A | `legacy/signin.html` | ✅ 完成（不顯示頁尾；每次隨機一隻手繪貓） |
 | `/profile` | `pages/ProfilePage` | 組員 A | — | ✅ 完成（要登入） |
 | 其他 | `pages/NotFoundPage` | — | — | ✅ |
 
 **品種清單（共 16 個；另外在考慮要做到 18 隻，或拿掉還沒有手繪圖的塞爾凱克、挪威森林、俄羅斯藍貓）**
 - **完整介紹頁＋養成遊戲（16）**：`ragdoll` 布偶貓、`british-shorthair` 英國短毛貓、`maine-coon` 緬因貓、`norwegian-forest` 挪威森林貓、`bengal` 孟加拉貓、`sphynx` 無毛貓、`selkirk-rex` 塞爾凱克捲毛貓、`munchkin` 曼赤肯貓、`scottish-fold` 蘇格蘭摺耳貓、`american-shorthair` 美國短毛貓、`siamese` 暹羅貓、`russian-blue` 俄羅斯藍貓、`turkish-angora` 土耳其安哥拉貓、`asian` 亞洲貓、`javanese` 爪哇貓（又稱東方長毛貓，早期曾被稱為「安哥拉貓」，和土耳其安哥拉貓是不同品種）、`japanese-bobtail` 日本短尾貓（2026-12 新增）。
 - 新增品種的步驟：`breeds.json` 加一筆 → 字典加上同前綴的文字 → `breedDetailConfigs.js` 加設定（照片放 `public/assets/images/`，`img` 留空會顯示向量貓）→ 要遊戲就在 `gameConfigs.js` 加設定，再到 `breedDetailConfigs.js` 補 `gameTo`。相似品種推薦用 `reasonKey`。
-- **貓咪房間手繪圖**：放在 `public/assets/images/scene/品種id.png`（去背、裁掉透明邊、長邊 400px），位置寫在 `breeds.json` 的 `scene`；同一張圖也會放在品種卡片左邊。目前還沒有手繪圖、先用向量貓的：塞爾凱克捲毛貓、挪威森林貓、俄羅斯藍貓。
+- **貓咪房間手繪圖**：放在 `public/assets/images/scene/品種id.png`（去背、裁掉透明邊、長邊 400px），位置寫在 `breeds.json` 的 `scene`；同一張圖也會放在品種卡片、相似品種推薦（`BreedThumb`），登入頁也會隨機挑一張。目前還沒有手繪圖、先用向量貓的：塞爾凱克捲毛貓、挪威森林貓、俄羅斯藍貓。
 - 待補：照片要確認來源與授權；俄羅斯藍貓有 3 張照片超過 1 MB，要壓到 300 KB 以下。
 
 | 共用檔案 | 修改規則 |
@@ -196,7 +196,7 @@ import styles from './BreedCard.module.css';
 | `.btn`、`.btn--paper`、`.is-loading` | 主要按鈕、次要按鈕、按鈕載入中 |
 | `.tag`、`.text-btn` | 標籤、像連結的文字按鈕 |
 | `.highlight` | 螢光筆底色 |
-| `.breadcrumb` | 麵包屑 |
+| `.breadcrumb` | 麵包屑：放在頁面第一個區塊 `.container` 的最上面，一律靠左；那個區塊上方留白 `32px`（不要用 `.section`，它上方留白太大） |
 | `.state-msg` | 載入中、空狀態、錯誤訊息的文字 |
 | `.sr-only` | 只給螢幕閱讀器讀的文字 |
 
@@ -205,12 +205,13 @@ import styles from './BreedCard.module.css';
 |---|---|
 | `<CatArt look={breed.look} />` | 手繪向量貓（取代舊版 `catSVG()`） |
 | `<Icon name="paw" />` | 線條圖示：paw、home、cat、book、info、user、arrow、search、clear、chevronDown、chevronLeft、chevronRight、flip、eye、eyeOff |
-| `<CatScene breeds={breeds} />` | 貓咪房間（首頁、品種頁共用） |
+| `<CatScene breeds={breeds} />` | 貓咪房間（首頁主視覺） |
+| `<BreedThumb breed={b} />` | 品種手繪小圖，照 `scene.cardPos`／`cardFocus` 裁切（品種卡片、相似品種推薦共用） |
 | `<BreedCard breed={b} />` | 品種卡片（含收藏按鈕） |
 | `<BreedFilter … />` | 品種篩選列 |
 | `<FavoriteButton breed={b} />` | 收藏肉球按鈕 |
 | `<Reveal>…</Reveal>` | 捲動到畫面時淡入（取代舊版 `.reveal`） |
-| `<InkGap label="…" />` | 區塊之間隨捲動畫出的引導線（首頁用，取代舊版 `.ink-gap`） |
+| `<InkGap label="…" />` | 區塊之間隨捲動畫出的引導線，捲進畫面時有一排貓腳印隨機走過（首頁用，取代舊版 `.ink-gap`） |
 | `<RequireAuth>…</RequireAuth>` | 包住需要登入的頁面 |
 | `<PagePlaceholder … />` | 新增頁面還沒做好時先放（目前所有頁面都已移植完成） |
 
