@@ -22,7 +22,7 @@ function BasicBreedPage({ breed }) {
   usePageTitle('breedDetail.pageTitle', { name });
 
   return (
-    <section className="section">
+    <section className={styles.page}>
       <div className="container">
         <nav className="breadcrumb" aria-label={t('breadcrumb')}>
           <Link to="/">{t('nav.home')}</Link> <span aria-hidden="true">›</span>{' '}

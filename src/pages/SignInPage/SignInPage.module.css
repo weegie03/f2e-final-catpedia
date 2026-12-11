@@ -1,4 +1,5 @@
-.wrap { display: grid; place-items: center; }
+.wrap { display: grid; justify-items: center; }
+.wrap > :global(.breadcrumb) { justify-self: stretch; }
 .card {
   display: grid;
   justify-items: center;
@@ -8,7 +9,40 @@
   text-align: center;
 }
 .cat { width: 110px; }
+/* 隨機的手繪貓：限制高度，趴著的寬、坐著的高都放得下 */
+.drawnCat { width: auto; max-width: min(100%, 220px); height: 140px; object-fit: contain; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* 登入 / 註冊表單：上方留白縮小，一進來就看得到表單 */
+.page { padding-block: 32px clamp(48px, 8vw, 96px); }
+/* 電腦、平板：左邊貓＋標題＋說明、右邊表單 */
+.split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas: "head main" "about main";
+  align-items: start;
+  justify-items: stretch;
+  gap: 20px clamp(24px, 4vw, 48px);
+  width: min(100%, 920px);
+}
+.head { grid-area: head; display: grid; justify-items: center; gap: 4px; }
+.main {
+  grid-area: main;
+  display: grid;
+  gap: 12px;
+  padding-left: clamp(24px, 4vw, 48px);
+  text-align: center;
+  border-left: 1.5px dashed var(--rule);
+}
+.about { grid-area: about; display: grid; gap: 8px; text-align: left; }
+.main .form { margin-top: 0; }
+.note { color: var(--text-secondary); line-height: 1.6; }
+
+/* 手機：貓＋標題 → 表單 → 說明；貓小一點，表單才不會被擠到下面 */
+@media (max-width: 767px) {
+  .split { grid-template-columns: 1fr; grid-template-areas: "head" "main" "about"; }
+  .main { padding-left: 0; border-left: 0; }
+  .split .drawnCat { height: 96px; }
+}
 
 /* 登入後可以做的事：三行小清單，左邊手繪圖示 */
 .perks {

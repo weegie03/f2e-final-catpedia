@@ -1,4 +1,4 @@
-// 全站外框：載入動畫、導覽列、主要內容（各頁面）、頁尾
+// 全站外框：載入動畫、導覽列、主要內容（各頁面）、頁尾（登入頁不放頁尾，表單和註冊不用往下滑）
 // 也負責：換頁回到頂端、換頁淡入動畫、爪痕、離線提示、<html lang> 跟著語言切換、同步 Firebase 登入狀態
 import { Suspense, useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
@@ -14,6 +14,9 @@ import { useOnlineStatus } from '../../hooks/useOnlineStatus';
 import { authService } from '../../api/auth';
 import { setUser } from '../../store/authSlice';
 import styles from './Layout.module.css';
+
+// 不顯示頁尾的頁面
+const NO_FOOTER = ['/signin'];
 
 export default function Layout() {
   const { t, lang } = useI18n();
@@ -67,7 +70,7 @@ export default function Layout() {
           </Suspense>
         </motion.div>
       </main>
-      <Footer />
+      {!NO_FOOTER.includes(pathname) && <Footer />}
     </>
   );
 }

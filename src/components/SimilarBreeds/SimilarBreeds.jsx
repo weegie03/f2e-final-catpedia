@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/useI18n';
-import CatArt from '../CatArt/CatArt';
+import BreedThumb from '../BreedThumb/BreedThumb';
 import styles from './SimilarBreeds.module.css';
 
 export default function SimilarBreeds({ breeds, prefix, recommendations }) {
@@ -27,9 +27,7 @@ export default function SimilarBreeds({ breeds, prefix, recommendations }) {
             className={`sketch-card is-pressable ${styles.card}`}
             to={`/breeds/${breed.id}`}
           >
-            <span className={styles.art} aria-hidden="true">
-              <CatArt look={breed.look} />
-            </span>
+            <BreedThumb breed={breed} className={styles.art} />
             <span className={styles.details}>
               <span className={styles.name}>{L(breed, 'name')}</span>
               <span className={`tag ${styles.reason}`}>{t(reasonKey)}</span>

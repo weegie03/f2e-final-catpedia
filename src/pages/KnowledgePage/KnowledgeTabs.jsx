@@ -12,9 +12,14 @@ export default function KnowledgeTabs({ categories, current, onSelect }) {
 
   // 目前的頁籤捲進可見範圍（手機上頁籤會超出寬度）；用鍵盤切換時順便移動焦點
   useEffect(() => {
-    const tab = listRef.current?.querySelector('[aria-selected="true"]');
+    const list = listRef.current;
+    const tab = list?.querySelector('[aria-selected="true"]');
     if (!tab) return;
-    tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    // 只橫向捲動頁籤列，不用 scrollIntoView（它會連整頁一起往下捲，視窗矮的時候一進來就跳位置）
+    const box = list.getBoundingClientRect();
+    const rect = tab.getBoundingClientRect();
+    const left = list.scrollLeft + (rect.left - box.left) - (list.clientWidth - rect.width) / 2;
+    list.scrollTo({ left, behavior: reduceMotion() ? 'auto' : 'smooth' });
     if (focusNext.current) { tab.focus(); focusNext.current = false; }
   }, [current]);
 

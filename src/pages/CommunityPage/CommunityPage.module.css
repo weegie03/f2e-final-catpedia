@@ -1,5 +1,5 @@
 /* 貓咪聊天室 */
-.hero { padding-top: clamp(32px, 6vw, 64px); text-align: center; }
+.hero { padding-top: 32px; text-align: center; }
 .muted { color: var(--text-secondary); }
 
 /* 貼文欄寬度跟閱讀文章差不多，太寬一行字會太長 */

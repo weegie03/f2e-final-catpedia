@@ -6,6 +6,8 @@
   align-items: center;
   height: 300px;
   padding-block: var(--paper-gap);
+  position: relative;
+  overflow: hidden; /* 腳印不會撐出畫面、造成左右滑動 */
   pointer-events: none;
 }
 .label {
@@ -25,3 +27,16 @@
   border-radius: 2px;
 }
 @keyframes hint-bob { 50% { transform: translateY(6px); } }
+
+/* 貓腳印走過去（PawTrail）：深棕色肉球，位置和角度由 --x --y --r 決定 */
+.trail { position: absolute; inset: 0; }
+.print {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  rotate: var(--r);
+  color: var(--text-primary);
+  line-height: 0;
+}
+.print svg { width: 24px; height: 24px; }
