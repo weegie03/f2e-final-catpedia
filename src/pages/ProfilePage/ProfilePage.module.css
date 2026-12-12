@@ -6,13 +6,6 @@
   align-items: center;
   gap: 24px;
 }
-.avatar {
-  width: 120px;
-  padding: 12px;
-  background: var(--bg-alt);
-  border: 1.5px dashed var(--accent-primary);
-  border-radius: var(--radius-round);
-}
 .heroText { display: grid; gap: 4px; }
 .muted { color: var(--text-secondary); }
 .recordBreed { font-weight: 700; color: var(--accent-primary); }

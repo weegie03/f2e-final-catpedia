@@ -11,6 +11,7 @@
 .cat { width: 110px; }
 /* 隨機的手繪貓：限制高度，趴著的寬、坐著的高都放得下 */
 .drawnCat { width: auto; max-width: min(100%, 220px); height: 140px; object-fit: contain; }
+.userAvatar { --avatar-size: 140px; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
 /* 登入 / 註冊表單：上方留白縮小，一進來就看得到表單 */

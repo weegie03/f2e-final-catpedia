@@ -1,12 +1,11 @@
 // 我的貓窩 /profile（登入後才看得到的個人化頁面）
-// ① 會員資訊（含進入聊天室）② 我收藏的品種 ③ 養成遊戲紀錄 ④ 我在聊天室的貼文
+// ① 會員資訊（點頭貼可以換一隻手繪貓、含進入聊天室）② 我收藏的品種 ③ 養成遊戲紀錄 ④ 我在聊天室的貼文
 // 收藏和紀錄都是後端資料（Firestore / 示範模式的 localStorage），用 react-query 讀取
 import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { AnimatePresence, motion } from 'framer-motion';
 import BreedCard from '../../components/BreedCard/BreedCard';
-import CatArt from '../../components/CatArt/CatArt';
 import Icon from '../../components/Icon/Icon';
 import PostCard from '../../components/PostCard/PostCard';
 import Reveal from '../../components/Reveal/Reveal';
@@ -17,6 +16,7 @@ import { useBreeds, useFavorites, useGameRecords, usePosts, useSignOut } from '.
 import { isDemoMode } from '../../api/firebase';
 import { selectUser } from '../../store/authSlice';
 import { BREED_DETAIL_CONFIGS } from '../BreedDetailPage/breedDetailConfigs';
+import AvatarPicker from './AvatarPicker';
 import styles from './ProfilePage.module.css';
 
 function GameRecords() {
@@ -129,7 +129,7 @@ export default function ProfilePage() {
           </nav>
         </div>
         <div className={`container ${styles.heroInner}`}>
-          <CatArt look={{ color: 'var(--surface-paper)', pattern: 'point', fluffy: true }} className={styles.avatar} />
+          <AvatarPicker />
           <div className={styles.heroText}>
             <span className="eyebrow">{t('profile.eyebrow')}</span>
             <h1>{t('profile.hi', { name: user?.name })}</h1>

@@ -62,6 +62,38 @@ export const useSignOut = () => {
   });
 };
 
+/* ---------- 頭貼（選一隻手繪貓，存品種 id；沒選過是 null，畫面會用 UserAvatar 給一隻固定的隨機貓） ---------- */
+// useAvatar()     → 目前登入者的頭貼
+// useAvatar(uid)  → 某個會員的頭貼（聊天室貼文用；同一個人的多篇貼文只會讀一次）
+export const useAvatar = (uid) => {
+  const user = useSelector(selectUser);
+  const who = uid === undefined ? user?.uid || user?.email : uid;
+  return useQuery({
+    queryKey: ['avatar', who],
+    queryFn: () => userData.getAvatar(who),
+    enabled: Boolean(who),
+    staleTime: 5 * 60 * 1000, // 別人換頭貼不用馬上更新，5 分鐘內不重複讀
+  });
+};
+
+// 換頭貼：先樂觀更新畫面，失敗再還原
+export const useSetAvatar = () => {
+  const user = useSelector(selectUser);
+  const queryClient = useQueryClient();
+  const key = ['avatar', user?.uid || user?.email];
+  return useMutation({
+    mutationFn: (breedId) => userData.setAvatar(user, breedId),
+    onMutate: async (breedId) => {
+      await queryClient.cancelQueries({ queryKey: key });
+      const previous = queryClient.getQueryData(key) ?? null;
+      queryClient.setQueryData(key, breedId);
+      return { previous };
+    },
+    onError: (_err, _vars, context) => queryClient.setQueryData(key, context?.previous ?? null),
+    onSuccess: (breedId) => queryClient.setQueryData(key, breedId),
+  });
+};
+
 /* ---------- 收藏的品種 ---------- */
 export const useFavorites = () => {
   const user = useSelector(selectUser);
