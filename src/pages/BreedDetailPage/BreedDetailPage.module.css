@@ -91,6 +91,7 @@
   width: min(240px, 70%);
   height: auto;
 }
+.photoVisual[data-pos="10"] .photoImage { object-position: center 10%; }
 .photoVisual[data-pos="20"] .photoImage { object-position: center 20%; }
 .photoVisual[data-pos="38"] .photoImage { object-position: center 38%; }
 .photoVisual[data-pos="40"] .photoImage { object-position: center 40%; }

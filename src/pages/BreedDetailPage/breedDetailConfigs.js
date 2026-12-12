@@ -545,7 +545,7 @@ export const BREED_DETAIL_CONFIGS = {
         nameKey: 'siamese.sealName',
         visualKey: 'siamese.sealVisual',
         img: 'assets/images/siamese-seal.jpg',
-        pos: '20',
+        pos: '10',
       },
       {
         id: 'blue',

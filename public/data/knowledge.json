@@ -1,5 +1,5 @@
 {
-  "_note": "貓咪冷知識資料。內容參考《圖解貓咪大百科》改寫。英文版欄位一律在後面加 _en。每個分類可以有：intro（導言）、sections（小節，左右交錯排版）、tables（表格）、source（資料來源）；items 是翻牌卡片，category 必須是 categories 裡的 id。小節的 figure.image 先留空字串，之後放插圖時填入路徑，例如 ./assets/images/features/black-cat.png。",
+  "_note": "貓咪冷知識資料。內容參考《圖解貓咪大百科》改寫。英文版欄位一律在後面加 _en。每個分類可以有：intro（導言）、sections（小節，左右交錯排版）、tables（表格）、source（資料來源）；items 是翻牌卡片，category 必須是 categories 裡的 id。小節的 figure.image 填入 public 內的路徑，例如 assets/images/knowledge/coat-black.jpg；pos 可微調對齊位置（預設 50% 50%），scale 可微調縮放倍率（預設 1）。",
   "categories": [
     {
       "id": "coat_color",
@@ -25,7 +25,9 @@
           "figure": {
             "caption": "壓過其他顏色：黑色是最濃的黑色素顏色，只有紅色和白色能蓋過它。",
             "caption_en": "Covering other colors: black is the strongest eumelanin color; only red and white can mask it.",
-            "image": ""
+            "image": "assets/images/knowledge/coat-black.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -39,7 +41,13 @@
             "Coat color comes from two pigments: eumelanin makes black and brown, and pheomelanin makes red and yellow. Skin cells called melanocytes produce the pigment, and the way its granules spread along each hair decides the color we see.",
             "A solid coat is recessive: a cat needs one non-agouti gene from each parent to hide its natural tabby pattern."
           ],
-          "figure": { "caption": "", "caption_en": "", "image": "" }
+          "figure": {
+            "caption": "",
+            "caption_en": "",
+            "image": "assets/images/knowledge/coat-pigment.jpg",
+            "pos": "50% 35%",
+            "scale": 1
+          }
         },
         {
           "title": "濃色與淡化色",
@@ -55,7 +63,9 @@
           "figure": {
             "caption": "天生的淡化色：兩隻淡化色的貓生下的小貓一定也是淡化色，俄羅斯藍貓就是天然的淡化單色貓。",
             "caption_en": "Born dilute: two dilute cats always have dilute kittens. The Russian Blue is a naturally dilute solid breed.",
-            "image": ""
+            "image": "assets/images/knowledge/coat-dilute-blue.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -72,7 +82,9 @@
           "figure": {
             "caption": "紅色緬甸貓：紅色的貓原本分布在東方；最早到西方的緬甸貓是棕色的，紅色是後來才培育出來，只有少數協會承認。",
             "caption_en": "Red Burmese: red cats were found in the East, but the first Burmese in the West was brown. Red was bred later and only some registries accept it.",
-            "image": ""
+            "image": "assets/images/knowledge/coat-red-burmese.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -86,7 +98,13 @@
             "Traditional Western colors are black, blue, red and cream, plus their bicolors and solid white. British and American Shorthairs, Maine Coons and Norwegian Forest Cats all started within this range.",
             "Traditional Eastern colors are chocolate, lilac, cinnamon and fawn. Today colors can be 'transplanted' between the two — Britain accepts British Shorthairs in Eastern colors — though more conservative associations still don't."
           ],
-          "figure": { "caption": "", "caption_en": "", "image": "" }
+          "figure": {
+            "caption": "",
+            "caption_en": "",
+            "image": "assets/images/knowledge/coat-eastern-western.jpg",
+            "pos": "50% 50%",
+            "scale": 1
+          }
         },
         {
           "title": "白色與雙色",
@@ -102,7 +120,9 @@
           "figure": {
             "caption": "梵型：這種花色最早出現在土耳其梵湖一帶的貓身上，名字就來自土耳其梵貓。",
             "caption_en": "Van pattern: first seen in cats around Lake Van in Turkey, and named after the Turkish Van.",
-            "image": ""
+            "image": "assets/images/knowledge/coat-van-bicolor.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -119,7 +139,9 @@
           "figure": {
             "caption": "童年的印記：很多單色小貓身上會有淡淡的虎斑紋，長大後會變淡，紅色貓特別常見。",
             "caption_en": "Childhood marks: many solid kittens show faint 'ghost' tabby stripes that fade with age — especially common in red cats.",
-            "image": ""
+            "image": "assets/images/knowledge/coat-ghost-tabby.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         }
       ],
@@ -176,7 +198,9 @@
           "figure": {
             "caption": "層層疊疊：虎斑覆蓋在玳瑁色的馬賽克花紋上，大概是最複雜的毛皮樣式。",
             "caption_en": "Layer upon layer: tabby markings over a tortoiseshell mosaic — probably the most complex pattern of all.",
-            "image": ""
+            "image": "assets/images/knowledge/pattern-torbie.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -193,7 +217,9 @@
           "figure": {
             "caption": "貓毛的玄機：單色貓身上其實也有虎斑，只是不容易看出來。單色貓和虎斑貓配種，一窩小貓裡一定會有幾隻虎斑貓。",
             "caption_en": "The secret in the fur: solid cats still have tabby markings, just hard to see. Mate a solid cat with a tabby and some of the kittens will always be tabbies.",
-            "image": ""
+            "image": "assets/images/knowledge/pattern-solid-tabby.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -210,7 +236,9 @@
           "figure": {
             "caption": "兩隻虎斑貓：魚骨狀斑紋的基因能蓋過標準虎斑，不過在歐洲、北美和澳洲，反而是標準虎斑比較常見。",
             "caption_en": "Two tabbies: the mackerel gene can mask the classic one, yet classic tabbies are the more common sight in Europe, North America and Australia.",
-            "image": ""
+            "image": "assets/images/knowledge/pattern-mackerel-classic.jpg",
+            "pos": "50% 30%",
+            "scale": 1
           }
         },
         {
@@ -227,7 +255,9 @@
           "figure": {
             "caption": "新式斑點：奧西貓等新品種是模仿野貓的樣子培育出來的，至於是哪些基因造就新的斑點花樣，目前還不知道。",
             "caption_en": "New-style spots: breeds like the Ocicat were created to imitate wild cats, but which genes produce their new spotting is still unknown.",
-            "image": ""
+            "image": "assets/images/knowledge/pattern-spotted-ocicat.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -244,7 +274,9 @@
           "figure": {
             "caption": "煙霧特效：帶有抑制基因的貓，底毛大多是白色，長毛貓身上常會出現特別的色彩效果。",
             "caption_en": "Smoke effect: cats with the inhibitor gene usually have a white undercoat, and long-haired cats often show striking color effects.",
-            "image": ""
+            "image": "assets/images/knowledge/pattern-smoke.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -261,7 +293,9 @@
           "figure": {
             "caption": "金色漸層的秘密：這隻年輕的漸層金色長毛貓，毛色背後到底是哪些基因組合，到現在仍然是個謎。",
             "caption_en": "The secret of golden shading: the gene combination behind this young golden shaded longhair's coat is still a mystery.",
-            "image": ""
+            "image": "assets/images/knowledge/pattern-golden-shaded.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -278,7 +312,9 @@
           "figure": {
             "caption": "美麗的重點色：重點色基因會和其他毛色、樣式基因一起作用。伯曼貓「白手套」的美麗傳說，其實只是一位育種專家編出來的故事。",
             "caption_en": "Beautiful points: the pointed gene works together with every other color and pattern gene. The lovely legend of the Birman's white 'gloves' was simply made up by a breeder.",
-            "image": ""
+            "image": "assets/images/knowledge/pattern-pointed-siamese.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -292,7 +328,13 @@
             "Coat color is about more than looks. Researchers studying other animals have found that non-agouti (solid) animals tend to be easier to tame.",
             "Geneticist Dr. Neil Todd, who mapped cat coat colors, found that solid cats became more common along ancient trade routes from Africa up Europe's rivers, peaking in Britain at the end of the route. He believed people along the way preferred gentler cats and kept breeding them — choosing coat colors long before any cat registry existed."
           ],
-          "figure": { "caption": "", "caption_en": "", "image": "" }
+          "figure": {
+            "caption": "",
+            "caption_en": "",
+            "image": "assets/images/knowledge/pattern-temperament.jpg",
+            "pos": "50% 50%",
+            "scale": 1
+          }
         }
       ],
       "tables": [
@@ -348,7 +390,9 @@
           "figure": {
             "caption": "黃色調眼睛：最接近野貓的眼睛。綠眼睛小時候常是棕色或黃色，長大才轉綠；銅棕色會隨年紀慢慢變淡，金色則會隨光線改變。",
             "caption_en": "Yellow tones: the closest to a wildcat's eyes. Green eyes often start brown or yellow; copper fades with age, and gold shifts with the light.",
-            "image": ""
+            "image": "assets/images/knowledge/eyes-yellow-gold.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -365,7 +409,9 @@
           "figure": {
             "caption": "綠色調眼睛：在一般混種貓身上很常見，不同品種會呈現不同深淺的綠；金吉拉長毛貓的海綠色眼睛，可能是育種專家想培育藍眼時意外得到的。",
             "caption_en": "Green tones: common in random-bred cats, in shades that vary by breed. The sea-green eyes of the Chinchilla Persian may have come from breeders trying for blue.",
-            "image": ""
+            "image": "assets/images/knowledge/eyes-green.jpg",
+            "pos": "50% 35%",
+            "scale": 1
           }
         },
         {
@@ -382,7 +428,9 @@
           "figure": {
             "caption": "藍眼睛：缺少色素的眼睛能讓更多陽光進入，幫助身體製造維他命 D，所以藍眼貓多半來自陽光較少的地區。",
             "caption_en": "Blue eyes: eyes without pigment let in more sunlight, helping the body make vitamin D — so blue-eyed cats mostly come from less sunny regions.",
-            "image": ""
+            "image": "assets/images/knowledge/eyes-blue-white.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -399,7 +447,9 @@
           "figure": {
             "caption": "藍眼伯曼貓：重點色品種常見清澈的藍眼睛。",
             "caption_en": "Blue-eyed Birman: colorpoint breeds often have clear blue eyes.",
-            "image": ""
+            "image": "assets/images/knowledge/eyes-birman-shape.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         }
       ],
@@ -468,7 +518,9 @@
           "figure": {
             "caption": "註冊商標：很多新品種只靠一個特徵辨認，例如蘇格蘭摺耳貓的「摺耳」。",
             "caption_en": "Trademark: many newer breeds are defined by a single feature, like the Scottish Fold's folded ears.",
-            "image": ""
+            "image": "assets/images/knowledge/body-scottish-fold.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -485,7 +537,9 @@
           "figure": {
             "caption": "出身寒微：英國短毛貓的祖先靠抓老鼠、在巷弄找食物生活，練出結實的身體和抗寒的厚毛。",
             "caption_en": "Humble beginnings: the British Shorthair's ancestors lived by catching mice and scavenging in alleys, building a sturdy body and a thick, cold-proof coat.",
-            "image": ""
+            "image": "assets/images/knowledge/body-british-shorthair.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -502,7 +556,9 @@
           "figure": {
             "caption": "長毛貓的臉：幾十年來長毛貓的臉越來越扁，但極端的扁臉已經沒那麼受歡迎。",
             "caption_en": "Longhair faces: Persian faces grew flatter for decades, but extreme flat faces are now less popular.",
-            "image": ""
+            "image": "assets/images/knowledge/body-semi-foreign.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -519,7 +575,9 @@
           "figure": {
             "caption": "溫暖氣候的產物：暹羅貓以前的體態比較豐滿，現在的外形比自然繁殖的暹羅貓瘦削許多。",
             "caption_en": "Made for warm weather: early Siamese were rounder; today's are much leaner than naturally bred ones.",
-            "image": ""
+            "image": "assets/images/knowledge/body-oriental-siamese.jpg",
+            "pos": "50% 50%",
+            "scale": 1
           }
         },
         {
@@ -536,7 +594,9 @@
           "figure": {
             "caption": "同宗不同貌：北美的緬甸貓體型圓潤、頭特別圓；歐洲的緬甸貓則比較有稜有角。",
             "caption_en": "Same breed, different looks: North American Burmese are rounder with very round heads, while European Burmese are more angular.",
-            "image": ""
+            "image": "assets/images/knowledge/body-burmese-compare.jpg",
+            "pos": "50% 35%",
+            "scale": 1
           }
         }
       ],
@@ -672,7 +732,7 @@
     { "id": "body-05", "category": "body_shape",
       "question": "能培育出特別大或特別小的貓嗎？", "question_en": "Can we breed extra-large or extra-small cats?",
       "answer": "很難，貓的體型範圍似乎受到基因限制。", "answer_en": "It's hard — cat size seems genetically limited.",
-      "detail": "刻意培育的下一代常會回到一般家貓的大小，不像狗的體型可以差很多。腿特別短的曼赤肯貓，也一直有是否算畸形的爭議。",
+      "detail": "刻意培育的下一代常會回到一般家貓的大小，不像狗的體型可以差那麼多。腿特別短的曼赤肯貓，也一直有是否算畸形的爭議。",
       "detail_en": "Offspring tend to drift back to normal house-cat size, unlike dogs. The short-legged Munchkin is still debated as a possible deformity." }
   ]
 }
