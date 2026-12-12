@@ -1,8 +1,9 @@
 /* =========================================================
    userData.js — 會員的個人資料（收藏的品種、養成遊戲紀錄）
    ▶ Firebase 模式：存在 Firestore
-       users/{uid}                    → { favorites: ['ragdoll', ...] }
+       users/{uid}                    → { favorites: ['ragdoll', ...] }（只有自己能讀寫）
        users/{uid}/gameRecords/{自動id} → { grown, goodChoices, total, stats, playedAt }
+       profiles/{uid}                 → { avatar: 'ragdoll' }（頭貼；大家都能讀，聊天室貼文顯示用；沒選過就沒有）
    ▶ 示範模式：存在 localStorage 的 catpedia-demo-data
    ※ 畫面不要直接呼叫這裡，請用 api/queries.js 的 hooks
    ========================================================= */
@@ -50,6 +51,17 @@ const demoData = {
     writeDemo(user, { ...mine, gameRecords: [saved, ...mine.gameRecords].slice(0, MAX_RECORDS) });
     return saved;
   },
+  // 任何會員的頭貼（傳 uid；示範模式只有這台電腦的會員）
+  async getAvatar(uid) {
+    await wait(150);
+    return store.get(DEMO_DATA_KEY, {})[uid]?.avatar ?? null;
+  },
+  async setAvatar(user, breedId) {
+    await wait(250);
+    const { mine } = readDemo(user);
+    writeDemo(user, { ...mine, avatar: breedId });
+    return breedId;
+  },
 };
 
 /* ---------- Firebase 模式（Firestore） ---------- */
@@ -83,6 +95,16 @@ const firestoreData = {
     const data = { ...record, playedAt: Date.now() };
     const ref = await fsMod.addDoc(fsMod.collection(db, 'users', uidOf(user), 'gameRecords'), data);
     return { id: ref.id, ...data };
+  },
+  async getAvatar(uid) {
+    const { db, fsMod } = await loadFirebase();
+    const snap = await fsMod.getDoc(fsMod.doc(db, 'profiles', uid));
+    return snap.exists() ? snap.data().avatar ?? null : null;
+  },
+  async setAvatar(user, breedId) {
+    const { db, fsMod } = await loadFirebase();
+    await fsMod.setDoc(fsMod.doc(db, 'profiles', uidOf(user)), { avatar: breedId });
+    return breedId;
   },
 };
 

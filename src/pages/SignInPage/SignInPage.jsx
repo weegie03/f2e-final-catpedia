@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import RandomCat from './RandomCat';
 import Icon from '../../components/Icon/Icon';
+import UserAvatar from '../../components/UserAvatar/UserAvatar';
 import { useToast } from '../../components/Toast/ToastProvider';
 import { useI18n } from '../../i18n/useI18n';
 import { usePageTitle } from '../../hooks/usePageTitle';
@@ -93,7 +94,8 @@ export default function SignInPage() {
             <span aria-current="page">{t('nav.signin')}</span>
           </nav>
           <div className={`sketch-card ${styles.card}`}>
-            <RandomCat fallbackLook={{ color: 'var(--accent-secondary)', pattern: 'bicolor' }} />
+            {/* 已登入：顯示會員自己的頭貼（在我的貓窩可以換） */}
+            <UserAvatar className={styles.userAvatar} />
             <h1>{t('signin.hi', { name: user.name })}</h1>
             <div className={styles.actions}>
               <Link className="btn" to="/profile">{t('signin.toProfile')}</Link>

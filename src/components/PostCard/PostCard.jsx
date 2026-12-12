@@ -1,4 +1,4 @@
-// 聊天室的一篇貼文：作者、時間、品種標籤、內文、肉球、回覆、刪除（只有自己的貼文有）
+// 聊天室的一篇貼文：頭貼、作者、時間、品種標籤、內文、肉球、回覆、刪除（只有自己的貼文有）
 //   <PostCard post={post} breeds={breeds} />
 // 聊天室、品種介紹頁的「貓奴們在聊」、我的貓窩都用這張卡片
 // 按「回覆」展開回覆區（PostReplies），展開時才去讀回覆；點品種標籤跳到品種總覽頁的那張卡片
@@ -8,8 +8,9 @@ import { useSelector } from 'react-redux';
 import { AnimatePresence } from 'framer-motion';
 import Icon from '../Icon/Icon';
 import { useToast } from '../Toast/ToastProvider';
+import UserAvatar, { resolveAvatarId } from '../UserAvatar/UserAvatar';
 import { useI18n } from '../../i18n/useI18n';
-import { useDeletePost, useTogglePaw } from '../../api/queries';
+import { useAvatar, useDeletePost, useTogglePaw } from '../../api/queries';
 import { selectUser } from '../../store/authSlice';
 import ConfirmDelete from './ConfirmDelete';
 import PawButton from './PawButton';
@@ -30,6 +31,10 @@ export default function PostCard({ post, breeds = [], className = '' }) {
   const breed = post.breed ? breeds.find((b) => b.id === post.breed) : null;
   const mine = Boolean(me) && post.uid === me;
   const replyCount = post.replyCount || 0;
+  // 頭貼：發文者目前選的頭貼（舊貼文也一樣）；沒選過就用 uid 算出固定的隨機貓
+  const { data: chosenAvatar } = useAvatar(post.uid);
+  const avatarId = resolveAvatarId(chosenAvatar, post.uid, breeds);
+  const avatarBreed = breeds.find((b) => b.id === avatarId);
 
   const onPaw = (on) => {
     togglePaw.mutate({ id: post.id, on }, { onError: () => toast(t('community.error'), 'error') });
@@ -45,7 +50,9 @@ export default function PostCard({ post, breeds = [], className = '' }) {
   return (
     <article className={`sketch-card ${styles.card} ${className}`}>
       <header className={styles.head}>
-        <span className={styles.avatar} aria-hidden="true"><Icon name="cat" /></span>
+        {avatarBreed
+          ? <UserAvatar breed={avatarBreed} className={styles.avatarArt} />
+          : <span className={styles.avatar} aria-hidden="true"><Icon name="cat" /></span>}
         <div className={styles.who}>
           <strong>{post.name}</strong>
           <time dateTime={new Date(post.createdAt).toISOString()}>{timeAgo(post.createdAt, lang)}</time>

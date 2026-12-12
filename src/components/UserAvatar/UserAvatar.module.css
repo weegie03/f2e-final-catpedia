@@ -1,0 +1,24 @@
+/* 圓形頭貼框：大小用 --avatar-size 調（預設 120px） */
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--avatar-size, 120px);
+  height: var(--avatar-size, 120px);
+  overflow: hidden;
+  background: var(--bg-alt);
+  border: 1.5px dashed var(--accent-primary);
+  border-radius: var(--radius-round);
+}
+/* 手繪圖放大 --az 倍，把臉（原圖的 --ax --ay）對準圓框中間 */
+.avatar img {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: calc(var(--avatar-size, 120px) * var(--az, 1));
+  translate: calc(var(--ax, 50%) * -1) calc(var(--ay, 30%) * -1);
+}
+.avatar svg { width: 76%; }
