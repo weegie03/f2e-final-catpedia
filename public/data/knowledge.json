@@ -42,8 +42,8 @@
             "A solid coat is recessive: a cat needs one non-agouti gene from each parent to hide its natural tabby pattern."
           ],
           "figure": {
-            "caption": "",
-            "caption_en": "",
+            "caption": "褐黑素的顏色：橘貓的毛主要靠褐黑素上色；仔細看還是有淡淡的條紋，紅色的貓很難把虎斑完全藏起來。",
+            "caption_en": "Pheomelanin at work: an orange cat's coat gets its color mainly from pheomelanin. Look closely and faint stripes still show — red cats rarely hide their tabby completely.",
             "image": "assets/images/knowledge/coat-pigment.jpg",
             "pos": "50% 35%",
             "scale": 1
@@ -99,8 +99,8 @@
             "Traditional Eastern colors are chocolate, lilac, cinnamon and fawn. Today colors can be 'transplanted' between the two — Britain accepts British Shorthairs in Eastern colors — though more conservative associations still don't."
           ],
           "figure": {
-            "caption": "",
-            "caption_en": "",
+            "caption": "東方色的英國短毛貓：圓臉和短毛是英短的樣子，淡淡的淡紫色則是傳統的東方色，英國已經接受這種組合。",
+            "caption_en": "An Oriental-colored British Shorthair: the round face and plush coat are classic British, while the soft lilac is a traditional Oriental color — now accepted in Britain.",
             "image": "assets/images/knowledge/coat-eastern-western.jpg",
             "pos": "50% 50%",
             "scale": 1
@@ -329,8 +329,8 @@
             "Geneticist Dr. Neil Todd, who mapped cat coat colors, found that solid cats became more common along ancient trade routes from Africa up Europe's rivers, peaking in Britain at the end of the route. He believed people along the way preferred gentler cats and kept breeding them — choosing coat colors long before any cat registry existed."
           ],
           "figure": {
-            "caption": "",
-            "caption_en": "",
+            "caption": "溫馴的單色貓：全身單色（非刺豚鼠色）的動物通常比較容易馴服，古代的人可能也因此偏愛單色貓。",
+            "caption_en": "A gentle solid cat: solid-colored (non-agouti) animals tend to be easier to tame — perhaps one reason people long ago favored them.",
             "image": "assets/images/knowledge/pattern-temperament.jpg",
             "pos": "50% 50%",
             "scale": 1
