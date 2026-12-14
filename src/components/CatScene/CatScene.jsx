@@ -22,6 +22,8 @@ export default function CatScene({ breeds = [], highlight = null }) {
   const autoScroll = useRef(false); // 程式自己捲到中間的那一次不算「使用者滑過」
   const drag = useRef({ pressing: false, dragged: false, startX: 0, startScroll: 0 });
   const [dragging, setDragging] = useState(false);
+  const [tipId, setTipId] = useState(null); // 滑鼠移上去或 Tab 到的貓，顯示牠的名牌
+  const cats = breeds.filter((b) => b.scene);
 
   // 滑鼠拖曳：移動和放開要聽整個視窗，拖到房間外面也能繼續拖
   useEffect(() => {
@@ -98,7 +100,7 @@ export default function CatScene({ breeds = [], highlight = null }) {
       >
         <div className={styles.stage} role="group" aria-label={t('breeds.sceneLabel')}>
           <img src={asset('assets/images/cat-room-2.jpg')} alt={t('hero.alt')} width="1376" height="768" />
-          {breeds.filter((b) => b.scene).map((b) => {
+          {cats.map((b) => {
             const { x, y, w, image } = b.scene;
             const name = L(b, 'name');
             const state = !highlight ? '' : highlight.includes(b.id) ? styles.isLit : styles.isDim;
@@ -110,12 +112,36 @@ export default function CatScene({ breeds = [], highlight = null }) {
                 className={`${styles.cat} ${state}`}
                 style={{ '--x': `${Number(x)}%`, '--y': `${Number(y)}%`, '--w': `${Number(w)}%`, '--wq': `${Number(w)}cqw` }}
                 aria-label={t('room.aria', { name, size: L(b, 'size'), coat: L(b, 'coat') })}
+                onMouseEnter={() => setTipId(b.id)}
+                onMouseLeave={() => setTipId(null)}
+                onFocus={() => setTipId(b.id)}
+                onBlur={() => setTipId(null)}
               >
-                <span className={styles.tip} aria-hidden="true">{name} · {L(b, 'size')}</span>
                 {image ? <img src={asset(image)} alt="" className={styles.art} /> : <CatArt look={b.look} className={styles.art} />}
               </Link>
             );
           })}
+          {/* 名牌另外放在最上面一層，不會被其他貓、搜尋框擋住；顯示在貓的腳下 */}
+          <div className={styles.tips} aria-hidden="true">
+            {cats.map((b) => {
+              const { x, y } = b.scene;
+              const shown = tipId === b.id || Boolean(highlight?.includes(b.id));
+              // 腳已經在房間最底下的貓，名牌改成貼著腳往上；最左、最右的貓名牌往內靠，才不會超出房間
+              const place = [
+                Number(y) > 88 ? styles.tipUp : '',
+                Number(x) > 85 ? styles.tipEnd : Number(x) < 15 ? styles.tipStart : '',
+              ].join(' ');
+              return (
+                <span
+                  key={b.id}
+                  className={`${styles.tip} ${place} ${shown ? styles.isShown : ''}`}
+                  style={{ '--x': `${Number(x)}%`, '--y': `${Number(y)}%` }}
+                >
+                  {L(b, 'name')} · {L(b, 'size')}
+                </span>
+              );
+            })}
+          </div>
         </div>
       </div>
       {/* 只有房間比畫面寬（手機、小平板）時才會出現 */}
