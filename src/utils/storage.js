@@ -25,5 +25,5 @@ export const reduceMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // public/ 裡的檔案路徑：開發時是 /，部署到 GitHub Pages 時是 /f2e-final-catpedia/
-// 用法：asset('assets/images/cat-room.jpg')
+// 用法：asset('assets/images/cat-room-2.jpg')
 export const asset = (path) => `${import.meta.env.BASE_URL}${String(path).replace(/^\.?\//, '')}`;

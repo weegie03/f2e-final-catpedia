@@ -97,7 +97,7 @@ export default function CatScene({ breeds = [], highlight = null }) {
         onDragStart={(e) => e.preventDefault()}
       >
         <div className={styles.stage} role="group" aria-label={t('breeds.sceneLabel')}>
-          <img src={asset('assets/images/cat-room.jpg')} alt={t('hero.alt')} width="1376" height="768" />
+          <img src={asset('assets/images/cat-room-2.jpg')} alt={t('hero.alt')} width="1376" height="768" />
           {breeds.filter((b) => b.scene).map((b) => {
             const { x, y, w, image } = b.scene;
             const name = L(b, 'name');

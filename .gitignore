@@ -19,3 +19,6 @@ dev-dist/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# 手繪貓原圖、房間參考圖（組長保管，太大不放進 repo）
+cat breed draw picture/

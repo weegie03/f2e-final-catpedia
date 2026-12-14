@@ -21,7 +21,7 @@
 }
 /* 趴著的貓（很寬）：裁成一塊方形頭像，依 --pos 保留臉那一側 */
 .isCrop img {
-  height: 130px;
+  height: var(--crop-h, 130px); /* 用的地方可以用 --crop-h 改高度（例如 100% 撐滿圖框） */
   max-height: none;
   padding: 0;
   object-fit: cover;
