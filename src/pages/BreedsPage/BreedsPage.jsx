@@ -102,7 +102,7 @@ export default function BreedsPage() {
                         className={b.id === cameBack ? styles.cameBack : undefined}
                         onClickCapture={(e) => { if (e.target.closest('a')) rememberCard(b.id); }}
                       >
-                        <BreedCard breed={b} hasFullPage={Boolean(BREED_DETAIL_CONFIGS[b.id])} />
+                        <BreedCard breed={b} hasFullPage={Boolean(BREED_DETAIL_CONFIGS[b.id])} stacked />
                       </motion.li>
                     ))}
                   </AnimatePresence>

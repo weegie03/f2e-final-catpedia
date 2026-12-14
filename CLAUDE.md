@@ -14,7 +14,7 @@
 | 用 Vite 建立專案 | Vite + React 19 | `vite.config.js` |
 | 依範例的檔案結構，用 CSS Module 元件化 | 每個元件、每頁一個資料夾，樣式一律 `Xxx.module.css` | `src/components/`、`src/pages/` |
 | 動態網頁（記錄操作或後台資料） | 會員登入、收藏品種、遊戲紀錄存到 Firebase（未設定時存瀏覽器） | `src/api/` |
-| RWD（至少 Mobile / Desktop） | 電腦 3 欄、平板 2 欄、手機 1 欄，手機漢堡選單 | 見第 6.5 節 |
+| RWD（至少 Mobile / Desktop） | 電腦 3 欄（品種總覽 4 欄）、平板 2 欄、手機 1 欄，手機漢堡選單 | 見第 6.5 節 |
 | React-Router-Dom 至少 4 個頁面網址 | 9 條路由（見第 4 節） | `src/App.jsx` |
 | 任何動畫設計 | Framer Motion（篩選、換頁、進場）＋ CSS 動畫（載入、爪痕） | — |
 | useState 與 Redux 管理前端狀態 | 語言、登入者、遊戲進度用 Redux；單一元件的小狀態用 useState | `src/store/` |
@@ -87,10 +87,10 @@ legacy/                    舊版網站（移植參考用，不要修改）
 | `/profile` | `pages/ProfilePage` | 組員 A | — | ✅ 完成（要登入） |
 | 其他 | `pages/NotFoundPage` | — | — | ✅ |
 
-**品種清單（共 16 個；另外在考慮要做到 18 隻，或拿掉還沒有手繪圖的塞爾凱克、挪威森林、俄羅斯藍貓）**
+**品種清單（確定 16 個，全部都有手繪圖）**
 - **完整介紹頁＋養成遊戲（16）**：`ragdoll` 布偶貓、`british-shorthair` 英國短毛貓、`maine-coon` 緬因貓、`norwegian-forest` 挪威森林貓、`bengal` 孟加拉貓、`sphynx` 無毛貓、`selkirk-rex` 塞爾凱克捲毛貓、`munchkin` 曼赤肯貓、`scottish-fold` 蘇格蘭摺耳貓、`american-shorthair` 美國短毛貓、`siamese` 暹羅貓、`russian-blue` 俄羅斯藍貓、`turkish-angora` 土耳其安哥拉貓、`asian` 亞洲貓、`javanese` 爪哇貓（又稱東方長毛貓，早期曾被稱為「安哥拉貓」，和土耳其安哥拉貓是不同品種）、`japanese-bobtail` 日本短尾貓（2026-12 新增）。
 - 新增品種的步驟：`breeds.json` 加一筆 → 字典加上同前綴的文字 → `breedDetailConfigs.js` 加設定（照片放 `public/assets/images/`，`img` 留空會顯示向量貓）→ 要遊戲就在 `gameConfigs.js` 加設定，再到 `breedDetailConfigs.js` 補 `gameTo`。相似品種推薦用 `reasonKey`。
-- **貓咪房間手繪圖**：放在 `public/assets/images/scene/品種id.png`（去背、裁掉透明邊、長邊 400px），位置寫在 `breeds.json` 的 `scene`；同一張圖也會放在品種卡片、相似品種推薦（`BreedThumb`），登入頁也會隨機挑一張。目前還沒有手繪圖、先用向量貓的：塞爾凱克捲毛貓、挪威森林貓、俄羅斯藍貓。
+- **貓咪房間手繪圖**：放在 `public/assets/images/scene/品種id.png`（去背、裁掉透明邊、長邊 400px），位置寫在 `breeds.json` 的 `scene`；同一張圖也會放在品種卡片、相似品種推薦（`BreedThumb`），登入頁也會隨機挑一張。16 隻都已經有手繪圖（原圖、房間位置參考圖由組長保管，不放進 repo）；房間底圖是 `public/assets/images/cat-room-2.jpg`（圖片快取是 CacheFirst，換圖要換檔名）。
 - 待補：照片要確認來源與授權；俄羅斯藍貓有 3 張照片超過 1 MB，要壓到 300 KB 以下。
 
 | 共用檔案 | 修改規則 |
@@ -180,7 +180,7 @@ import styles from './BreedCard.module.css';
 - 共用的 Sketch class（第 7.1 節）直接用字串，不要在自己的 module 重做一份。
 
 ### 6.5 RWD 斷點（必做）
-- 電腦 `≥1024px`：卡片 3 欄；平板 `768–1023px`：2 欄；手機 `≤767px`：1 欄（導覽列已自動變成漢堡選單）。
+- 電腦 `≥1024px`：卡片 3 欄（品種總覽 16 隻排成 4×4，用 `<BreedCard stacked />` 圖上文下）；平板 `768–1023px`：2 欄；手機 `≤767px`：1 欄（導覽列已自動變成漢堡選單）。
 - 寫法統一用 `@media (max-width: 1023px)` 和 `@media (max-width: 767px)`。
 - 用 DevTools 手機模式檢查，**畫面不能左右滑動、不能跑版**；手機上可點的東西至少 44×44px。
 
