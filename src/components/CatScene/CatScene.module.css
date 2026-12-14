@@ -47,24 +47,37 @@
 .cat:active .art { transform: scale(.92); }
 .cat:focus-visible { outline-offset: 6px; border-radius: var(--radius-card); }
 
-.tip {
+/* 名牌：獨立一層蓋在所有貓上面（不會被別的貓擋住），顯示在貓的腳下
+   --x / --y 和貓一樣是腳底中心點；--tx 是名牌水平對齊（-50% 置中）*/
+.tips {
   position: absolute;
-  left: 50%; bottom: 100%;
-  z-index: 5;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+.tip {
+  --tx: -50%;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
   width: max-content;
-  max-width: 220px;
   padding: 2px 12px;
   color: var(--text-on-accent);
+  white-space: nowrap;
   background: var(--text-primary);
   border-radius: var(--radius-btn);
   box-shadow: 2px 2px 0 var(--accent-primary);
   opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, 8px);
+  transform: translate(var(--tx), 0);
   transition: opacity .15s, transform .2s var(--ease);
 }
-.cat:hover .tip,
-.cat:focus-visible .tip { opacity: 1; transform: translate(-50%, 0); }
+.tip.isShown { opacity: 1; transform: translate(var(--tx), 8px); }
+/* 腳在房間最底下的貓：名牌貼著腳往上 */
+.tipUp { transform: translate(var(--tx), -100%); }
+.tipUp.isShown { transform: translate(var(--tx), calc(-100% - 8px)); }
+/* 最左、最右的貓：名牌往房間內側靠 */
+.tipStart { --tx: -15%; }
+.tipEnd { --tx: -85%; }
 
 /* 提示這隻貓可以點：腳邊一圈慢慢擴散的光暈 */
 .cat::after {
@@ -87,7 +100,6 @@
 .isDim::after { animation: none; opacity: 0; }
 .isLit { z-index: 3; }
 .isLit .art { transform: translateY(-10px) scale(1.06); }
-.isLit .tip { opacity: 1; transform: translate(-50%, -10px); }
 .isLit::before {
   content: "";
   position: absolute;
