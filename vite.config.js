@@ -45,6 +45,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,json,webmanifest}'],
         // HashRouter 只有一個 index.html，所有頁面離線時都回到它
         navigateFallback: 'index.html',
+        // 但直接開檔案網址（例如封面圖 cover.jpg）時，要給檔案本身，不要被導回首頁
+        navigateFallbackDenylist: [/\.(?:png|jpe?g|gif|webp|svg|ico|json|webmanifest|pdf)$/i],
         runtimeCaching: [
           {
             // 照片很大，不預先快取；看過一次之後才存起來，離線時再看就有圖
