@@ -90,7 +90,7 @@ legacy/                    舊版網站（移植參考用，不要修改）
 **品種清單（確定 16 個，全部都有手繪圖）**
 - **完整介紹頁＋養成遊戲（16）**：`ragdoll` 布偶貓、`british-shorthair` 英國短毛貓、`maine-coon` 緬因貓、`norwegian-forest` 挪威森林貓、`bengal` 孟加拉貓、`sphynx` 無毛貓、`selkirk-rex` 塞爾凱克捲毛貓、`munchkin` 曼赤肯貓、`scottish-fold` 蘇格蘭摺耳貓、`american-shorthair` 美國短毛貓、`siamese` 暹羅貓、`russian-blue` 俄羅斯藍貓、`turkish-angora` 土耳其安哥拉貓、`asian` 亞洲貓、`javanese` 爪哇貓（又稱東方長毛貓，早期曾被稱為「安哥拉貓」，和土耳其安哥拉貓是不同品種）、`japanese-bobtail` 日本短尾貓（2026-12 新增）。
 - 新增品種的步驟：`breeds.json` 加一筆 → 字典加上同前綴的文字 → `breedDetailConfigs.js` 加設定（照片放 `public/assets/images/`，`img` 留空會顯示向量貓）→ 要遊戲就在 `gameConfigs.js` 加設定，再到 `breedDetailConfigs.js` 補 `gameTo`。相似品種推薦用 `reasonKey`。
-- **貓咪房間手繪圖**：放在 `public/assets/images/scene/品種id.png`（去背、裁掉透明邊、長邊 400px），位置寫在 `breeds.json` 的 `scene`；同一張圖也會放在品種卡片、相似品種推薦（`BreedThumb`），登入頁也會隨機挑一張。16 隻都已經有手繪圖（原圖、房間位置參考圖由組長保管，不放進 repo）；房間底圖是 `public/assets/images/cat-room-2.jpg`（圖片快取是 CacheFirst，換圖要換檔名）。
+- **貓咪房間手繪圖**：放在 `public/assets/images/scene/品種id.png`（去背、裁掉透明邊、長邊 400px），位置寫在 `breeds.json` 的 `scene`；同一張圖也會放在品種卡片、相似品種推薦（`BreedThumb`），登入頁也會隨機挑一張。16 隻都已經有手繪圖（原圖、房間位置參考圖由組長保管，不放進 repo；參考圖壓縮版放在 `public/cover.jpg` 當作報告封面圖）；房間底圖是 `public/assets/images/cat-room-2.jpg`（圖片快取是 CacheFirst，換圖要換檔名）。
 - 待補：照片要確認來源與授權；俄羅斯藍貓有 3 張照片超過 1 MB，要壓到 300 KB 以下。
 
 | 共用檔案 | 修改規則 |
